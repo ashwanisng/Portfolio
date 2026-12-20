@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientServicesPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: { absolute: "Services: Fix, Improve or Build Your App | Ashwani Singh, Senior Flutter Developer" },
+  title: { absolute: "App Fixes, Payments & New Apps | Ashwani Singh" },
   description:
     "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Services: Fix, Improve or Build Your App | Ashwani Singh, Senior Flutter Developer",
+    title: "App Fixes, Payments & New Apps | Ashwani Singh",
     description:
       "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
     url: "https://ashwanisng.com/services",
   },
   twitter: {
-    title: "Services: Fix, Improve or Build Your App | Ashwani Singh, Senior Flutter Developer",
+    title: "App Fixes, Payments & New Apps | Ashwani Singh",
     description:
       "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
   },

@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashwani Singh | Freelance Flutter Developer for iPhone & Android Apps",
+    default: "Ashwani Singh | Freelance Flutter Developer",
     template: "%s | Ashwani Singh",
   },
   description:
-    "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
+    "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.json",
   keywords: [
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Ashwani Singh | Senior Flutter Developer",
+    title: "Ashwani Singh | Freelance Flutter Developer",
     description:
-      "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
+      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
     url: BASE_URL,
     siteName: "Ashwani Singh",
     locale: "en_US",
@@ -85,9 +85,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Singh | Senior Flutter Developer",
+    title: "Ashwani Singh | Freelance Flutter Developer",
     description:
-      "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
+      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
     images: ["/og-image.png"],
     creator: "@ashwanisng",
   },

@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientAboutPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Me | Ashwani Singh, Senior Flutter Developer" },
+  title: { absolute: "About Ashwani Singh, Senior Flutter Developer" },
   description:
     "Learn about my journey as a Senior Flutter Developer, engineering principles, and professional timeline scaling Flutter applications for startups.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Me | Ashwani Singh, Senior Flutter Developer",
+    title: "About Ashwani Singh, Senior Flutter Developer",
     description:
       "Learn about my journey as a Senior Flutter Developer, engineering principles, and professional timeline scaling Flutter applications for startups.",
     url: "https://ashwanisng.com/about",
   },
   twitter: {
-    title: "About Me | Ashwani Singh, Senior Flutter Developer",
+    title: "About Ashwani Singh, Senior Flutter Developer",
     description:
       "Learn about my journey as a Senior Flutter Developer, engineering principles, and professional timeline scaling Flutter applications for startups.",
   },

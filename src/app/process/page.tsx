@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientProcessPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: { absolute: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer" },
+  title: { absolute: "How I Work | Ashwani Singh, Flutter Developer" },
   description:
     "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
   alternates: {
     canonical: "/process",
   },
   openGraph: {
-    title: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer",
+    title: "How I Work | Ashwani Singh, Flutter Developer",
     description:
       "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
     url: "https://ashwanisng.com/process",
   },
   twitter: {
-    title: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer",
+    title: "How I Work | Ashwani Singh, Flutter Developer",
     description:
       "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
   },
