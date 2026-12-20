@@ -85,6 +85,13 @@ export default function ClientProjectsPage() {
       lessons: "Shifting serialization workloads to Dart background isolates keeps the layout running at a steady 60fps.",
       outcomes: ["Smooth charts at 60 frames a second", "Live prices with no lag", "No crashes at launch"],
       storeStats: "4.1★ on Google Play · 10K+ downloads (Dec 2026)",
+      storeReviews: [
+        {
+          text: "A really great app that provides real-time updates and smart trade ideas. The breakout charts are especially helpful and have made a big difference for me.",
+          author: "Robin G.",
+          date: "July 20, 2025"
+        }
+      ],
       dirStructure: `lib/
 ├── core/
 │   └── websocket/ (SocketClientManager)
@@ -114,6 +121,13 @@ export default function ClientProjectsPage() {
       lessons: "Separating API contracts from UI widgets makes it easier to update individual components without breaking the app.",
       outcomes: ["+30% user engagement", "40% faster server responses", "20% better user acquisition"],
       storeStats: "4.8★ on Google Play · 500K+ downloads (Dec 2026)",
+      storeReviews: [
+        {
+          text: "part payment option for booking turf is best. App is fantastic, fast and easy to use.",
+          author: "R. P.",
+          date: "August 21, 2026"
+        }
+      ],
       dirStructure: `lib/
 └── src/
     ├── features/
@@ -426,6 +440,20 @@ lib/
                           {activeProject.quote.role && `, ${activeProject.quote.role}`}
                         </figcaption>
                       </figure>
+                    )}
+
+                    {"storeReviews" in activeProject && (activeProject.storeReviews?.length ?? 0) > 0 && (
+                      <div className="m-t-20">
+                        {activeProject.storeReviews!.map((review) => (
+                          <figure key={review.author + review.date} className="spec-split-card store-review m-t-10">
+                            <span className="store-review-label">Google Play review of the app</span>
+                            <blockquote className="m-t-10">“{review.text}”</blockquote>
+                            <figcaption className="m-t-10">
+                              {review.author} · {review.date}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
                     )}
 
                     {"screenshots" in activeProject && (activeProject.screenshots?.length ?? 0) > 0 && (
@@ -1084,6 +1112,20 @@ lib/
           border-radius: 12px;
           background: rgba(255, 255, 255, 0.008);
           border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .store-review-label {
+          font-size: 12px;
+          color: var(--text-muted);
+          letter-spacing: 0.02em;
+        }
+        .store-review blockquote {
+          margin: 0;
+          color: var(--text-primary);
+          line-height: 1.6;
+        }
+        .store-review figcaption {
+          font-size: 13px;
+          color: var(--text-secondary);
         }
         .split-header {
           display: flex;
