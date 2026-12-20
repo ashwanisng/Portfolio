@@ -1,7 +1,7 @@
 {
   "status": "available",
   "text": "Available now",
-  "capacity": "20 hrs/week",
+  "promise": "Work done within your deadline",
   "showBanner": true,
   "bookingUrl": "https://calendly.com/ashwanisng/",
   "checkupPriceIntl": "$299",

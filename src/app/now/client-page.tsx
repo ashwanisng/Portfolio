@@ -61,7 +61,7 @@ export default function ClientNowPage() {
                 <h3>Availability</h3>
               </div>
               <p>
-                🟢 <strong>{availability.text} — {availability.capacity}.</strong> I am accepting fixed-scope builds and part-time retainer contracts, with a reply within 24 hours.
+                🟢 <strong>{availability.text} — {availability.promise}.</strong> I take fixed-price jobs and monthly part-time work, and reply within 24 hours.
               </p>
             </div>
           </div>

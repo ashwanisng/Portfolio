@@ -89,7 +89,7 @@ test.describe("homepage interactions", () => {
 });
 
 test.describe("availability is consistent everywhere", () => {
-  const expected = [availability.text, availability.capacity];
+  const expected = [availability.text, availability.promise];
 
   for (const [route, selector] of [
     ["/", ".hero-status"],

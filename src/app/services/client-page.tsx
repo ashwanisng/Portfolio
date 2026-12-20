@@ -102,7 +102,7 @@ export default function ClientServicesPage() {
       outcome: "Get features and fixes shipped every week, with senior oversight, without hiring full-time.",
       proof: "Worked inside product teams at HDFC Securities, Hudle and Mr. Milkman.",
       deliverables: [
-        `${availability.capacity} of development time`,
+        "Work planned around your roadmap and deadlines",
         "New features, bug fixes and store releases",
         "Reviews of other developers' code",
         "A short progress video every week",
@@ -415,7 +415,7 @@ export default function ClientServicesPage() {
                 <p className="macos-subtitle-desc">Steady progress on an app that keeps growing.</p>
                 <div className="macos-divider"></div>
                 <ul className="macos-specs">
-                  <li><strong>Time:</strong> {availability.capacity}</li>
+                  <li><strong>Deadlines:</strong> Agreed with you up front</li>
                   <li><strong>Price:</strong> Monthly retainer</li>
                   <li><strong>Best for:</strong> Teams shipping every week</li>
                 </ul>
@@ -494,8 +494,8 @@ export default function ClientServicesPage() {
                 <span className="av-val text-emerald">{availability.text}</span>
               </div>
               <div className="av-item">
-                <span className="av-lbl font-mono">CAPACITY</span>
-                <span className="av-val text-purple">{availability.capacity}</span>
+                <span className="av-lbl font-mono">DELIVERY</span>
+                <span className="av-val text-purple">{availability.promise}</span>
               </div>
               <div className="av-item">
                 <span className="av-lbl font-mono">REPLY TIME</span>

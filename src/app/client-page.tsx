@@ -25,7 +25,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
   // `logoBg` is the plate colour behind a logo (e.g. a white wordmark needs its brand colour).
   const clients = [
     { slug: "hdfc-securities", name: "HDFC Securities", initials: "HS", useLogo: false, work: "Trading app", meta: "India · 2026 – now", href: "/experience" },
-    { slug: "right-hands", name: "Right Hands", initials: "RH", useLogo: true, work: "Payments & UX revamp", meta: "Qatar · 2025 – 26", href: "https://apps.apple.com/us/app/right-hands/id1641289996" },
+    { slug: "right-hands", name: "Right Hands", initials: "RH", useLogo: true, work: "Payments & UX revamp", meta: "Qatar · 2025 – 26", href: "/projects" },
     { slug: "soctr", name: "SOCTR", initials: "SO", useLogo: true, work: "Live market data", meta: "India · 2024", href: "https://apps.apple.com/us/app/soctr/id6479616881" },
     { slug: "hudle", name: "Hudle", initials: "HU", useLogo: true, work: "Booking & partner apps", meta: "India · 2024 – 26", href: "https://apps.apple.com/in/app/hudle/id1398246473" },
     { slug: "mrmilkman", name: "Mr. Milkman by Ever.Ag", initials: "MM", useLogo: false, work: "Subscriptions & CI/CD", meta: "India · 2023 – 24", href: "/projects" },
@@ -62,10 +62,8 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       year: "2025 – 26",
       desc: "Redesigned the whole app and rebuilt checkout for a home services marketplace in the Gulf, so a payment isn't lost when a customer switches to their bank app to approve it.",
       stack: ["Flutter", "Stripe", "MyFatoorah", "BLoC"],
-      links: [
-        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.righthands" },
-        { label: "App Store", href: "https://apps.apple.com/us/app/right-hands/id1641289996" }
-      ]
+      // Store listings were gone on Dec 20, 2026, so this links to the case study instead.
+      links: [{ label: "Case study", href: "/projects" }]
     },
     {
       title: "Hudle",
@@ -121,7 +119,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     },
     {
       title: "Part-time Flutter developer",
-      desc: `${availability.capacity} on your team: new features, App Store and Google Play releases, and bug fixes, with a demo every week.`,
+      desc: "A senior developer on your team every month: new features, App Store and Google Play releases, and bug fixes, with a demo every week.",
       meta: "Monthly retainer"
     }
   ];
@@ -175,7 +173,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     },
     {
       question: "How quickly can you start?",
-      answer: `I have ${availability.capacity} open right now, so I can usually start within a week of agreeing the plan. Smaller fixed-price jobs, like an app check-up, a bug fix or a payment setup, can often start in a couple of days.`
+      answer: `I'm taking on new work right now, so I can usually start within a week of agreeing the plan. Smaller fixed-price jobs, like an app check-up, a bug fix or a payment setup, can often start in a couple of days.`
     },
     {
       question: "How much does it cost?",
@@ -229,7 +227,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           <div className="hero-copy">
             <div className="hero-status animate-in-1">
               <span className="live-dot" />
-              <span>{availability.text} · {availability.capacity}</span>
+              <span>{availability.text} · {availability.promise}</span>
               <span className="hero-status-sep" />
               <span className="hero-status-muted">Delhi NCR · IST</span>
             </div>
@@ -297,7 +295,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
               </h2>
             </div>
             <p className="section-aside">
-              Direct engagements and product-studio work through Squareboat. Tap a client to see the app.
+              Direct clients and product-studio work through Squareboat. Tap a client to see the app or the case study.
             </p>
           </div>
 

@@ -13,7 +13,7 @@ export default function Footer() {
           <div className="availability-banner">
             <span className={`status-indicator ${isAvailable ? "available" : ""}`}></span>
             <span className="availability-text">
-              {availability.text} — <strong className="slot-date">{availability.capacity}</strong>
+              {availability.text} — <strong className="slot-date">{availability.promise}</strong>
             </span>
             <Link href="/contact" className="availability-link">
               Tell me about your app &rarr;

@@ -42,11 +42,11 @@ export default function ClientProjectsPage() {
       period: "May 2025 – Feb 2026",
       tags: ["mobile", "consumer"],
       tech: "Flutter, BLoC & Cubit, Stripe, MyFatoorah, Firebase FCM, Go REST APIs",
-      overview: "Led the complete UX/UI revamp and payment architectural integration for Qatar's leading on-demand household services platform.",
-      problem: "Legacy transaction drops and payment validation failures resulted in checkout cancellations and support overhead.",
-      research: "Mapped transaction lifecycles and payment gateway callbacks, identifying edge-case state loss during app-to-banking context switches.",
+      overview: "Right Hands is a home services app in Qatar, where people book services such as cleaning from their phone. As a freelancer, I redesigned the whole app and rebuilt how customers pay.",
+      problem: "Some customers lost their booking at the payment step. When the app sent them to their bank to approve a card payment and they came back, the app sometimes forgot the order, so they gave up or called support.",
+      research: "I traced every step of a payment, from tapping Pay to the bank's reply, and found the exact moment the app lost track of the order.",
       architecture: "Decoupled BLoC state controller interfaces. Implemented absolute local storage locks during checkout sessions.",
-      engineering: "Integrated Stripe and MyFatoorah SDKs. Shipped map-based scheduling tracking systems with local network fallback caching.",
+      engineering: "I rebuilt checkout with Stripe and MyFatoorah so the order stays safe while the customer approves the payment at their bank. I also redesigned every screen, and built map-based booking and job tracking that keeps working on a weak connection.",
       lessons: "Explicit transaction lifecycle isolation prevents UI state misalignment across asynchronous bank callbacks.",
       outcomes: ["-30% Checkout Drops", "99.9% Payment Success", "+25% Booking Conversions"],
       dirStructure: `lib/
@@ -61,8 +61,15 @@ export default function ClientProjectsPage() {
 └── presentation/
     └── BLoC/ (PaymentBloc, CheckoutCubit)`,
       colorTheme: "theme-blue",
-      playStoreUrl: "https://play.google.com/store/apps/details?id=com.righthands&pcampaignid=web_share",
-      appStoreUrl: "https://apps.apple.com/us/app/right-hands/id1641289996"
+      // Store links removed: on Dec 20, 2026 the Google Play listing returned "not found"
+      // and the US App Store page couldn't be found. Add them back if the app is live again.
+      playStoreUrl: "",
+      appStoreUrl: "",
+      storeNote: "No longer listed on the app stores",
+      // Add a quote only with the person's permission. It shows once `author` is filled in.
+      quote: { text: "", author: "", role: "" },
+      // Paths under /public, e.g. "/work/right-hands/checkout.png". Shown above the illustration once added.
+      screenshots: [] as string[]
     },
     {
       title: "SOCTR Fintech Platform",
@@ -292,7 +299,11 @@ lib/
                 <div className="console-actions-block">
                   <div className="console-platforms">
                     <Smartphone size={12} />
-                    <span>Android & iOS Production</span>
+                    <span>
+                      {"storeNote" in activeProject && activeProject.storeNote
+                        ? `Android & iOS · ${activeProject.storeNote}`
+                        : "Android & iOS, live on the app stores"}
+                    </span>
                   </div>
 
                   {(activeProject.playStoreUrl || activeProject.appStoreUrl) && (
@@ -345,7 +356,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "spec" ? "active" : ""}`}
                 >
                   <Terminal size={14} />
-                  <span>Spec Console</span>
+                  <span>The story</span>
                 </button>
                 <button
                   onClick={() => {
@@ -355,7 +366,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "architecture" ? "active" : ""}`}
                 >
                   <Cpu size={14} />
-                  <span>Code Architecture</span>
+                  <span>For developers</span>
                 </button>
                 <button
                   onClick={() => {
@@ -365,7 +376,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "impact" ? "active" : ""}`}
                 >
                   <Activity size={14} />
-                  <span>Shipped Metrics</span>
+                  <span>Results</span>
                 </button>
               </div>
 
@@ -379,7 +390,7 @@ lib/
                       <div className="spec-split-card challenge-alert">
                         <div className="split-header">
                           <Target size={14} />
-                          <h4>THE CHALLENGE</h4>
+                          <h4>THE PROBLEM</h4>
                         </div>
                         <p>{activeProject.problem}</p>
                       </div>
@@ -387,7 +398,7 @@ lib/
                       <div className="spec-split-card research-alert">
                         <div className="split-header">
                           <Compass size={14} />
-                          <h4>DIAGNOSTICS & RESEARCH</h4>
+                          <h4>WHAT I FOUND</h4>
                         </div>
                         <p>{activeProject.research}</p>
                       </div>
@@ -396,14 +407,33 @@ lib/
                     <div className="spec-split-card engineering-box m-t-20">
                       <div className="split-header">
                         <Server size={14} />
-                        <h4>ENGINEERING IMPLEMENTATION</h4>
+                        <h4>WHAT I BUILT</h4>
                       </div>
                       <p>{activeProject.engineering}</p>
                     </div>
 
+                    {"quote" in activeProject && activeProject.quote?.author && (
+                      <figure className="spec-split-card m-t-20">
+                        <blockquote>“{activeProject.quote.text}”</blockquote>
+                        <figcaption className="m-t-10">
+                          {activeProject.quote.author}
+                          {activeProject.quote.role && `, ${activeProject.quote.role}`}
+                        </figcaption>
+                      </figure>
+                    )}
+
+                    {"screenshots" in activeProject && (activeProject.screenshots?.length ?? 0) > 0 && (
+                      <div className="project-shots m-t-30">
+                        {activeProject.screenshots!.map((src) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={src} src={src} alt={`${activeProject.title} app screen`} loading="lazy" />
+                        ))}
+                      </div>
+                    )}
+
                     {/* Mini visual mockup panel */}
                     <div className="mini-preview-panel m-t-30">
-                      <span className="preview-lbl">UX/UI STATE MOCKUP</span>
+                      <span className="preview-lbl">ILLUSTRATION</span>
                       
                       {activeProject.title.includes("RightHand") && (
                         <div className="project-mini-visual righthand-visual">
@@ -596,7 +626,7 @@ lib/
                 {activeTab === "impact" && (
                   <div className="console-tab-panel reveal-tab">
                     <p className="project-highlight-p">
-                      Verified metrics and business deliverables achieved post-launch.
+                      What changed after launch.
                     </p>
 
                     <div className="impact-grid m-t-20">
@@ -605,7 +635,7 @@ lib/
                           <Award size={20} className="impact-icon" />
                           <div className="impact-text-side">
                             <span className="impact-num">{o}</span>
-                            <span className="impact-lbl">Verified Performance Boost</span>
+                            <span className="impact-lbl">After launch</span>
                           </div>
                         </div>
                       ))}
@@ -614,7 +644,7 @@ lib/
                     <div className="spec-split-card m-t-20">
                       <div className="split-header">
                         <Terminal size={14} />
-                        <h4>CORE TECH STACK PIPELINE</h4>
+                        <h4>TOOLS USED</h4>
                       </div>
                       <div className="tech-capsules-grid m-t-10">
                         {activeProject.tech.split(", ").map((t, tIdx) => (
@@ -1083,6 +1113,16 @@ lib/
         }
 
         /* Previews and CSS Mockups inside console */
+        .project-shots {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 12px;
+        }
+        .project-shots img {
+          width: 100%;
+          border-radius: 14px;
+          border: 1px solid var(--border-color);
+        }
         .mini-preview-panel {
           border-top: 1px dashed var(--border-color);
           padding-top: 30px;

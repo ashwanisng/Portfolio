@@ -129,7 +129,7 @@ export default function Header() {
           <div className="mobile-drawer-footer">
             <div className="drawer-status-badge">
               <span className="status-dot"></span>
-              <span>{availability.text} · {availability.capacity}</span>
+              <span>{availability.text}</span>
             </div>
             <div className="drawer-socials">
               <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer">Github</a>

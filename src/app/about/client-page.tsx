@@ -118,7 +118,7 @@ export default function ClientAboutPage() {
                 <span className="status-indicator">
                   <span className="status-dot"></span>
                 </span>
-                <span className="status-text">{availability.text} · {availability.capacity}</span>
+                <span className="status-text">{availability.text}</span>
               </div>
 
               <div className="initials-avatar">AS</div>
