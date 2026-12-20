@@ -31,7 +31,7 @@ export default function ClientNowPage() {
                 <h3>Building</h3>
               </div>
               <p>
-                Refactoring **ClosePitch** core Go microservices and enhancing its dynamic prompt assembly workflows to support context-aware custom pitch generations.
+                Refactoring <strong>ClosePitch</strong> core Go microservices and enhancing its dynamic prompt assembly workflows to support context-aware custom pitch generations.
               </p>
             </div>
 
@@ -41,7 +41,7 @@ export default function ClientNowPage() {
                 <h3>Learning & Exploring</h3>
               </div>
               <p>
-                Exploring **Model Context Protocol (MCP)** integrations for AI developer environments, alongside local vector embedding pipelines for retrieval augmented generation (RAG) devices.
+                Exploring <strong>Model Context Protocol (MCP)</strong> integrations for AI developer environments, alongside local vector embedding pipelines for retrieval augmented generation (RAG) apps.
               </p>
             </div>
 
@@ -51,7 +51,7 @@ export default function ClientNowPage() {
                 <h3>Reading</h3>
               </div>
               <p>
-                Currently reading **"Designing Data-Intensive Applications"** by Martin Kleppmann to deepen my understanding of transaction isolation boundaries and message broker configurations under scale.
+                Currently reading <strong>"Designing Data-Intensive Applications"</strong> by Martin Kleppmann to deepen my understanding of transaction isolation boundaries and message broker configurations under scale.
               </p>
             </div>
 
@@ -61,14 +61,14 @@ export default function ClientNowPage() {
                 <h3>Availability</h3>
               </div>
               <p>
-                🟢 <strong>{availability.text} — {availability.capacity}.</strong> I am accepting fixed-scope builds and part-time retainer contracts, with a reply within 24 hours.
+                🟢 <strong>{availability.text} — {availability.promise}.</strong> I take fixed-price jobs and monthly part-time work, and reply within 24 hours.
               </p>
             </div>
           </div>
 
           <div className="now-sidebar-cta card-glass">
-            <h3>Interested in collaborating?</h3>
-            <p>If you have an MVP idea or need assistance modernizing an existing codebase, let's connect and map out your requirements.</p>
+            <h3>Need help with an app?</h3>
+            <p>Whether it&apos;s a new idea or an app that needs fixing, send me a few lines and I&apos;ll reply within 24 hours.</p>
             <Link href="/contact" className="btn btn-primary btn-full m-t-20">
               Get in Touch
             </Link>
@@ -135,7 +135,7 @@ export default function ClientNowPage() {
         }
         .now-icon-title h3 {
           font-size: 18px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .now-card p {
           font-size: 14.5px;

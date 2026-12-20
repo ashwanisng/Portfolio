@@ -89,7 +89,7 @@ test.describe("homepage interactions", () => {
 });
 
 test.describe("availability is consistent everywhere", () => {
-  const expected = [availability.text, availability.capacity];
+  const expected = [availability.text, availability.promise];
 
   for (const [route, selector] of [
     ["/", ".hero-status"],
@@ -124,7 +124,7 @@ test.describe("contact form", () => {
     await expect(page).toHaveURL("/contact");
     const valid = await page.locator("form.contact-form").evaluate((f: HTMLFormElement) => f.checkValidity());
     expect(valid).toBe(false);
-    await expect(page.getByText(/thank you for reaching out/i)).toHaveCount(0);
+    await expect(page.getByText(/i've got your message/i)).toHaveCount(0);
   });
 
   test("rejects an invalid email address", async ({ page }) => {
@@ -134,13 +134,13 @@ test.describe("contact form", () => {
   });
 
   test("labels are connected to their inputs", async ({ page }) => {
-    for (const label of ["Your Name", "Email Address", "Company / Startup Name", "Project Overview & Goals"]) {
+    for (const label of ["Your Name", "Email Address", "Business or app name (optional)", "Tell me about your app"]) {
       await expect(page.getByLabel(label)).toBeVisible();
     }
   });
 
   test("project-need chips toggle on and off", async ({ page }) => {
-    const chip = page.getByRole("button", { name: "Flutter Mobile App" });
+    const chip = page.getByRole("button", { name: "Fix crashes or bugs" });
     const before = await chip.getAttribute("class");
     await chip.click();
     await expect(chip).not.toHaveAttribute("class", before ?? "");
@@ -152,10 +152,10 @@ test.describe("contact form", () => {
     await page.fill("#name", "E2E Test");
     await page.fill("#email", "e2e@example.com");
     await page.fill("#company", "Playwright");
-    await page.getByRole("button", { name: "Flutter Mobile App" }).click();
+    await page.getByRole("button", { name: "Fix crashes or bugs" }).click();
     await page.fill("#description", "Automated end-to-end test submission. Please ignore.");
     await page.locator("form.contact-form button[type='submit']").click();
-    await expect(page.getByText(/thank you for reaching out/i)).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/i've got your message/i)).toBeVisible({ timeout: 10_000 });
   });
 });
 

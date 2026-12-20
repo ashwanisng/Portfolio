@@ -344,7 +344,7 @@ export default function ClientBlogPage() {
           color: var(--accent-blue-light);
         }
         .read-more-link:hover {
-          color: #fff;
+          color: var(--text-primary);
         }
 
         /* Blog Card Grid Layout */
@@ -369,11 +369,11 @@ export default function ClientBlogPage() {
 
         /* Featured Banner Card specific overrides */
         .featured-banner-card {
-          border-color: rgba(59, 130, 246, 0.25) !important;
-          box-shadow: 0 20px 40px -15px rgba(59, 130, 246, 0.05), var(--blue-glow-shadow);
+          border-color: rgba(198, 242, 94, 0.25) !important;
+          box-shadow: 0 20px 40px -15px rgba(198, 242, 94, 0.05), var(--blue-glow-shadow);
         }
         .featured-banner-card:hover {
-          border-color: rgba(59, 130, 246, 0.45) !important;
+          border-color: rgba(198, 242, 94, 0.45) !important;
         }
         .featured-grid {
           grid-template-columns: 200px 1fr;
@@ -386,7 +386,7 @@ export default function ClientBlogPage() {
           font-family: var(--font-headings);
           font-size: 8px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           background: var(--accent-blue);
           border: 1px solid var(--accent-blue-border);
           padding: 2px 6px;
@@ -410,7 +410,7 @@ export default function ClientBlogPage() {
         }
         
         .blog-illus.strategy {
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
           display: flex;
           align-items: flex-end;
           gap: 6px;
@@ -423,7 +423,7 @@ export default function ClientBlogPage() {
         }
         
         .blog-illus.architecture {
-          background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .blog-illus.architecture .node {
           position: absolute;
@@ -436,7 +436,7 @@ export default function ClientBlogPage() {
           height: 20px;
           top: 30px;
           left: calc(50% - 10px);
-          border-color: #fff;
+          border-color: var(--text-primary);
         }
         .blog-illus.architecture .node.sub {
           width: 14px;
@@ -571,10 +571,10 @@ export default function ClientBlogPage() {
           text-decoration: none;
         }
         .medium-badge-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
           border-color: var(--accent-blue-border);
-          background: rgba(59, 130, 246, 0.05);
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.15);
+          background: rgba(198, 242, 94, 0.05);
+          box-shadow: 0 0 15px rgba(198, 242, 94, 0.15);
           transform: translateY(-1px);
         }
 

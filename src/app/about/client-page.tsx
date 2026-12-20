@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, BookOpen, Award, Briefcase, GraduationCap } from "lucide-react";
+import availability from "../../config/availability.json";
 
 export default function ClientAboutPage() {
   const milestones = [
@@ -13,9 +14,9 @@ export default function ClientAboutPage() {
       description: "Defining high-performance Flutter mobile application architectures and shipping secure financial features for active traders."
     },
     {
-      company: "RightHand",
+      company: "Right Hands",
       year: "May 2025 – Feb 2026",
-      title: "Freelance Flutter Developer @ RightHand",
+      title: "Freelance Flutter Developer @ Right Hands",
       location: "Qatar (Remote)",
       description: "Led the complete UX/UI revamp of the marketplace mobile app, integrated Stripe & MyFatoorah payment gateways, and migrated legacy layouts into BLoC & Cubit state layers."
     },
@@ -71,7 +72,7 @@ export default function ClientAboutPage() {
             <span className="section-tag">MY STORY</span>
             <h1>Who I am & What drives me</h1>
             <p className="large-lead">
-              I am a <span className="highlight-text-blue">Mobile Product Engineer</span> based in India, specializing in developing cross-platform applications using the <strong className="text-white">Flutter</strong> framework and constructing scalable backend pipelines.
+              I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, and the servers behind them.
             </p>
             <p>
               I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last four years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong>, integrated complex AI capabilities, and streamlined release cycles.
@@ -81,7 +82,7 @@ export default function ClientAboutPage() {
             </p>
             <div className="about-ctas m-t-20">
               <Link href="/contact" className="btn btn-primary">
-                Book a consultation
+                Tell me about your app
                 <ArrowRight size={16} />
               </Link>
               <Link href="/resume" className="btn btn-outline">
@@ -93,18 +94,18 @@ export default function ClientAboutPage() {
             <div className="about-principles-grid">
               <div className="principle-card">
                 <div className="p-icon text-blue">01</div>
-                <h4>High Performance</h4>
-                <p>Smooth 60/120 FPS animations, caching layers, and optimized payloads.</p>
+                <h4>Fast, smooth apps</h4>
+                <p>Smooth scrolling and animations, quick loading and less data used.</p>
               </div>
               <div className="principle-card">
                 <div className="p-icon text-purple">02</div>
-                <h4>Clean Architecture</h4>
-                <p>BLoC state separation, feature-first modular folder structures.</p>
+                <h4>Code that lasts</h4>
+                <p>Tidy, well-organised code that the next developer can pick up easily.</p>
               </div>
               <div className="principle-card">
                 <div className="p-icon text-green">03</div>
-                <h4>Founder Friendly</h4>
-                <p>Weekly Loom recordings, transparent async updates, milestone tracking.</p>
+                <h4>Easy to work with</h4>
+                <p>A short video update every week, clear milestones and no surprises.</p>
               </div>
             </div>
           </div>
@@ -117,12 +118,12 @@ export default function ClientAboutPage() {
                 <span className="status-indicator">
                   <span className="status-dot"></span>
                 </span>
-                <span className="status-text">Available for contracts</span>
+                <span className="status-text">{availability.text}</span>
               </div>
 
               <div className="initials-avatar">AS</div>
               <h3>Ashwani Kumar Singh</h3>
-              <span className="profile-subtitle">Mobile Product Engineer</span>
+              <span className="profile-subtitle">Senior Flutter Developer</span>
               
               <div className="credentials-list-mini">
                 <div className="cred-row">
@@ -146,7 +147,7 @@ export default function ClientAboutPage() {
                 </div>
                 <div className="p-field">
                   <span className="p-field-lbl">AVAILABILITY</span>
-                  <span className="p-field-val">MVP Builds & Sprints</span>
+                  <span className="p-field-val">Fixes, new apps, part-time</span>
                 </div>
                 <div className="p-field">
                   <span className="p-field-lbl">FAVORITE STACK</span>
@@ -271,7 +272,7 @@ export default function ClientAboutPage() {
           margin-bottom: 12px;
         }
         .principle-card h4 {
-          color: #fff;
+          color: var(--text-primary);
           font-size: 14px;
           margin-bottom: 8px;
           font-weight: 600;
@@ -298,7 +299,7 @@ export default function ClientAboutPage() {
           position: absolute;
           width: 260px;
           height: 260px;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.04) 60%, rgba(0,0,0,0) 80%);
+          background: radial-gradient(circle, rgba(198, 242, 94, 0.15) 0%, rgba(198, 242, 94, 0.04) 60%, rgba(0,0,0,0) 80%);
           filter: blur(30px);
         }
         .profile-badge-card {
@@ -347,17 +348,17 @@ export default function ClientAboutPage() {
           width: 72px;
           height: 72px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+          background: linear-gradient(135deg, #c6f25e, #c6f25e);
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: var(--font-headings);
           font-weight: 700;
           font-size: 24px;
-          color: #fff;
+          color: var(--text-primary);
           margin: 0 auto 16px;
           border: 2px solid rgba(255, 255, 255, 0.1);
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+          box-shadow: 0 0 20px rgba(198, 242, 94, 0.3);
         }
         .profile-badge-card h3 {
           font-size: 18px;
@@ -412,7 +413,7 @@ export default function ClientAboutPage() {
         }
         .p-field-val {
           font-size: 14px;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 500;
           font-family: var(--font-headings);
         }
@@ -466,13 +467,13 @@ export default function ClientAboutPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+          box-shadow: 0 0 15px rgba(198, 242, 94, 0.2);
           transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .timeline-node:hover .marker-icon-wrapper {
           transform: scale(1.15);
           border-color: var(--accent-blue);
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+          box-shadow: 0 0 20px rgba(198, 242, 94, 0.4);
         }
         .timeline-body-wrapper {
           position: relative;
@@ -490,7 +491,7 @@ export default function ClientAboutPage() {
         .timeline-card:hover {
           transform: translateX(8px);
           background: rgba(255, 255, 255, 0.02);
-          border-color: rgba(59, 130, 246, 0.15);
+          border-color: rgba(198, 242, 94, 0.15);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
         .timeline-card-header {
@@ -504,8 +505,8 @@ export default function ClientAboutPage() {
           font-size: 11px;
           font-weight: 700;
           color: var(--accent-blue-light);
-          background: rgba(59, 130, 246, 0.08);
-          border: 1px solid rgba(59, 130, 246, 0.15);
+          background: rgba(198, 242, 94, 0.08);
+          border: 1px solid rgba(198, 242, 94, 0.15);
           padding: 4px 10px;
           border-radius: 12px;
           text-transform: uppercase;
@@ -518,7 +519,7 @@ export default function ClientAboutPage() {
         .timeline-card h3 {
           font-size: 20px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
           line-height: 1.3;
         }

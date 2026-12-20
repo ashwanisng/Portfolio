@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientLabsPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Technical Explorations & Open Source Labs | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "Open Source Labs | Ashwani Singh, Flutter Developer" },
   description:
     "A digital playground showcasing my open-source Dart/Flutter packages, custom Android UI libraries, Bitcoin ticker apps, and AI-enabled diagnostics explorations.",
   alternates: {
     canonical: "/labs",
   },
   openGraph: {
-    title: "Technical Explorations & Open Source Labs | Ashwani Singh - Mobile Product Engineer",
+    title: "Open Source Labs | Ashwani Singh, Flutter Developer",
     description:
       "A digital playground showcasing my open-source Dart/Flutter packages, custom Android UI libraries, Bitcoin ticker apps, and AI-enabled diagnostics explorations.",
     url: "https://ashwanisng.com/labs",
   },
   twitter: {
-    title: "Technical Explorations & Open Source Labs | Ashwani Singh - Mobile Product Engineer",
+    title: "Open Source Labs | Ashwani Singh, Flutter Developer",
     description:
       "A digital playground showcasing my open-source Dart/Flutter packages, custom Android UI libraries, Bitcoin ticker apps, and AI-enabled diagnostics explorations.",
   },

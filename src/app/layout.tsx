@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashwani Singh | Mobile Product Engineer",
+    default: "Ashwani Singh | Freelance Flutter Developer",
     template: "%s | Ashwani Singh",
   },
   description:
-    "I help startups turn ideas into production-ready mobile products. Flutter Engineer specializing in cross-platform mobile apps, AI-enabled workflows, and scalable architectures.",
+    "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.json",
   keywords: [
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Ashwani Singh | Mobile Product Engineer",
+    title: "Ashwani Singh | Freelance Flutter Developer",
     description:
-      "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
+      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
     url: BASE_URL,
     siteName: "Ashwani Singh",
     locale: "en_US",
@@ -79,15 +79,15 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ashwani Singh - Mobile Product Engineer",
+        alt: "Ashwani Singh, Senior Flutter Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Singh | Mobile Product Engineer",
+    title: "Ashwani Singh | Freelance Flutter Developer",
     description:
-      "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
+      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
     images: ["/og-image.png"],
     creator: "@ashwanisng",
   },
@@ -113,7 +113,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ashwani Kumar Singh",
-    jobTitle: "Mobile Product Engineer",
+    jobTitle: "Senior Flutter Developer",
     url: BASE_URL,
     email: "ashwanicena5@gmail.com",
     image: `${BASE_URL}/og-image.png`,

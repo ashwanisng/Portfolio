@@ -13,10 +13,10 @@ export default function Footer() {
           <div className="availability-banner">
             <span className={`status-indicator ${isAvailable ? "available" : ""}`}></span>
             <span className="availability-text">
-              {availability.text} — <strong className="slot-date">{availability.capacity}</strong>
+              {availability.text} — <strong className="slot-date">{availability.promise}</strong>
             </span>
             <Link href="/contact" className="availability-link">
-              Discuss Your Project &rarr;
+              Tell me about your app &rarr;
             </Link>
           </div>
         )}
@@ -28,7 +28,7 @@ export default function Footer() {
               <span className="logo-text">Ashwani Singh</span>
             </Link>
             <p className="footer-desc">
-              Senior Flutter engineer building and shipping production iOS and Android apps. Maintainer of flutter_doctor_ai on pub.dev.
+              Senior Flutter developer who builds and fixes iPhone and Android apps for growing businesses. Maker of the free flutter_doctor_ai tool.
             </p>
             <div className="footer-meta-info">
               <div className="meta-row">
@@ -40,7 +40,7 @@ export default function Footer() {
                 <span className="meta-val">IST, with Gulf, Europe and US overlap</span>
               </div>
               <div className="meta-row">
-                <span className="availability-badge-footer">Open to remote contracts</span>
+                <span className="availability-badge-footer">Working remotely with clients worldwide</span>
               </div>
             </div>
           </div>
@@ -49,7 +49,7 @@ export default function Footer() {
             <div className="footer-links-col">
               <h4>Pages</h4>
               <Link href="/">Home</Link>
-              <Link href="/projects">Selected Work</Link>
+              <Link href="/projects">Work</Link>
               <Link href="/about">About Me</Link>
               <Link href="/services">Services</Link>
             </div>

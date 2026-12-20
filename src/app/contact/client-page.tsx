@@ -5,15 +5,16 @@ import Link from "next/link";
 import { submitContactForm } from "../actions/contact";
 import { CheckCircle2, ArrowLeft, Mail, FileText } from "lucide-react";
 import { logFirebaseEvent } from "../../lib/firebase";
+import availability from "../../config/availability.json";
 
 export default function ClientContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    stage: "MVP",
-    budget: "$10K - $25K",
-    timeline: "1 - 3 months",
+    stage: "",
+    budget: "Not sure yet",
+    timeline: "",
     description: ""
   });
 
@@ -65,9 +66,9 @@ export default function ClientContactPage() {
           <div className="success-icon-badge">
             <CheckCircle2 size={48} className="text-green" />
           </div>
-          <h1>Inquiry Received Successfully</h1>
+          <h1>Thanks, I&apos;ve got your message.</h1>
           <p className="success-sub">
-            Thank you for reaching out. I have logged your project details and will review them shortly.
+            I&apos;ll read it properly and reply within 24 hours with how I&apos;d approach it.
           </p>
 
           <div className="success-next-steps card-glass">
@@ -76,17 +77,17 @@ export default function ClientContactPage() {
               <li>
                 <span className="step-num">1</span>
                 <div>
-                  <strong>Response Timing</strong>
-                  <p>I will review your requirements and respond within 24 hours.</p>
+                  <strong>I reply within 24 hours</strong>
+                  <p>You&apos;ll get a reply by email with my first thoughts and any questions.</p>
                 </div>
               </li>
               <li>
                 <span className="step-num">2</span>
                 <div>
-                  <strong>Book a Call Instantly</strong>
-                  <p>Prefer to pick a time right now? Secure a slot directly on my calendar.</p>
-                  <a href="https://calendly.com/ashwanisng/" target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm m-t-10">
-                    Schedule via Calendly
+                  <strong>Prefer to talk?</strong>
+                  <p>Pick a time for a free call on my calendar.</p>
+                  <a href={availability.bookingUrl || "https://calendly.com/ashwanisng/"} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-sm m-t-10">
+                    Book a free call
                   </a>
                 </div>
               </li>
@@ -94,7 +95,7 @@ export default function ClientContactPage() {
                 <span className="step-num">3</span>
                 <div>
                   <strong>LinkedIn Connect</strong>
-                  <p>In the meantime, feel free to connect with me on LinkedIn for active updates.</p>
+                  <p>You can also connect with me on LinkedIn.</p>
                   <a href="https://linkedin.com/in/ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm m-t-10">
                     <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{marginRight: '6px'}}><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg> Connect on LinkedIn
                   </a>
@@ -104,7 +105,7 @@ export default function ClientContactPage() {
                 <span className="step-num">4</span>
                 <div>
                   <strong>Review Resume</strong>
-                  <p>Explore my full experience credentials or download my capability statement PDF.</p>
+                  <p>See my full work history, or save it as a PDF.</p>
                   <Link href="/resume" className="btn btn-outline btn-sm m-t-10">
                     <FileText size={14} /> View Online Resume
                   </Link>
@@ -152,7 +153,7 @@ export default function ClientContactPage() {
           .success-next-steps h3 {
             font-size: 18px;
             margin-bottom: 24px;
-            color: #fff;
+            color: var(--text-primary);
           }
           .next-steps-list {
             list-style: none;
@@ -182,7 +183,7 @@ export default function ClientContactPage() {
           .next-steps-list strong {
             display: block;
             font-size: 15px;
-            color: #fff;
+            color: var(--text-primary);
             margin-bottom: 4px;
           }
           .next-steps-list p {
@@ -198,7 +199,7 @@ export default function ClientContactPage() {
             color: var(--text-secondary);
           }
           .back-home-link:hover {
-            color: #fff;
+            color: var(--text-primary);
           }
         `}</style>
       </div>
@@ -210,9 +211,14 @@ export default function ClientContactPage() {
       <section className="contact-hero">
         <div className="container">
           <span className="section-tag">GET IN TOUCH</span>
-          <h1>Let's build something great together.</h1>
+          <h1>Tell me about your app.</h1>
           <p className="subtitle">
-            Submit your product scope details to qualify your lead and set up a free 30-minute discovery consultation.
+            Whether it&apos;s crashing, slow, missing a feature or not built yet, send a few lines below. I reply within
+            24 hours with how I&apos;d approach it. Prefer to talk?{" "}
+            <a href={availability.bookingUrl || "https://calendly.com/ashwanisng/"} target="_blank" rel="noopener noreferrer" >
+              Book a free call
+            </a>
+            .
           </p>
         </div>
       </section>
@@ -250,33 +256,35 @@ export default function ClientContactPage() {
             </div>
 
             <div className="form-input-box">
-              <label htmlFor="company">Company / Startup Name</label>
+              <label htmlFor="company">Business or app name (optional)</label>
               <input 
                 type="text" 
                 id="company" 
                 name="company" 
                 value={formData.company} 
                 onChange={handleChange} 
-                required 
-                placeholder="e.g. Acme Corp"
+                placeholder="e.g. Acme Bakery"
               />
             </div>
 
             <div className="form-group-row">
               <div className="form-input-box">
-                <label htmlFor="stage">Startup Stage</label>
+                <label htmlFor="stage">Where is your app today?</label>
                 <select id="stage" name="stage" value={formData.stage} onChange={handleChange}>
-                  <option value="Idea">Idea / Concept</option>
-                  <option value="Prototype">Prototype / Wireframes</option>
-                  <option value="MVP">MVP Release</option>
-                  <option value="Production">Production App</option>
-                  <option value="Scaling">Scaling Product</option>
+                  <option value="">Choose one</option>
+                  <option value="Idea">Just an idea</option>
+                  <option value="Prototype">Designs or a prototype</option>
+                  <option value="MVP">Built, not launched yet</option>
+                  <option value="Production">Live in the app stores</option>
+                  <option value="Scaling">Live and growing fast</option>
                 </select>
               </div>
               <div className="form-input-box">
-                <label htmlFor="budget">Approximate Budget</label>
+                <label htmlFor="budget">Rough budget (US dollars)</label>
                 <select id="budget" name="budget" value={formData.budget} onChange={handleChange}>
-                  <option value="<$5K">Less than $5,000</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="<$1K">Under $1,000</option>
+                  <option value="$1K - $5K">$1,000 - $5,000</option>
                   <option value="$5K - $10K">$5,000 - $10,000</option>
                   <option value="$10K - $25K">$10,000 - $25,000</option>
                   <option value="$25K+">$25,000 or more</option>
@@ -285,9 +293,11 @@ export default function ClientContactPage() {
             </div>
 
             <div className="form-input-box">
-              <label htmlFor="timeline">Expected Timeline</label>
+              <label htmlFor="timeline">When do you need it?</label>
               <select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange}>
-                <option value="<1 month">Less than 1 month</option>
+                <option value="">Not sure yet</option>
+                <option value="ASAP">As soon as possible</option>
+                <option value="<1 month">Within a month</option>
                 <option value="1 - 3 months">1 to 3 months</option>
                 <option value="3+ months">3 months or longer</option>
               </select>
@@ -295,14 +305,18 @@ export default function ClientContactPage() {
 
             {/* Needs Checklist */}
             <div className="form-checkbox-group">
-              <label>Capabilities Needed</label>
+              <label>What do you need help with?</label>
               <div className="checkboxes-grid">
                 {[
-                  "UI/UX Design",
-                  "Flutter Mobile App",
-                  "Backend API Integration",
-                  "AI features/Pipelines",
-                  "App Store Deployment"
+                  "Fix crashes or bugs",
+                  "Check my app's code",
+                  "Make my app faster",
+                  "Add payments",
+                  "Add new features",
+                  "Build a new app",
+                  "App design",
+                  "Publish to the app stores",
+                  "AI features"
                 ].map((need) => {
                   const isChecked = needs.includes(need);
                   return (
@@ -323,7 +337,7 @@ export default function ClientContactPage() {
             </div>
 
             <div className="form-input-box">
-              <label htmlFor="description">Project Overview & Goals</label>
+              <label htmlFor="description">Tell me about your app</label>
               <textarea 
                 id="description" 
                 name="description" 
@@ -331,12 +345,12 @@ export default function ClientContactPage() {
                 value={formData.description} 
                 onChange={handleChange} 
                 required 
-                placeholder="Briefly describe what you are building, key features, and your primary objectives..."
+                placeholder="What does your app do, what's going wrong or what do you want added, and by when?"
               ></textarea>
             </div>
 
             <button type="submit" className="btn btn-primary btn-full m-t-20" disabled={loading}>
-              {loading ? "Submitting Inquiry..." : "Submit Project Inquiry"}
+              {loading ? "Sending..." : "Send message"}
             </button>
             <p className="submit-note text-center m-t-10">Typical response within 24 hours.</p>
           </form>
@@ -344,23 +358,23 @@ export default function ClientContactPage() {
           {/* Info/Sidebar */}
           <div className="contact-info-sidebar">
             <div className="won-do-block card-glass">
-              <h3>What I Won't Do</h3>
+              <h3>How I work</h3>
               <ul className="won-do-list">
                 <li>
-                  <span className="bullet red">&times;</span>
-                  <span>I don't take on projects without clear business requirements.</span>
+                  <span className="bullet">&#10003;</span>
+                  <span>Small one-off fixes and long-term work are both welcome.</span>
                 </li>
                 <li>
-                  <span className="bullet red">&times;</span>
-                  <span>I don't promise unrealistic, crash-prone deadlines.</span>
+                  <span className="bullet">&#10003;</span>
+                  <span>You get a fixed price before any work starts.</span>
                 </li>
                 <li>
-                  <span className="bullet red">&times;</span>
-                  <span>I prioritize clean, maintainable code over quick, fragile hacks.</span>
+                  <span className="bullet">&#10003;</span>
+                  <span>I explain things in plain words, not jargon.</span>
                 </li>
                 <li>
-                  <span className="bullet red">&times;</span>
-                  <span>I prefer long-term product partnership collaborations.</span>
+                  <span className="bullet">&#10003;</span>
+                  <span>I don&apos;t promise deadlines I can&apos;t meet.</span>
                 </li>
               </ul>
             </div>
@@ -379,6 +393,10 @@ export default function ClientContactPage() {
                 <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer" className="channel-link">
                   <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
                   <span>github.com/ashwanisng</span>
+                </a>
+                <a href="https://wa.me/919999848986" target="_blank" rel="noopener noreferrer" className="channel-link">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                  <span>WhatsApp</span>
                 </a>
                 <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="channel-link">
                   <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42s-3.38-2.88-3.38-6.42 1.51-6.42 3.38-6.42 3.38 2.88 3.38 6.42zm3.04 0c0 3.24-.31 5.86-.7 5.86s-.7-2.62-.7-5.86.31-5.86.7-5.86.7 2.62.7 5.86z"/></svg>
@@ -454,7 +472,7 @@ export default function ClientContactPage() {
           border: 1px solid var(--border-color);
           border-radius: 8px;
           padding: 12px 16px;
-          color: #fff;
+          color: var(--text-primary);
           font-family: var(--font-body);
           font-size: 14px;
           transition: var(--transition-fast);
@@ -503,7 +521,7 @@ export default function ClientContactPage() {
         .custom-checkbox-btn.checked {
           border-color: var(--accent-blue-border);
           background: var(--accent-blue-glow);
-          color: #fff;
+          color: var(--text-primary);
         }
         .checkbox-box {
           width: 14px;
@@ -531,7 +549,7 @@ export default function ClientContactPage() {
         }
         .won-do-block h3 {
           font-size: 16px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 20px;
           border-bottom: 1px solid var(--border-color);
           padding-bottom: 10px;
@@ -549,8 +567,13 @@ export default function ClientContactPage() {
           color: var(--text-secondary);
           line-height: 1.5;
         }
-        .bullet.red {
-          color: var(--accent-red);
+        .contact-hero .subtitle a {
+          color: var(--accent);
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+        .bullet {
+          color: var(--accent);
           font-weight: 700;
           font-size: 16px;
           line-height: 1;
@@ -561,7 +584,7 @@ export default function ClientContactPage() {
         }
         .direct-channels-block h3 {
           font-size: 16px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 20px;
           border-bottom: 1px solid var(--border-color);
           padding-bottom: 10px;

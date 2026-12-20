@@ -28,27 +28,27 @@ export default function ClientProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filters = [
-    { key: "all", label: "All Work" },
-    { key: "mobile", label: "Mobile Apps" },
-    { key: "saas", label: "SaaS" },
-    { key: "ai", label: "AI Integration" },
-    { key: "b2b", label: "B2B/Consumer" }
+    { key: "all", label: "All work" },
+    { key: "mobile", label: "Mobile apps" },
+    { key: "saas", label: "Software products" },
+    { key: "ai", label: "AI features" },
+    { key: "b2b", label: "Business apps" }
   ];
 
   const projects = [
     {
-      title: "RightHand Home Services",
-      client: "RightHand (Qatar)",
+      title: "Right Hands Home Services",
+      client: "Right Hands (Qatar)",
       period: "May 2025 – Feb 2026",
       tags: ["mobile", "consumer"],
       tech: "Flutter, BLoC & Cubit, Stripe, MyFatoorah, Firebase FCM, Go REST APIs",
-      overview: "Led the complete UX/UI revamp and payment architectural integration for Qatar's leading on-demand household services platform.",
-      problem: "Legacy transaction drops and payment validation failures resulted in checkout cancellations and support overhead.",
-      research: "Mapped transaction lifecycles and payment gateway callbacks, identifying edge-case state loss during app-to-banking context switches.",
+      overview: "Right Hands is a home services app in Qatar, where people book services such as cleaning from their phone. As a freelancer, I redesigned the whole app and rebuilt how customers pay.",
+      problem: "Some customers lost their booking at the payment step. When the app sent them to their bank to approve a card payment and they came back, the app sometimes forgot the order, so they gave up or called support.",
+      research: "I traced every step of a payment, from tapping Pay to the bank's reply, and found the exact moment the app lost track of the order.",
       architecture: "Decoupled BLoC state controller interfaces. Implemented absolute local storage locks during checkout sessions.",
-      engineering: "Integrated Stripe and MyFatoorah SDKs. Shipped map-based scheduling tracking systems with local network fallback caching.",
+      engineering: "I rebuilt checkout with Stripe and MyFatoorah so the order stays safe while the customer approves the payment at their bank. I also redesigned every screen, and built map-based booking and job tracking that keeps working on a weak connection.",
       lessons: "Explicit transaction lifecycle isolation prevents UI state misalignment across asynchronous bank callbacks.",
-      outcomes: ["-30% Checkout Drops", "99.9% Payment Success", "+25% Booking Conversions"],
+      outcomes: ["30% fewer people giving up at checkout", "99.9% of payments going through", "+25% more bookings"],
       dirStructure: `lib/
 ├── core/
 │   ├── network/ (HTTP wrappers)
@@ -61,22 +61,37 @@ export default function ClientProjectsPage() {
 └── presentation/
     └── BLoC/ (PaymentBloc, CheckoutCubit)`,
       colorTheme: "theme-blue",
-      playStoreUrl: "https://play.google.com/store/apps/details?id=com.righthands&pcampaignid=web_share",
-      appStoreUrl: "https://apps.apple.com/us/app/right-hands/id1641289996"
+      // Store links removed: on Dec 20, 2026 the Google Play listing returned "not found"
+      // and the US App Store page couldn't be found. Add them back if the app is live again.
+      playStoreUrl: "",
+      appStoreUrl: "",
+      storeNote: "No longer listed on the app stores",
+      // Add a quote only with the person's permission. It shows once `author` is filled in.
+      quote: { text: "", author: "", role: "" },
+      // Paths under /public, e.g. "/work/right-hands/checkout.png". Shown above the illustration once added.
+      screenshots: [] as string[]
     },
     {
-      title: "SOCTR Fintech Platform",
+      title: "SOCTR Stock Market App",
       client: "SOCTR (India)",
       period: "Jun 2024 – Nov 2024",
       tags: ["mobile", "saas", "ai"],
       tech: "Flutter, BLoC & Cubit, Go REST APIs, WebSockets, Syncfusion Charts, TradingView SDK, Firebase Suite",
-      overview: "Built a social investing and AI-powered market insights fintech app from scratch as the sole Flutter developer.",
-      problem: "Handling high-frequency WebSocket stock ticker feeds (50+ updates/sec) while rendering heavy Syncfusion charts caused frame drops and UI freezes.",
-      research: "Used DevTools profiling to identify layout bottlenecks. Main UI thread was blocked by stock model parsing overhead.",
+      overview: "SOCTR is a stock market app in India with tips from SEBI-registered experts, live charts and AI market insights. I built the app from scratch as its only app developer.",
+      problem: "Stock prices arrive dozens of times a second. Drawing all of them on the charts made the app stutter and freeze.",
+      research: "I measured where the phone spent its time and found it was busy reading price data on the same track it uses to draw the screen.",
       architecture: "Designed a multi-isolate parsing pipeline. Isolated state feeds so tick calculations run off the main rendering thread.",
-      engineering: "Constructed dynamic candle chart controllers, integrated TradingView widgets, and implemented custom OTP login security flows.",
+      engineering: "I moved the price reading into the background so the screen only draws, built the live candle charts and added secure login with a one-time code.",
       lessons: "Shifting serialization workloads to Dart background isolates keeps the layout running at a steady 60fps.",
-      outcomes: ["60fps Constant Rendering", "Live Tick Sync", "100% Crash-Free Launch"],
+      outcomes: ["Smooth charts at 60 frames a second", "Live prices with no lag", "No crashes at launch"],
+      storeStats: "4.1★ on Google Play · 10K+ downloads (Dec 2026)",
+      storeReviews: [
+        {
+          text: "A really great app that provides real-time updates and smart trade ideas. The breakout charts are especially helpful and have made a big difference for me.",
+          author: "Robin G.",
+          date: "July 20, 2025"
+        }
+      ],
       dirStructure: `lib/
 ├── core/
 │   └── websocket/ (SocketClientManager)
@@ -93,18 +108,26 @@ export default function ClientProjectsPage() {
       appStoreUrl: "https://apps.apple.com/us/app/soctr/id6479616881"
     },
     {
-      title: "Hudle Partner & Consumer Apps",
+      title: "Hudle Sports Booking Apps",
       client: "Hudle (India)",
-      period: "Feb 2024 – Present",
+      period: "Feb 2024 – Jan 2026",
       tags: ["mobile", "b2b", "consumer"],
-      tech: "Flutter, BLoC, AppsFlyer, Mix-Panel, REST APIs, Codemagic",
-      overview: "Redesigned consumer booking flows and built the B2B Partner dashboard from scratch for India's leading sports venue marketplace.",
-      problem: "Heavy venue configurations and complex schedule tables resulted in high load latencies and layout rendering delays.",
-      research: "Traced layout bottlenecks to nested scroll nodes and un-cached repetitive REST payload parsing.",
+      tech: "Flutter, BLoC, AppsFlyer, Mixpanel, REST APIs, Codemagic",
+      overview: "Hudle lets players in India find and book sports venues. I redesigned how players book, and built the separate app that venue owners use to run their courts.",
+      problem: "Venues with many courts and time slots made the booking screens slow to load and slow to scroll.",
+      research: "I found the screens were fetching the same data again and again, and drawing far more than anyone could see.",
       architecture: "Constructed modular feature-first directories. Implemented aggressive HTTP cache rules and optimistic state updates.",
-      engineering: "Engineered high-performance schedule grids, localized app instances, and set up automated Codemagic pipelines.",
+      engineering: "I rebuilt the schedule screens to stay fast for large venues, kept data on the phone so it isn't fetched twice, and set up automatic test builds for every change.",
       lessons: "Separating API contracts from UI widgets makes it easier to update individual components without breaking the app.",
-      outcomes: ["+30% User Engagement", "-40% API Latency", "+20% Attribution Tracking"],
+      outcomes: ["+30% user engagement", "40% faster server responses", "20% better user acquisition"],
+      storeStats: "4.8★ on Google Play · 500K+ downloads (Dec 2026)",
+      storeReviews: [
+        {
+          text: "part payment option for booking turf is best. App is fantastic, fast and easy to use.",
+          author: "R. P.",
+          date: "August 21, 2026"
+        }
+      ],
       dirStructure: `lib/
 └── src/
     ├── features/
@@ -113,22 +136,22 @@ export default function ClientProjectsPage() {
     └── shared/
         └── services/ (MixpanelService, AppsflyerSDK)`,
       colorTheme: "theme-green",
-      playStoreUrl: "https://play.google.com/store/apps/details?id=com.hudle.app",
-      appStoreUrl: "https://apps.apple.com/in/app/hudle/id1398246473"
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app",
+      appStoreUrl: "https://apps.apple.com/app/id1380053168"
     },
     {
-      title: "MrMilkMan B2C Subscription App",
-      client: "MrMilkman by EverAg",
+      title: "Mr. Milkman Subscription App",
+      client: "Mr. Milkman by Ever.Ag",
       period: "May 2023 – Jan 2024",
       tags: ["mobile", "saas", "b2b"],
       tech: "Flutter, GraphQL, Firebase, GitHub Actions CI/CD",
-      overview: "Built subscription management, tracking, and localization for SaaS dairy management platform serving 10K+ daily orders.",
-      problem: "Repetitive order updates created heavy GraphQL payload overhead. Slow manual builds delayed critical updates.",
-      research: "Identified redundant nested GraphQL fields and localized asset reload loops that were hurting start times.",
+      overview: "Mr. Milkman runs daily milk and grocery subscriptions, handling 10K+ orders a day. I built subscription management and order tracking, and translated the app into 3+ languages.",
+      problem: "Each order update pulled far more data than needed, which slowed the app, and releasing a fix was a slow manual job.",
+      research: "I found the app was asking the server for data it never used, and reloading the same files every time it started.",
       architecture: "Clean repository boundaries backed by local SQLite cache buffers.",
-      engineering: "Configured automated GitHub Actions workflows, localized app into 3+ languages, and built order tracking states.",
+      engineering: "I trimmed what the app asks for, set up automatic builds and releases, and built order tracking.",
       lessons: "Automated pre-commit lint and test suites reduce staging regression bugs by over 60%.",
-      outcomes: ["-35% Data Fetch Time", "-60% Deploy Time", "+15% User Retention"],
+      outcomes: ["35% faster data loading", "60% faster releases", "+15% users coming back"],
       dirStructure: `.github/workflows/
 └── main_deploy.yml (build apk & ipa)
 lib/
@@ -139,18 +162,19 @@ lib/
       colorTheme: "theme-purple"
     },
     {
-      title: "goStops Travel Booking App",
-      client: "goStops (India)",
+      title: "goSTOPS Hostel Booking App",
+      client: "goSTOPS (India), via Squareboat",
       period: "Jan 2022 – May 2023",
       tags: ["mobile", "consumer"],
-      tech: "Flutter, GetX, Firebase Analytics, Mix-Panel",
-      overview: "Developed hostel booking and trip planning application serving 50K+ travel enthusiasts.",
-      problem: "High drop-off rates during the checkout stage due to payment validation errors.",
-      research: "Analyzed Mix-Panel user funnels to pinpoint drop-offs at checkout, tracing them to missing error boundaries in payment forms.",
+      tech: "Flutter, GetX, Firebase Analytics, Mixpanel",
+      overview: "goSTOPS is India's backpacker hostel chain, and its app lets travellers book beds and plan trips. I worked on it at Squareboat.",
+      problem: "Many people gave up at checkout because of payment errors.",
+      research: "Using the app's analytics, I found exactly where people dropped off: the payment form didn't tell them clearly what was wrong.",
       architecture: "GetX controller bindings with strict state isolation and active error handlers.",
-      engineering: "Refactored checkout integrations, added inline validation checks, and integrated dynamic tracking triggers.",
+      engineering: "I reworked checkout, added clear messages while people fill in the payment form, and added tracking to see what works.",
       lessons: "Adding clear, inline user feedback and loading states prevents double-charge retries and reduces user drop-offs.",
-      outcomes: ["+18% Booking Conversions", "99.5% Crash-Free", "50K+ Active Users"],
+      outcomes: ["+18% more bookings", "99.5% crash-free", "50K+ active users"],
+      storeStats: "100K+ downloads on Google Play (Dec 2026)",
       dirStructure: `lib/
 ├── modules/
 │   ├── booking/ (view, controller, binding)
@@ -171,17 +195,17 @@ lib/
   const radarCategories = [
     {
       title: "Core Expertise",
-      desc: "Technologies I build with daily under high production standards.",
+      desc: "What I use every day on client apps.",
       skills: ["Flutter Framework", "Dart Language", "REST APIs", "Firebase Suite"]
     },
     {
       title: "Production Experience",
-      desc: "Frameworks I use confidently for backend, database, and ops layers.",
+      desc: "What I use for servers, databases and hosting.",
       skills: ["Go (Golang)", "PostgreSQL DB", "Docker containers", "AWS Infrastructure"]
     },
     {
       title: "Currently Learning",
-      desc: "Emerging domains I am actively building prototypes with.",
+      desc: "What I&apos;m exploring in my own projects.",
       skills: ["MCP Tools", "AI Agents", "RAG Pipeline Setup", "Next.js Framework"]
     }
   ];
@@ -194,28 +218,29 @@ lib/
       <section className="projects-hero">
         <div className="container">
           <span className="section-tag">SELECTED WORK</span>
-          <h1>Developer Workstation & Case Studies</h1>
+          <h1>Case studies</h1>
           <p className="subtitle">
-            Explore live specs, file system architecture, and concrete shipped metrics of my mobile applications.
+            Apps I&apos;ve worked on: the problem, what I built and what changed. Developers can open the technical details
+            on each one.
           </p>
 
           {/* Core Shipped Stats row */}
           <div className="core-stats-row m-t-40">
             <div className="stat-card card-glass">
               <span className="stat-num">5+</span>
-              <span className="stat-label">Shipped Apps</span>
+              <span className="stat-label">Apps shipped</span>
             </div>
             <div className="stat-card card-glass">
               <span className="stat-num">100K+</span>
-              <span className="stat-label">Active Users</span>
+              <span className="stat-label">Users reached</span>
             </div>
             <div className="stat-card card-glass font-emerald">
               <span className="stat-num">99.5%</span>
-              <span className="stat-label">Crash-Free Rate</span>
+              <span className="stat-label">Crash-free rate</span>
             </div>
             <div className="stat-card card-glass font-purple">
-              <span className="stat-num">4.7★</span>
-              <span className="stat-label">App Store Avg</span>
+              <span className="stat-num">4.8★</span>
+              <span className="stat-label">Hudle on Google Play</span>
             </div>
           </div>
         </div>
@@ -246,7 +271,7 @@ lib/
           <div className="workstation-grid m-t-40">
             {/* Sidebar: Projects Directory */}
             <div className="workstation-sidebar">
-              <span className="sidebar-title-lbl">PROJECT DIRECTORY</span>
+              <span className="sidebar-title-lbl">PROJECTS</span>
               <div className="sidebar-projects-list">
                 {filteredProjects.map((p, idx) => {
                   const isActive = activeProject.title === p.title;
@@ -279,7 +304,7 @@ lib/
               {/* Console Header */}
               <div className="console-header-bar">
                 <div className="header-meta">
-                  <span className="console-badge">ACTIVE SPECIFICATION</span>
+                  <span className="console-badge">CASE STUDY</span>
                   <h2>{activeProject.title}</h2>
                   <p className="console-meta-sub">
                     <span>{activeProject.client}</span>
@@ -292,7 +317,13 @@ lib/
                 <div className="console-actions-block">
                   <div className="console-platforms">
                     <Smartphone size={12} />
-                    <span>Android & iOS Production</span>
+                    <span>
+                      {"storeNote" in activeProject && activeProject.storeNote
+                        ? `Android & iOS · ${activeProject.storeNote}`
+                        : "storeStats" in activeProject && activeProject.storeStats
+                          ? `Android & iOS · ${activeProject.storeStats}`
+                          : "Android & iOS, live on the app stores"}
+                    </span>
                   </div>
 
                   {(activeProject.playStoreUrl || activeProject.appStoreUrl) && (
@@ -345,7 +376,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "spec" ? "active" : ""}`}
                 >
                   <Terminal size={14} />
-                  <span>Spec Console</span>
+                  <span>The story</span>
                 </button>
                 <button
                   onClick={() => {
@@ -355,7 +386,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "architecture" ? "active" : ""}`}
                 >
                   <Cpu size={14} />
-                  <span>Code Architecture</span>
+                  <span>For developers</span>
                 </button>
                 <button
                   onClick={() => {
@@ -365,7 +396,7 @@ lib/
                   className={`console-tab-btn ${activeTab === "impact" ? "active" : ""}`}
                 >
                   <Activity size={14} />
-                  <span>Shipped Metrics</span>
+                  <span>Results</span>
                 </button>
               </div>
 
@@ -379,7 +410,7 @@ lib/
                       <div className="spec-split-card challenge-alert">
                         <div className="split-header">
                           <Target size={14} />
-                          <h4>THE CHALLENGE</h4>
+                          <h4>THE PROBLEM</h4>
                         </div>
                         <p>{activeProject.problem}</p>
                       </div>
@@ -387,7 +418,7 @@ lib/
                       <div className="spec-split-card research-alert">
                         <div className="split-header">
                           <Compass size={14} />
-                          <h4>DIAGNOSTICS & RESEARCH</h4>
+                          <h4>WHAT I FOUND</h4>
                         </div>
                         <p>{activeProject.research}</p>
                       </div>
@@ -396,16 +427,49 @@ lib/
                     <div className="spec-split-card engineering-box m-t-20">
                       <div className="split-header">
                         <Server size={14} />
-                        <h4>ENGINEERING IMPLEMENTATION</h4>
+                        <h4>WHAT I BUILT</h4>
                       </div>
                       <p>{activeProject.engineering}</p>
                     </div>
 
+                    {"quote" in activeProject && activeProject.quote?.author && (
+                      <figure className="spec-split-card m-t-20">
+                        <blockquote>“{activeProject.quote.text}”</blockquote>
+                        <figcaption className="m-t-10">
+                          {activeProject.quote.author}
+                          {activeProject.quote.role && `, ${activeProject.quote.role}`}
+                        </figcaption>
+                      </figure>
+                    )}
+
+                    {"storeReviews" in activeProject && (activeProject.storeReviews?.length ?? 0) > 0 && (
+                      <div className="m-t-20">
+                        {activeProject.storeReviews!.map((review) => (
+                          <figure key={review.author + review.date} className="spec-split-card store-review m-t-10">
+                            <span className="store-review-label">Google Play review of the app</span>
+                            <blockquote className="m-t-10">“{review.text}”</blockquote>
+                            <figcaption className="m-t-10">
+                              {review.author} · {review.date}
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+
+                    {"screenshots" in activeProject && (activeProject.screenshots?.length ?? 0) > 0 && (
+                      <div className="project-shots m-t-30">
+                        {activeProject.screenshots!.map((src) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={src} src={src} alt={`${activeProject.title} app screen`} loading="lazy" />
+                        ))}
+                      </div>
+                    )}
+
                     {/* Mini visual mockup panel */}
                     <div className="mini-preview-panel m-t-30">
-                      <span className="preview-lbl">UX/UI STATE MOCKUP</span>
+                      <span className="preview-lbl">ILLUSTRATION</span>
                       
-                      {activeProject.title.includes("RightHand") && (
+                      {activeProject.title.includes("Right Hands") && (
                         <div className="project-mini-visual righthand-visual">
                           <div className="righthand-interface">
                             <div className="rh-phone-header">
@@ -596,7 +660,7 @@ lib/
                 {activeTab === "impact" && (
                   <div className="console-tab-panel reveal-tab">
                     <p className="project-highlight-p">
-                      Verified metrics and business deliverables achieved post-launch.
+                      What changed after launch.
                     </p>
 
                     <div className="impact-grid m-t-20">
@@ -605,7 +669,7 @@ lib/
                           <Award size={20} className="impact-icon" />
                           <div className="impact-text-side">
                             <span className="impact-num">{o}</span>
-                            <span className="impact-lbl">Verified Performance Boost</span>
+                            <span className="impact-lbl">After launch</span>
                           </div>
                         </div>
                       ))}
@@ -614,7 +678,7 @@ lib/
                     <div className="spec-split-card m-t-20">
                       <div className="split-header">
                         <Terminal size={14} />
-                        <h4>CORE TECH STACK PIPELINE</h4>
+                        <h4>TOOLS USED</h4>
                       </div>
                       <div className="tech-capsules-grid m-t-10">
                         {activeProject.tech.split(", ").map((t, tIdx) => (
@@ -638,7 +702,7 @@ lib/
             <span className="section-tag">MY RADAR</span>
             <h2 className="section-title">Technology Radar</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              My operational familiarity levels across different tech stacks.
+              The tools I use, for technical readers.
             </p>
           </div>
 
@@ -674,8 +738,8 @@ lib/
           width: 100%;
           height: 100%;
           background-image: 
-            radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
-            radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 20% 10%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 80% 60%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
             linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
             linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
           background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
@@ -693,7 +757,7 @@ lib/
         .projects-hero h1 {
           font-size: 54px;
           margin-bottom: 16px;
-          background: linear-gradient(135deg, #fff 30%, #a855f7 100%);
+          background: linear-gradient(135deg, #fff 30%, #c6f25e 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -723,7 +787,7 @@ lib/
           font-family: var(--font-headings);
           font-size: 32px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .stat-label {
           font-size: 12px;
@@ -735,7 +799,7 @@ lib/
           color: #10b981;
         }
         .stat-card.font-purple .stat-num {
-          color: #a855f7;
+          color: #c6f25e;
         }
 
         /* Console Section */
@@ -769,11 +833,11 @@ lib/
           transition: var(--transition-fast);
         }
         .filter-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(255,255,255,0.02);
         }
         .filter-btn.active {
-          color: #fff;
+          color: var(--text-primary);
           background: var(--accent-blue-glow);
           border: 1px solid var(--accent-blue-border);
         }
@@ -830,7 +894,7 @@ lib/
           transition: color 0.3s ease;
         }
         .sidebar-project-btn:hover .folder-icon {
-          color: #fff;
+          color: var(--text-primary);
         }
         .btn-txt-block {
           display: flex;
@@ -840,7 +904,7 @@ lib/
         .btn-title {
           font-size: 14.5px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .btn-client {
           font-size: 11px;
@@ -851,36 +915,36 @@ lib/
           transition: transform 0.3s ease, color 0.3s ease;
         }
         .sidebar-project-btn:hover .chevron-icon {
-          color: #fff;
+          color: var(--text-primary);
           transform: translateX(4px);
         }
 
         /* Color Theme Active Sidebar Buttons */
         .sidebar-project-btn.active.theme-blue {
-          background: rgba(59, 130, 246, 0.08);
-          border-color: rgba(59, 130, 246, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-blue .folder-icon { color: #3b82f6; }
+        .sidebar-project-btn.active.theme-blue .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-emerald {
-          background: rgba(16, 185, 129, 0.08);
-          border-color: rgba(16, 185, 129, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-emerald .folder-icon { color: #10b981; }
+        .sidebar-project-btn.active.theme-emerald .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-green {
-          background: rgba(34, 197, 94, 0.08);
-          border-color: rgba(34, 197, 94, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-green .folder-icon { color: #22c55e; }
+        .sidebar-project-btn.active.theme-green .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-purple {
-          background: rgba(168, 85, 247, 0.08);
-          border-color: rgba(168, 85, 247, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-purple .folder-icon { color: #a855f7; }
+        .sidebar-project-btn.active.theme-purple .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-red {
-          background: rgba(239, 68, 68, 0.08);
-          border-color: rgba(239, 68, 68, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-red .folder-icon { color: #ef4444; }
+        .sidebar-project-btn.active.theme-red .folder-icon { color: #c6f25e; }
 
         /* Main Console Panel */
         .workstation-console {
@@ -893,24 +957,24 @@ lib/
 
         /* Color configurations map dynamically */
         .workstation-console.theme-blue {
-          --console-accent: #3b82f6;
-          --console-accent-rgb: 59, 130, 246;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-emerald {
-          --console-accent: #10b981;
-          --console-accent-rgb: 16, 185, 129;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-green {
-          --console-accent: #22c55e;
-          --console-accent-rgb: 34, 197, 94;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-purple {
-          --console-accent: #a855f7;
-          --console-accent-rgb: 168, 85, 247;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-red {
-          --console-accent: #ef4444;
-          --console-accent-rgb: 239, 68, 68;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
 
         /* Console header */
@@ -933,7 +997,7 @@ lib/
         .console-header-bar h2 {
           font-size: 32px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-top: 6px;
         }
         .console-meta-sub {
@@ -978,7 +1042,7 @@ lib/
           font-family: var(--font-headings);
           padding: 6px 12px;
           border-radius: 6px;
-          color: #fff;
+          color: var(--text-primary);
           border: 1px solid rgba(var(--console-accent-rgb), 0.25);
           background: rgba(var(--console-accent-rgb), 0.05);
           transition: all 0.25s ease;
@@ -1014,10 +1078,10 @@ lib/
           transition: color 0.25s ease;
         }
         .console-tab-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
         }
         .console-tab-btn.active {
-          color: #fff;
+          color: var(--text-primary);
         }
         .console-tab-btn.active::after {
           content: "";
@@ -1048,6 +1112,20 @@ lib/
           border-radius: 12px;
           background: rgba(255, 255, 255, 0.008);
           border: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .store-review-label {
+          font-size: 12px;
+          color: var(--text-muted);
+          letter-spacing: 0.02em;
+        }
+        .store-review blockquote {
+          margin: 0;
+          color: var(--text-primary);
+          line-height: 1.6;
+        }
+        .store-review figcaption {
+          font-size: 13px;
+          color: var(--text-secondary);
         }
         .split-header {
           display: flex;
@@ -1083,6 +1161,16 @@ lib/
         }
 
         /* Previews and CSS Mockups inside console */
+        .project-shots {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+          gap: 12px;
+        }
+        .project-shots img {
+          width: 100%;
+          border-radius: 14px;
+          border: 1px solid var(--border-color);
+        }
         .mini-preview-panel {
           border-top: 1px dashed var(--border-color);
           padding-top: 30px;
@@ -1170,7 +1258,7 @@ lib/
           font-family: var(--font-headings);
           font-size: 16px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .impact-lbl {
           font-size: 11px;
@@ -1304,7 +1392,7 @@ lib/
         .hudle-title {
           font-size: 13px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .hudle-time {
           font-size: 11px;
@@ -1330,7 +1418,7 @@ lib/
         .hudle-mini-slot.selected {
           background: rgba(34, 197, 94, 0.15);
           border-color: #22c55e;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 600;
         }
         .hudle-mini-slot.available {
@@ -1352,12 +1440,12 @@ lib/
 
         /* Milkman Visual */
         .milkman-visual {
-          background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .milkman-dashboard {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(168, 85, 247, 0.2);
+          border: 1px solid rgba(198, 242, 94, 0.2);
           border-radius: 12px;
           background: #0f131a;
           padding: 14px;
@@ -1373,8 +1461,8 @@ lib/
         }
         .milkman-badge {
           font-size: 7px;
-          background: rgba(168, 85, 247, 0.2);
-          color: #a855f7;
+          background: rgba(198, 242, 94, 0.2);
+          color: #c6f25e;
           padding: 2px 6px;
           border-radius: 20px;
           font-weight: 700;
@@ -1404,8 +1492,8 @@ lib/
           border: 1px solid var(--border-color);
         }
         .cal-day.active {
-          background: rgba(168, 85, 247, 0.05);
-          border-color: rgba(168, 85, 247, 0.2);
+          background: rgba(198, 242, 94, 0.05);
+          border-color: rgba(198, 242, 94, 0.2);
         }
         .cal-day.active.paused {
           border-color: rgba(249, 115, 22, 0.3);
@@ -1417,7 +1505,7 @@ lib/
         }
         .cal-date {
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .cal-status {
           font-size: 8px;
@@ -1437,7 +1525,7 @@ lib/
         .progress-bar-fill {
           height: 100%;
           width: 75%;
-          background: linear-gradient(90deg, #a855f7, #3b82f6);
+          background: linear-gradient(90deg, #c6f25e, #c6f25e);
         }
         .telemetry-labels {
           display: flex;
@@ -1481,7 +1569,7 @@ lib/
         .hostel-name {
           font-size: 13px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .hostel-stars {
           font-size: 8px;
@@ -1533,12 +1621,12 @@ lib/
 
         /* RightHand Visual */
         .righthand-visual {
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .righthand-interface {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(59, 130, 246, 0.2);
+          border: 1px solid rgba(198, 242, 94, 0.2);
           border-radius: 12px;
           background: #0f131a;
           padding: 14px;
@@ -1581,9 +1669,9 @@ lib/
           color: var(--text-secondary);
         }
         .service-item.active {
-          background: rgba(59, 130, 246, 0.1);
-          border-color: rgba(59, 130, 246, 0.3);
-          color: #fff;
+          background: rgba(198, 242, 94, 0.1);
+          border-color: rgba(198, 242, 94, 0.3);
+          color: var(--text-primary);
           font-weight: 600;
         }
         .service-icon {
@@ -1600,10 +1688,10 @@ lib/
           color: var(--text-muted);
         }
         .rh-flow-step.done {
-          color: #3b82f6;
+          color: #c6f25e;
         }
         .rh-flow-step.active {
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 700;
         }
 
@@ -1636,12 +1724,12 @@ lib/
         .ticker-symbol {
           font-size: 11px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .ticker-price {
           font-size: 13px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .ticker-change {
           font-size: 9px;
@@ -1705,7 +1793,7 @@ lib/
         /* Responsive */
         @media (max-width: 1024px) {
           .workstation-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .workstation-sidebar {
             overflow-x: auto;

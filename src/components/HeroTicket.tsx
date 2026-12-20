@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const STEPS = [
-  { label: "Order created", time: "09:41:02" },
-  { label: "3-D Secure verified", time: "09:41:09" },
-  { label: "Payment captured", time: "09:41:11" }
+  { label: "Order placed", time: "09:41:02" },
+  { label: "Bank check passed", time: "09:41:09" },
+  { label: "Payment received", time: "09:41:11" }
 ];
 
 const BASE_PRICE = 24812.4;
@@ -83,7 +83,7 @@ export default function HeroTicket() {
         </ol>
 
         <div className="ticket-foot">
-          <span>Card •• 4242</span>
+          <span>Example checkout</span>
           <span>MyFatoorah</span>
         </div>
       </div>
@@ -91,7 +91,7 @@ export default function HeroTicket() {
       <div className="ticker">
         <div className="ticker-row">
           <span className="ticker-symbol">NIFTY 50</span>
-          <span className="ticker-tag">Sample data</span>
+          <span className="ticker-tag">Example live chart</span>
         </div>
         <div className="ticker-row">
           <span className="ticker-price">{price.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>

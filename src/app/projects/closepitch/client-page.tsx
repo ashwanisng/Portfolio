@@ -121,7 +121,7 @@ export default function ClientClosePitchPage() {
           <div className="case-meta-grid card-glass m-t-40">
             <div className="meta-item">
               <span className="lbl">Role</span>
-              <span className="val">Mobile Product Engineer</span>
+              <span className="val">Senior Flutter Developer</span>
             </div>
             <div className="meta-item">
               <span className="lbl">Architecture</span>
@@ -243,7 +243,7 @@ export default function ClientClosePitchPage() {
                 </div>
                 <div className="rationale-card card-glass">
                   <strong>Why Go (Golang)?</strong>
-                  <p>Go microservices compile to native binary, offering sub-millisecond execution times, native concurrency, and small memory foot prints under load.</p>
+                  <p>Go microservices compile to native binary, offering sub-millisecond execution times, native concurrency, and small memory footprints under load.</p>
                 </div>
                 <div className="rationale-card card-glass">
                   <strong>Why PostgreSQL?</strong>
@@ -514,7 +514,7 @@ export default function ClientClosePitchPage() {
           margin-bottom: 30px;
         }
         .back-link:hover {
-          color: #fff;
+          color: var(--text-primary);
         }
         .hero-meta-row {
           display: flex;
@@ -569,7 +569,7 @@ export default function ClientClosePitchPage() {
           font-family: var(--font-headings);
           font-size: 15px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
 
         /* Content Layout */
@@ -662,7 +662,7 @@ export default function ClientClosePitchPage() {
         .ux-card-details h4 {
           font-size: 15px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 8px;
         }
         .ux-card-details p {
@@ -683,7 +683,7 @@ export default function ClientClosePitchPage() {
           padding: 20px;
         }
         .rationale-card strong {
-          color: #fff;
+          color: var(--text-primary);
           font-size: 14px;
           display: block;
           margin-bottom: 8px;
@@ -753,7 +753,7 @@ export default function ClientClosePitchPage() {
         }
         .info-header h4 {
           font-size: 15px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .tech-badge {
           font-size: 10px;
@@ -795,7 +795,7 @@ export default function ClientClosePitchPage() {
         }
         .workflow-step h5 {
           font-size: 13px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 8px;
         }
         .workflow-step p {
@@ -816,7 +816,7 @@ export default function ClientClosePitchPage() {
           padding: 24px;
         }
         .challenge-item-card strong {
-          color: #fff;
+          color: var(--text-primary);
           font-size: 14px;
           display: block;
           margin-bottom: 8px;
@@ -826,7 +826,7 @@ export default function ClientClosePitchPage() {
         .solution-line {
           margin-top: 16px;
           font-size: 13px !important;
-          background: rgba(37,99,235,0.03);
+          background: rgba(198, 242, 94,0.03);
           border-left: 2px solid var(--accent-blue);
           padding: 8px 12px;
         }

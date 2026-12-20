@@ -3,102 +3,112 @@
 import availability from "../../config/availability.json";
 import { useState } from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  Check, 
-  Target, 
-  Briefcase, 
-  Shield, 
-  Clock, 
-  Sparkles,
-  ChevronDown,
-  ChevronUp,
-  Cpu,
-  TrendingUp,
-  Activity,
-  FileText
-} from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { logFirebaseEvent } from "../../lib/firebase";
 
 export default function ClientServicesPage() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
+  const checkupPrice = availability.checkupPriceIndia
+    ? `${availability.checkupPriceIntl} (${availability.checkupPriceIndia} in India)`
+    : availability.checkupPriceIntl;
+
   const serviceOfferings = [
     {
-      title: "MVP Development",
-      timeline: "6 – 10 Weeks",
-      bestFor: "Seed & Early-Stage Startups",
-      outcome: "Launch faster with a scalable, production-ready application that impresses investors and first users.",
-      proof: "Shipped Qatar home services app (RightHand) with Stripe, maps, and real-time alerts.",
+      title: "App check-up & crash fixes",
+      timeline: "Usually within a week",
+      price: checkupPrice ? `Fixed price, from ${checkupPrice}` : "Fixed price",
+      bestFor: "Apps that crash, freeze, run slowly or get bad reviews",
+      outcome: "Find out in plain words what's wrong with your app, and get the most important problems fixed first.",
+      proof: "Fixed checkout failures in the Right Hands app and kept SOCTR's live stock charts smooth while prices stream in.",
       deliverables: [
-        "Pixel-perfect responsive iOS and Android app (Flutter)",
-        "Serverless or microservices backend structure (Go/PostgreSQL/Firebase)",
-        "Secure User Authentication & Profile management",
-        "Third-party API integrations (Payments, mapping, search)",
-        "App Store (Apple) & Google Play Store release submissions"
+        "A full check of your app on iPhone and Android",
+        "A short written report, in plain words, of what's wrong and why",
+        "A call to walk you through what I found",
+        "A fixed price for each fix, so you choose what to do next",
+        "Fixes for the most urgent crashes and bugs"
+      ],
+      colorTheme: "theme-green"
+    },
+    {
+      title: "Payments & checkout",
+      timeline: "1 – 3 weeks",
+      price: "Fixed price",
+      bestFor: "Apps that need to take payments, or lose orders at checkout",
+      outcome: "Customers can pay smoothly, and a failed or interrupted payment doesn't lose you the order.",
+      proof: "Rebuilt the Right Hands checkout in Qatar with Stripe and MyFatoorah.",
+      deliverables: [
+        "Stripe, MyFatoorah or your payment provider set up in the app",
+        "Bank security checks (3-D Secure) handled smoothly",
+        "Clear messages and an easy retry when a payment fails",
+        "Orders kept safe if a customer switches apps mid-payment",
+        "Testing on real iPhone and Android phones"
       ],
       colorTheme: "theme-blue"
     },
     {
-      title: "AI Feature Integration",
-      timeline: "2 – 4 Weeks",
-      bestFor: "SaaS products seeking intelligent automation",
-      outcome: "Enhance user retention and open high-value monetization capabilities through context-aware AI.",
-      proof: "Built ClosePitch pitchdeck parsing tools using Gemini models.",
+      title: "Live data & trading screens",
+      timeline: "1 – 3 weeks",
+      price: "Fixed price or monthly retainer",
+      bestFor: "Trading, finance and live-tracking apps",
+      outcome: "Live prices, charts and order screens that stay fast and smooth, even when the numbers change many times a second.",
+      proof: "Built smooth live stock charts for the SOCTR investing app.",
       deliverables: [
-        "Gemini API / OpenAI SDK secure integrations",
-        "Localized prompt engineering and dynamic context injection",
-        "Structured JSON schema parsing output validations in backend APIs",
-        "RAG integration with device-level caching",
-        "AI-assisted chat components and autocomplete forms"
+        "Live price and order updates in the app",
+        "Charts that update without freezing the screen",
+        "Order, watchlist and portfolio screens",
+        "Speed checks on real phones before release"
       ],
       colorTheme: "theme-purple"
     },
     {
-      title: "Product Modernization",
-      timeline: "2 – 6 Weeks",
-      bestFor: "Startups with legacy mobile architectures",
-      outcome: "Restore codebase maintainability, decrease crash rates, and prepare your product for engineering scale.",
-      proof: "Refactored Hudle B2B Partner app codebase to clean BLoC patterns, reducing API latency by 40%.",
+      title: "Upgrade an older app",
+      timeline: "2 – 6 weeks",
+      price: "Fixed price",
+      bestFor: "Apps that are slow, unstable or hard to change",
+      outcome: "A faster, more stable app that any developer can keep building on.",
+      proof: "Restructured the Hudle partner app's code and made its server calls 40% faster.",
       deliverables: [
-        "Complete package dependency upgrades and deprecations resolve",
-        "Refactoring state management to clean BLoC / Repository design patterns",
-        "Decoupling tightly bound components and modularizing repositories",
-        "Standardizing API communication layers and payload schema mappings",
-        "Integrating Git feature-branching workflows and automated builds"
-      ],
-      colorTheme: "theme-emerald"
-    },
-    {
-      title: "Performance & UX Tuning",
-      timeline: "1 – 3 Weeks",
-      bestFor: "Apps with interface lag or high load drop-offs",
-      outcome: "Improve conversion funnels, eliminate interface layout shifts, and guarantee 60fps responsiveness.",
-      proof: "Achieved 60fps constant stock ticker rendering for SOCTR Fintech app.",
-      deliverables: [
-        "Endpoint response latency caching implementations (Redis/SQLite)",
-        "Widget tree optimizations resolving redundant build cycles",
-        "Asset compression, localized caching, and bundle size reduction",
-        "Crash-analytics telemetry logging (Firebase/Sentry)",
-        "Elimination of interface layout shifts and lag frames"
+        "Outdated libraries and Flutter versions brought up to date",
+        "Slow screens and long loading times fixed",
+        "Code tidied up so new features are quicker to add",
+        "Crash reporting, so you hear about problems before users complain",
+        "Automatic test builds for every change"
       ],
       colorTheme: "theme-red"
     },
     {
-      title: "Fractional Mobile Lead",
-      timeline: "Monthly Retainer",
-      bestFor: "Founders seeking dedicated engineering velocity",
-      outcome: "Gain immediate execution capacity and senior oversight without the overhead of a full-time hire.",
-      proof: "Partnered with sports and dairy brands supporting 10K+ daily orders.",
+      title: "New app from scratch",
+      timeline: "6 – 10 weeks",
+      price: "Fixed price",
+      bestFor: "Founders and businesses launching a new app",
+      outcome: "A polished iPhone and Android app you can show to investors and your first customers.",
+      proof: "Shipped the Right Hands home services app in Qatar with payments, maps and live alerts.",
       deliverables: [
-        "20 to 40 hours per week of dedicated development capacity",
-        "Active participation in daily standups and weekly reviews",
-        "Fast feature scoping, estimations, and code reviews",
-        "Regular store updates and bug-fix deployments",
-        "Direct Slack, Discord, and Loom async syncs"
+        "One app for both iPhone and Android, built in Flutter",
+        "Sign-up, login and user profiles",
+        "Payments, maps and search where you need them",
+        "A backend for your app's data, if you don't have one",
+        "Publishing to the App Store and Google Play"
       ],
-      colorTheme: "theme-green"
+      colorTheme: "theme-emerald"
+    },
+    {
+      title: "Part-time Flutter developer",
+      timeline: "Monthly retainer",
+      price: "Monthly retainer",
+      bestFor: "Teams that need a senior app developer without a full-time hire",
+      outcome: "Get features and fixes shipped every week, with senior oversight, without hiring full-time.",
+      proof: "Worked inside product teams at HDFC Securities, Hudle and Mr. Milkman.",
+      deliverables: [
+        "Work planned around your roadmap and deadlines",
+        "New features, bug fixes and store releases",
+        "Reviews of other developers' code",
+        "A short progress video every week",
+        "Day-to-day chat in your Slack, Discord or WhatsApp"
+      ],
+      colorTheme: "theme-blue"
     }
   ];
 
@@ -106,20 +116,32 @@ export default function ClientServicesPage() {
 
   const faqData = [
     {
-      q: "Can you join an existing codebase?",
-      a: "Yes. I regularly audit, modularize, and upgrade legacy Flutter projects. I can clean up state management, restructure the architecture to BLoC/Repository design, and fix performance leaks without breaking existing production features."
+      q: "I'm not technical. Can you still help?",
+      a: "Yes. I explain what I find and what I'm doing in plain words, and tell you what each choice means for your users and your budget. You never need to read code."
     },
     {
-      q: "Can you work with our in-house backend team?",
-      a: "Absolutely. I align closely with backend engineers, working with OpenAPI/Swagger specifications, REST endpoints, or GraphQL schemas. I build robust local client-side caches to handle weak network connections smoothly."
+      q: "Can you work on an app someone else built?",
+      a: "Yes. I often start by checking an existing app, then fix what's broken and tidy up the code without breaking what already works for your users."
     },
     {
-      q: "Do you sign NDAs before project briefings?",
-      a: "Yes. I respect startup confidentiality. We can sign a mutual NDA before reviewing proprietary designs, API specifications, or existing repositories."
+      q: "How fast will the work be done?",
+      a: "We agree a deadline before I start, and I finish within it, as quickly as the work allows."
     },
     {
-      q: "How do we coordinate tasks and status updates?",
-      a: "I work out of your Slack or Discord, join standups, and track development progress inside Linear, Jira, or Trello. You get detailed async updates via Loom videos alongside clean Git PR submissions."
+      q: "Can you work with my existing developers or designer?",
+      a: "Yes. I work alongside backend developers and designers, turning their designs into the app and connecting it to your existing servers."
+    },
+    {
+      q: "Do you work with companies and agencies?",
+      a: "Yes. I've worked inside product teams at HDFC Securities, Hudle and Mr. Milkman, and with clients through the Squareboat product studio. I can join your planning, code reviews and release process."
+    },
+    {
+      q: "Do you sign NDAs?",
+      a: "Yes. We can sign an NDA before you share your designs, app or code."
+    },
+    {
+      q: "How will we stay in touch?",
+      a: "Slack, Discord or WhatsApp for quick questions, a short video every week showing progress, and a shared board so you can always see what's done and what's next."
     }
   ];
 
@@ -142,8 +164,8 @@ export default function ClientServicesPage() {
       <section className="services-title-header">
         <div className="container">
           <span className="section-tag">SERVICES</span>
-          <h1>Engineering partnerships for ambitious startups</h1>
-          <p className="subtitle">Build • Scale • Optimize • AI</p>
+          <h1>Help for your iPhone and Android app</h1>
+          <p className="subtitle">Fix • Improve • Build</p>
         </div>
       </section>
 
@@ -154,7 +176,7 @@ export default function ClientServicesPage() {
             
             {/* Left Panel: Navigation Directory */}
             <div className="cc-sidebar">
-              <span className="cc-header-lbl font-mono">SERVICES DIRECTORY</span>
+              <span className="cc-header-lbl font-mono">WHAT I CAN DO</span>
               <div className="cc-selector-list">
                 {serviceOfferings.map((service, idx) => {
                   const isActive = activeIdx === idx;
@@ -175,7 +197,7 @@ export default function ClientServicesPage() {
             {/* Right Panel: Spec Console */}
             <div className={`cc-spec-board ${activeService.colorTheme}`}>
               <div className="cc-spec-header">
-                <span className="cc-header-lbl font-mono">ACTIVE ENGAGEMENT SPECIFICATION</span>
+                <span className="cc-header-lbl font-mono">DETAILS</span>
                 <h2>{activeService.title}</h2>
               </div>
 
@@ -189,18 +211,23 @@ export default function ClientServicesPage() {
                   </div>
 
                   <div className="cc-meta-item">
+                    <span className="cc-meta-lbl font-mono">PRICE</span>
+                    <span className="cc-meta-val">{activeService.price}</span>
+                  </div>
+
+                  <div className="cc-meta-item">
                     <span className="cc-meta-lbl font-mono">BEST FOR</span>
                     <span className="cc-meta-val">{activeService.bestFor}</span>
                   </div>
 
                   <div className="cc-meta-item">
-                    <span className="cc-meta-lbl font-mono">BUSINESS OUTCOME</span>
+                    <span className="cc-meta-lbl font-mono">WHAT YOU GET</span>
                     <span className="cc-meta-val text-primary">{activeService.outcome}</span>
                   </div>
 
                   {activeService.proof && (
                     <div className="cc-meta-item cc-proof-item">
-                      <span className="cc-meta-lbl font-mono text-emerald">🚀 SHIPPED PROOF</span>
+                      <span className="cc-meta-lbl font-mono text-emerald">DONE BEFORE</span>
                       <span className="cc-meta-val">{activeService.proof}</span>
                     </div>
                   )}
@@ -208,7 +235,7 @@ export default function ClientServicesPage() {
 
                 {/* Deliverables column */}
                 <div className="cc-spec-deliverables-col">
-                  <span className="cc-meta-lbl font-mono">DELIVERABLES</span>
+                  <span className="cc-meta-lbl font-mono">INCLUDES</span>
                   <ul className="cc-checklist">
                     {activeService.deliverables.map((item, dIdx) => (
                       <li key={dIdx}>
@@ -228,7 +255,7 @@ export default function ClientServicesPage() {
                   className="cc-action-btn card-glass"
                   onClick={() => logFirebaseEvent("click_service_contact", { service: activeService.title })}
                 >
-                  <span>Schedule Discovery Call</span>
+                  <span>Tell me about your app</span>
                   <ArrowRight size={14} />
                 </Link>
               </div>
@@ -243,53 +270,53 @@ export default function ClientServicesPage() {
       <section className="process-roadmap-section">
         <div className="container">
           <div className="section-header text-center m-b-50">
-            <span className="section-tag">ENGINEERING PROCESS</span>
-            <h2 className="section-title">How I Build</h2>
+            <span className="section-tag">HOW IT WORKS</span>
+            <h2 className="section-title">From first message to finished app</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              A structured roadmap designed to maintain velocity, prevent bottlenecks, and guarantee stable releases.
+              Clear steps, so you always know what&apos;s happening and what comes next.
             </p>
           </div>
 
           <div className="process-flow-row">
             <div className="process-step card-glass">
               <span className="step-num font-mono">01</span>
-              <h4>Discovery</h4>
-              <p>Understanding scope, defining targets, aligning architectures.</p>
+              <h4>Free call</h4>
+              <p>We talk about your app, your goals, your deadline and your budget.</p>
             </div>
             <div className="process-arrow">&rarr;</div>
             
             <div className="process-step card-glass">
               <span className="step-num font-mono">02</span>
-              <h4>Architecture</h4>
-              <p>Designing structures, mapping schemas, scoping libraries.</p>
+              <h4>Fixed plan</h4>
+              <p>You get a written plan with milestones and a fixed price.</p>
             </div>
             <div className="process-arrow">&rarr;</div>
 
             <div className="process-step card-glass">
               <span className="step-num font-mono">03</span>
-              <h4>Development</h4>
-              <p>Writing type-safe widgets, binding APIs, injecting state.</p>
+              <h4>Building</h4>
+              <p>I do the work and send you a short video and a test version every week.</p>
             </div>
             <div className="process-arrow">&rarr;</div>
 
             <div className="process-step card-glass">
               <span className="step-num font-mono">04</span>
-              <h4>QA</h4>
-              <p>Profiling memory leaks, testing layouts, verifying API bounds.</p>
+              <h4>Testing</h4>
+              <p>I test on real iPhones and Android phones and fix what I find.</p>
             </div>
             <div className="process-arrow">&rarr;</div>
 
             <div className="process-step card-glass">
               <span className="step-num font-mono">05</span>
-              <h4>Release</h4>
-              <p>Publishing app bundles, building stores, enabling tracking.</p>
+              <h4>Launch</h4>
+              <p>I publish to the App Store and Google Play for you.</p>
             </div>
             <div className="process-arrow">&rarr;</div>
 
             <div className="process-step card-glass">
               <span className="step-num font-mono">06</span>
               <h4>Support</h4>
-              <p>Monitoring crash rates, refactoring logs, launching sprints.</p>
+              <p>I watch for crashes after launch and fix anything urgent.</p>
             </div>
           </div>
         </div>
@@ -299,10 +326,10 @@ export default function ClientServicesPage() {
       <section className="metrics-dashboard-section">
         <div className="container">
           <div className="section-header text-center m-b-50">
-            <span className="section-tag">PERFORMANCE METRICS</span>
-            <h2 className="section-title">Verified App Improvements</h2>
+            <span className="section-tag">WHAT I IMPROVE</span>
+            <h2 className="section-title">Things your users will notice</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Outcome-based engineering targets that translate directly to user retention and conversions.
+              A faster, steadier app keeps more of your users and makes more of them pay.
             </p>
           </div>
 
@@ -310,88 +337,33 @@ export default function ClientServicesPage() {
             <div className="metric-item-card card-glass">
               <div className="metric-header">
                 <span className="metric-arrow text-emerald">&darr;</span>
-                <h3>Startup Time</h3>
+                <h3>Opens faster</h3>
               </div>
-              <p>Optimized image loading, lightweight initialization scripts, and asset pruning to boost bootstrap speeds.</p>
+              <p>Lighter images and less work at launch, so the app opens quickly.</p>
             </div>
 
             <div className="metric-item-card card-glass">
               <div className="metric-header">
                 <span className="metric-arrow text-emerald">&darr;</span>
-                <h3>Network Payload</h3>
+                <h3>Loads faster</h3>
               </div>
-              <p>Implemented payload caching with SQLite/Redis, payload compression, and request consolidation.</p>
+              <p>Data is saved on the phone and sent in smaller pieces, so screens load quickly even on weak internet.</p>
             </div>
 
             <div className="metric-item-card card-glass">
               <div className="metric-header">
                 <span className="metric-arrow text-blue">&uarr;</span>
-                <h3>UI Framerate</h3>
+                <h3>Scrolls smoothly</h3>
               </div>
-              <p>Refactored rendering trees, pruned redundant builds, and stabilized frame times to constant 60fps.</p>
+              <p>Screens are reworked so scrolling and animations don&apos;t stutter or freeze.</p>
             </div>
 
             <div className="metric-item-card card-glass">
               <div className="metric-header">
                 <span className="metric-arrow text-blue">&uarr;</span>
-                <h3>Stability Rate</h3>
+                <h3>Crashes less</h3>
               </div>
-              <p>Configured crash-reporting pipelines and fixed exceptions to maintain 99.9% crash-free sessions.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stack ASCII Progress Meters */}
-      <section className="stack-meters-section">
-        <div className="container">
-          <div className="section-header text-center m-b-50">
-            <span className="section-tag">ENGINEERING STACK</span>
-            <h2 className="section-title">Core Technology Capability</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Command line ascii visualizer showing primary core development competencies.
-            </p>
-          </div>
-
-          <div className="meters-grid">
-            <div className="ascii-card card-glass">
-              <div className="ascii-header">
-                <span className="ascii-lbl">Flutter / Dart (Cross-Platform Mobile)</span>
-                <span className="ascii-val">95%</span>
-              </div>
-              <div className="ascii-bar text-blue font-mono">
-                ██████████████████████████████░░
-              </div>
-            </div>
-
-            <div className="ascii-card card-glass">
-              <div className="ascii-header">
-                <span className="ascii-lbl">Go / Golang (SaaS Backends & APIs)</span>
-                <span className="ascii-val">90%</span>
-              </div>
-              <div className="ascii-bar text-emerald font-mono">
-                ████████████████████████████░░░░
-              </div>
-            </div>
-
-            <div className="ascii-card card-glass">
-              <div className="ascii-header">
-                <span className="ascii-lbl">Firebase Suite (Serverless & Real-time Ops)</span>
-                <span className="ascii-val">85%</span>
-              </div>
-              <div className="ascii-bar text-purple font-mono">
-                ██████████████████████████░░░░░░
-              </div>
-            </div>
-
-            <div className="ascii-card card-glass">
-              <div className="ascii-header">
-                <span className="ascii-lbl">PostgreSQL / SQL (Database Architecture)</span>
-                <span className="ascii-val">80%</span>
-              </div>
-              <div className="ascii-bar text-red font-mono">
-                ████████████████████████░░░░░░░░
-              </div>
+              <p>Crash reports are set up and the causes fixed, so fewer users see the app close on them.</p>
             </div>
           </div>
         </div>
@@ -401,10 +373,10 @@ export default function ClientServicesPage() {
       <section className="engagement-models-section">
         <div className="container">
           <div className="section-header text-center m-b-50">
-            <span className="section-tag">PARTNERSHIP TYPES</span>
-            <h2 className="section-title">Engagement Models</h2>
+            <span className="section-tag">WAYS TO WORK TOGETHER</span>
+            <h2 className="section-title">Pick what fits you</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Standard partnership models configured like macOS console application windows.
+              Start small with a one-off job, or keep me on your team every month.
             </p>
           </div>
 
@@ -418,16 +390,16 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">project_mvp.sh</span>
+                <span className="macos-title font-mono">Option 1</span>
               </div>
               <div className="macos-content">
-                <h3>PROJECT-BASED MVP</h3>
-                <p className="macos-subtitle-desc">Perfect for launching fresh products.</p>
+                <h3>ONE-OFF JOB</h3>
+                <p className="macos-subtitle-desc">A check-up, a fix, payments, or a new feature.</p>
                 <div className="macos-divider"></div>
                 <ul className="macos-specs">
-                  <li><strong>Timeline:</strong> 6 – 10 weeks</li>
-                  <li><strong>Budget:</strong> Fixed-price scope</li>
-                  <li><strong>Best For:</strong> Seed stage founders</li>
+                  <li><strong>Price:</strong> {checkupPrice ? `Fixed, from ${checkupPrice}` : "Fixed, agreed up front"}</li>
+                  <li><strong>Timeline:</strong> Agreed before I start</li>
+                  <li><strong>Best for:</strong> A clear problem to solve</li>
                 </ul>
               </div>
             </div>
@@ -440,16 +412,16 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">retainer_sprints.conf</span>
+                <span className="macos-title font-mono">Option 2</span>
               </div>
               <div className="macos-content">
-                <h3>RETAINER SPRINTS</h3>
-                <p className="macos-subtitle-desc">Active sprint velocity for existing apps.</p>
+                <h3>PART-TIME DEVELOPER</h3>
+                <p className="macos-subtitle-desc">Steady progress on an app that keeps growing.</p>
                 <div className="macos-divider"></div>
                 <ul className="macos-specs">
-                  <li><strong>Capacity:</strong> 20 or 40 hours/week</li>
-                  <li><strong>Duration:</strong> Long-term partnership</li>
-                  <li><strong>Best For:</strong> Active scaling teams</li>
+                  <li><strong>Deadlines:</strong> Agreed with you up front</li>
+                  <li><strong>Price:</strong> Monthly retainer</li>
+                  <li><strong>Best for:</strong> Teams shipping every week</li>
                 </ul>
               </div>
             </div>
@@ -462,16 +434,16 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">consulting_audit.log</span>
+                <span className="macos-title font-mono">Option 3</span>
               </div>
               <div className="macos-content">
-                <h3>TECHNICAL CONSULTING</h3>
-                <p className="macos-subtitle-desc">Architecture and deep analysis layers.</p>
+                <h3>NEW APP</h3>
+                <p className="macos-subtitle-desc">From idea to the App Store and Google Play.</p>
                 <div className="macos-divider"></div>
                 <ul className="macos-specs">
-                  <li><strong>Timeline:</strong> Milestone-based</li>
-                  <li><strong>Scope:</strong> Audits & Reviews</li>
-                  <li><strong>Best For:</strong> Legacy restructuring</li>
+                  <li><strong>Timeline:</strong> 6 – 10 weeks</li>
+                  <li><strong>Price:</strong> Fixed, agreed up front</li>
+                  <li><strong>Best for:</strong> Founders launching something new</li>
                 </ul>
               </div>
             </div>
@@ -485,9 +457,9 @@ export default function ClientServicesPage() {
         <div className="container">
           <div className="section-header text-center m-b-50">
             <span className="section-tag">FAQ</span>
-            <h2 className="section-title">Founder Inquiries</h2>
+            <h2 className="section-title">Common questions</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Clear answers to the most common questions raised by product leaders and founders.
+              Straight answers to what business owners and teams usually ask me first.
             </p>
           </div>
 
@@ -526,12 +498,12 @@ export default function ClientServicesPage() {
                 <span className="av-val text-emerald">{availability.text}</span>
               </div>
               <div className="av-item">
-                <span className="av-lbl font-mono">CAPACITY</span>
-                <span className="av-val text-purple">{availability.capacity}</span>
+                <span className="av-lbl font-mono">DELIVERY</span>
+                <span className="av-val text-purple">{availability.promise}</span>
               </div>
               <div className="av-item">
-                <span className="av-lbl font-mono">RESPONSE SPEED</span>
-                <span className="av-val text-blue">&lt;24 Hours</span>
+                <span className="av-lbl font-mono">REPLY TIME</span>
+                <span className="av-val text-blue">Within 24 hours</span>
               </div>
             </div>
           </div>
@@ -543,18 +515,20 @@ export default function ClientServicesPage() {
         <div className="container">
           <div className="footer-cta-card card-glass">
             <div className="cta-txt-col">
-              <span className="cc-header-lbl font-mono text-purple">READY TO BUILD?</span>
-              <h2>Let's discuss your product.</h2>
-              <p>Configure a sprint engagement layer to ship your application with a senior partner.</p>
+              <span className="cc-header-lbl font-mono text-purple">NEXT STEP</span>
+              <h2>Tell me about your app.</h2>
+              <p>Send a few lines about what&apos;s going wrong or what you want built. I reply within 24 hours.</p>
             </div>
-            <Link 
-              href="/contact" 
+            <a
+              href={availability.bookingUrl || "/contact"}
+              target={availability.bookingUrl ? "_blank" : undefined}
+              rel={availability.bookingUrl ? "noopener noreferrer" : undefined}
               className="btn btn-primary"
               onClick={() => logFirebaseEvent("click_final_services_cta", {})}
             >
-              Schedule Discovery Call
+              Book a free call
               <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -572,7 +546,7 @@ export default function ClientServicesPage() {
         .services-title-header h1 {
           font-size: 48px;
           font-weight: 800;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
           letter-spacing: -0.02em;
         }
@@ -633,7 +607,7 @@ export default function ClientServicesPage() {
           transition: all 0.25s ease;
         }
         .cc-selector-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(255, 255, 255, 0.02);
         }
         .selector-icon {
@@ -644,34 +618,34 @@ export default function ClientServicesPage() {
 
         /* Selector states */
         .cc-selector-btn.active.theme-blue {
-          background: rgba(59, 130, 246, 0.06);
-          color: #3b82f6;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-blue .selector-icon { color: #3b82f6; }
+        .cc-selector-btn.active.theme-blue .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-emerald {
-          background: rgba(16, 185, 129, 0.06);
-          color: #10b981;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-emerald .selector-icon { color: #10b981; }
+        .cc-selector-btn.active.theme-emerald .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-purple {
-          background: rgba(168, 85, 247, 0.06);
-          color: #a855f7;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-purple .selector-icon { color: #a855f7; }
+        .cc-selector-btn.active.theme-purple .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-red {
-          background: rgba(239, 68, 68, 0.06);
-          color: #ef4444;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-red .selector-icon { color: #ef4444; }
+        .cc-selector-btn.active.theme-red .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-green {
-          background: rgba(34, 197, 94, 0.06);
-          color: #22c55e;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-green .selector-icon { color: #22c55e; }
+        .cc-selector-btn.active.theme-green .selector-icon { color: #c6f25e; }
 
         /* CC Spec Board */
         .cc-spec-board {
@@ -682,11 +656,11 @@ export default function ClientServicesPage() {
           background: rgba(var(--cc-accent-rgb), 0.005);
           transition: background 0.4s ease;
         }
-        .cc-spec-board.theme-blue { --cc-accent: #3b82f6; --cc-accent-rgb: 59, 130, 246; }
-        .cc-spec-board.theme-emerald { --cc-accent: #10b981; --cc-accent-rgb: 16, 185, 129; }
-        .cc-spec-board.theme-purple { --cc-accent: #a855f7; --cc-accent-rgb: 168, 85, 247; }
-        .cc-spec-board.theme-red { --cc-accent: #ef4444; --cc-accent-rgb: 239, 68, 68; }
-        .cc-spec-board.theme-green { --cc-accent: #22c55e; --cc-accent-rgb: 34, 197, 94; }
+        .cc-spec-board.theme-blue { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-emerald { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-purple { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-red { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-green { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
 
         .cc-spec-header {
           border-bottom: 1px solid var(--border-color);
@@ -696,7 +670,7 @@ export default function ClientServicesPage() {
         .cc-spec-header h2 {
           font-size: 28px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-top: 6px;
         }
 
@@ -773,7 +747,7 @@ export default function ClientServicesPage() {
           font-family: var(--font-headings);
           font-size: 13px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(var(--cc-accent-rgb), 0.08);
           border: 1px solid rgba(var(--cc-accent-rgb), 0.25);
           cursor: pointer;
@@ -818,7 +792,7 @@ export default function ClientServicesPage() {
         .process-step h4 {
           font-size: 14.5px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .process-step p {
           font-size: 12px;
@@ -862,7 +836,7 @@ export default function ClientServicesPage() {
         .metric-item-card h3 {
           font-size: 16px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .metric-item-card p {
           font-size: 13px;
@@ -897,7 +871,7 @@ export default function ClientServicesPage() {
           color: var(--text-secondary);
         }
         .ascii-val {
-          color: #fff;
+          color: var(--text-primary);
         }
         .ascii-bar {
           font-size: 18px;
@@ -952,7 +926,7 @@ export default function ClientServicesPage() {
         .macos-content h3 {
           font-size: 16px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 4px;
         }
         .macos-subtitle-desc {
@@ -973,7 +947,7 @@ export default function ClientServicesPage() {
           color: var(--text-secondary);
         }
         .macos-specs li strong {
-          color: #fff;
+          color: var(--text-primary);
         }
 
         /* FAQ Accordion */
@@ -1001,7 +975,7 @@ export default function ClientServicesPage() {
           padding: 20px 24px;
           background: transparent;
           border: none;
-          color: #fff;
+          color: var(--text-primary);
           cursor: pointer;
           text-align: left;
         }
@@ -1093,7 +1067,7 @@ export default function ClientServicesPage() {
         .cta-txt-col h2 {
           font-size: 28px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin: 6px 0;
         }
         .cta-txt-col p {
@@ -1120,7 +1094,7 @@ export default function ClientServicesPage() {
         /* Responsive */
         @media (max-width: 1024px) {
           .command-center-panel {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .cc-sidebar {
             border-right: none;
@@ -1128,12 +1102,11 @@ export default function ClientServicesPage() {
           }
           .cc-selector-list {
             flex-direction: row;
-            overflow-x: auto;
-            padding-bottom: 6px;
+            flex-wrap: wrap;
           }
           .cc-selector-btn {
-            white-space: nowrap;
             width: auto;
+            border: 1px solid var(--border-color);
           }
           .cc-spec-board {
             padding: 24px;

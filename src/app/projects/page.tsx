@@ -2,22 +2,22 @@ import { Metadata } from "next";
 import ClientProjectsPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "Case Studies | Ashwani Singh, Flutter Developer" },
   description:
-    "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
+    "Case studies of iPhone and Android apps I've shipped, including Right Hands, SOCTR, Hudle and Mr. Milkman: the problem, what I built and the results.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+    title: "Case Studies | Ashwani Singh, Flutter Developer",
     description:
-      "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
+      "Case studies of iPhone and Android apps I've shipped, including Right Hands, SOCTR, Hudle and Mr. Milkman: the problem, what I built and the results.",
     url: "https://ashwanisng.com/projects",
   },
   twitter: {
-    title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+    title: "Case Studies | Ashwani Singh, Flutter Developer",
     description:
-      "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
+      "Case studies of iPhone and Android apps I've shipped, including Right Hands, SOCTR, Hudle and Mr. Milkman: the problem, what I built and the results.",
   },
 };
 

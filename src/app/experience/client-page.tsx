@@ -17,7 +17,7 @@ export default function ClientExperiencePage() {
       ]
     },
     {
-      company: "RightHand",
+      company: "Right Hands",
       role: "Freelance Flutter Developer",
       period: "May 2025 – Feb 2026",
       location: "Qatar (Remote)",
@@ -34,7 +34,7 @@ export default function ClientExperiencePage() {
       role: "Mobile Engineer",
       period: "Feb 2024 – Jan 2026",
       location: "New Delhi, India (Hybrid)",
-      tech: "Flutter, Dart, BLoC, AppsFlyer, Mix-Panel, REST APIs, Codemagic",
+      tech: "Flutter, Dart, BLoC, AppsFlyer, Mixpanel, REST APIs, Codemagic",
       achievements: [
         "Led the redesign of the app's interface by developing custom Flutter widgets and optimizing layout structures, achieving a 30% boost in user engagement.",
         "Streamlined API integrations with caching strategies, reducing latency by 40% and improving app responsiveness.",
@@ -222,7 +222,7 @@ export default function ClientExperiencePage() {
         }
         .role-company-group h3 {
           font-size: 20px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .company-meta {
           font-size: 13.5px;
@@ -249,7 +249,7 @@ export default function ClientExperiencePage() {
           font-size: 12px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           display: block;
           margin-bottom: 8px;
         }
@@ -272,7 +272,7 @@ export default function ClientExperiencePage() {
           font-size: 13px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
         }
         .achievements-bullet-list {

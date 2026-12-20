@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resume" },
   openGraph: {
     title: "Resume | Ashwani Singh — Flutter Engineer",
-    description: "Full professional background, skills, and achievements for Ashwani Kumar Singh — Mobile Product Engineer specializing in Flutter, Go, and AWS.",
+    description: "Full professional background, skills, and achievements for Ashwani Kumar Singh — Senior Flutter Developer specializing in Flutter, Go, and AWS.",
     url: "/resume",
   },
 };

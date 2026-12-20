@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Flutter MVP development, product modernization, AI feature integration, and ongoing engineering support for startups. Fixed-price and retainer engagement models.",
+  description: "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
   alternates: { canonical: "/services" },
   openGraph: {
     title: "Services | Ashwani Singh — Flutter & Mobile Engineering",
-    description: "MVP builds, product modernization, AI integration, and performance optimization for startup teams. Flexible project-based and retainer models.",
+    description: "Help for iPhone and Android apps: fix crashes, add payments, speed things up, or build something new.",
     url: "/services",
   },
 };

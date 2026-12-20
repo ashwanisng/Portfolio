@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientExperiencePage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Professional Work Experience Timeline | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "Work Experience | Ashwani Singh, Flutter Developer" },
   description:
     "Review my professional history as a Senior Flutter Engineer at HDFC Securities, Hudle, and MrMilkMan. Core milestones, achievements, and impact.",
   alternates: {
     canonical: "/experience",
   },
   openGraph: {
-    title: "Professional Work Experience Timeline | Ashwani Singh - Mobile Product Engineer",
+    title: "Work Experience | Ashwani Singh, Flutter Developer",
     description:
       "Review my professional history as a Senior Flutter Engineer at HDFC Securities, Hudle, and MrMilkMan. Core milestones, achievements, and impact.",
     url: "https://ashwanisng.com/experience",
   },
   twitter: {
-    title: "Professional Work Experience Timeline | Ashwani Singh - Mobile Product Engineer",
+    title: "Work Experience | Ashwani Singh, Flutter Developer",
     description:
       "Review my professional history as a Senior Flutter Engineer at HDFC Securities, Hudle, and MrMilkMan. Core milestones, achievements, and impact.",
   },

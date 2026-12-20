@@ -2,22 +2,22 @@ import { Metadata } from "next";
 import ClientServicesPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Engineering Services & Capabilities | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "App Fixes, Payments & New Apps | Ashwani Singh" },
   description:
-    "Hire me as a contract engineer or MVP builder. Flutter mobile app development, codebase performance tuning, AI integrations, and dedicated consulting support.",
+    "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Engineering Services & Capabilities | Ashwani Singh - Mobile Product Engineer",
+    title: "App Fixes, Payments & New Apps | Ashwani Singh",
     description:
-      "Hire me as a contract engineer or MVP builder. Flutter mobile app development, codebase performance tuning, AI integrations, and dedicated consulting support.",
+      "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
     url: "https://ashwanisng.com/services",
   },
   twitter: {
-    title: "Engineering Services & Capabilities | Ashwani Singh - Mobile Product Engineer",
+    title: "App Fixes, Payments & New Apps | Ashwani Singh",
     description:
-      "Hire me as a contract engineer or MVP builder. Flutter mobile app development, codebase performance tuning, AI integrations, and dedicated consulting support.",
+      "App check-ups and crash fixes, payments, live data screens, upgrades for older apps, new Flutter apps, and part-time help. Fixed prices agreed up front.",
   },
 };
 
