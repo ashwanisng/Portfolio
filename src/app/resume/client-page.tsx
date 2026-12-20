@@ -465,7 +465,7 @@ export default function ClientResumePage() {
         }
         .cv-section-title h2 {
           font-size: 20px;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 600;
         }
 
@@ -482,7 +482,7 @@ export default function ClientResumePage() {
           transition: border-color 0.3s ease;
         }
         .cv-exp-card:hover {
-          border-color: rgba(59, 130, 246, 0.2);
+          border-color: rgba(198, 242, 94, 0.2);
         }
         .cv-exp-header {
           display: flex;
@@ -494,7 +494,7 @@ export default function ClientResumePage() {
         }
         .cv-exp-header h3 {
           font-size: 18px;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 600;
         }
         .cv-company {
@@ -574,7 +574,7 @@ export default function ClientResumePage() {
         .cv-awards-list li strong {
           display: block;
           font-size: 13px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 4px;
         }
         .cv-awards-list li p {

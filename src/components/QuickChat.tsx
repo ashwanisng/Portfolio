@@ -75,7 +75,7 @@ export default function QuickChat() {
           transition: var(--transition-normal);
           font-family: var(--font-headings);
           font-weight: 500;
-          color: #fff;
+          color: var(--text-primary);
           background: var(--glass-bg);
           border: 1px solid var(--glass-border);
         }

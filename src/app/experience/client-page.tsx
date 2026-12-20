@@ -222,7 +222,7 @@ export default function ClientExperiencePage() {
         }
         .role-company-group h3 {
           font-size: 20px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .company-meta {
           font-size: 13.5px;
@@ -249,7 +249,7 @@ export default function ClientExperiencePage() {
           font-size: 12px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           display: block;
           margin-bottom: 8px;
         }
@@ -272,7 +272,7 @@ export default function ClientExperiencePage() {
           font-size: 13px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
         }
         .achievements-bullet-list {

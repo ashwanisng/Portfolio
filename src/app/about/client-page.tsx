@@ -272,7 +272,7 @@ export default function ClientAboutPage() {
           margin-bottom: 12px;
         }
         .principle-card h4 {
-          color: #fff;
+          color: var(--text-primary);
           font-size: 14px;
           margin-bottom: 8px;
           font-weight: 600;
@@ -299,7 +299,7 @@ export default function ClientAboutPage() {
           position: absolute;
           width: 260px;
           height: 260px;
-          background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.04) 60%, rgba(0,0,0,0) 80%);
+          background: radial-gradient(circle, rgba(198, 242, 94, 0.15) 0%, rgba(198, 242, 94, 0.04) 60%, rgba(0,0,0,0) 80%);
           filter: blur(30px);
         }
         .profile-badge-card {
@@ -348,17 +348,17 @@ export default function ClientAboutPage() {
           width: 72px;
           height: 72px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+          background: linear-gradient(135deg, #c6f25e, #c6f25e);
           display: flex;
           align-items: center;
           justify-content: center;
           font-family: var(--font-headings);
           font-weight: 700;
           font-size: 24px;
-          color: #fff;
+          color: var(--text-primary);
           margin: 0 auto 16px;
           border: 2px solid rgba(255, 255, 255, 0.1);
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+          box-shadow: 0 0 20px rgba(198, 242, 94, 0.3);
         }
         .profile-badge-card h3 {
           font-size: 18px;
@@ -413,7 +413,7 @@ export default function ClientAboutPage() {
         }
         .p-field-val {
           font-size: 14px;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 500;
           font-family: var(--font-headings);
         }
@@ -467,13 +467,13 @@ export default function ClientAboutPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+          box-shadow: 0 0 15px rgba(198, 242, 94, 0.2);
           transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .timeline-node:hover .marker-icon-wrapper {
           transform: scale(1.15);
           border-color: var(--accent-blue);
-          box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+          box-shadow: 0 0 20px rgba(198, 242, 94, 0.4);
         }
         .timeline-body-wrapper {
           position: relative;
@@ -491,7 +491,7 @@ export default function ClientAboutPage() {
         .timeline-card:hover {
           transform: translateX(8px);
           background: rgba(255, 255, 255, 0.02);
-          border-color: rgba(59, 130, 246, 0.15);
+          border-color: rgba(198, 242, 94, 0.15);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
         .timeline-card-header {
@@ -505,8 +505,8 @@ export default function ClientAboutPage() {
           font-size: 11px;
           font-weight: 700;
           color: var(--accent-blue-light);
-          background: rgba(59, 130, 246, 0.08);
-          border: 1px solid rgba(59, 130, 246, 0.15);
+          background: rgba(198, 242, 94, 0.08);
+          border: 1px solid rgba(198, 242, 94, 0.15);
           padding: 4px 10px;
           border-radius: 12px;
           text-transform: uppercase;
@@ -519,7 +519,7 @@ export default function ClientAboutPage() {
         .timeline-card h3 {
           font-size: 20px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
           line-height: 1.3;
         }

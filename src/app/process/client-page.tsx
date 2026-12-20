@@ -207,7 +207,7 @@ export default function ClientProcessPage() {
           background: var(--bg-primary);
           border: 2.5px solid var(--accent-blue);
           top: 40px;
-          box-shadow: 0 0 10px rgba(37, 99, 235, 0.3);
+          box-shadow: 0 0 10px rgba(198, 242, 94, 0.3);
         }
         .timeline-step-row.even .timeline-step-card::before {
           right: -31px;
@@ -241,7 +241,7 @@ export default function ClientProcessPage() {
         }
         .step-title-col h3 {
           font-size: 18px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .icon-row-meta {
           display: flex;
@@ -265,7 +265,7 @@ export default function ClientProcessPage() {
           font-size: 12px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
         }
         .outputs-list {

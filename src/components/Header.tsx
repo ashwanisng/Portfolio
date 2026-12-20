@@ -174,7 +174,7 @@ export default function Header() {
           font-family: var(--font-headings);
           font-weight: 700;
           font-size: 16px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .logo-badge {
           background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
@@ -203,7 +203,7 @@ export default function Header() {
           padding: 4px 0;
         }
         .navbar-link:hover, .navbar-link.active {
-          color: #fff;
+          color: var(--text-primary);
         }
         .navbar-link::after {
           content: '';
@@ -227,7 +227,7 @@ export default function Header() {
           display: none;
           background: none;
           border: none;
-          color: #fff;
+          color: var(--text-primary);
           cursor: pointer;
           padding: 4px;
         }
@@ -326,7 +326,7 @@ export default function Header() {
         }
 
         .mobile-drawer-link:hover, .mobile-drawer-link.active {
-          color: #fff;
+          color: var(--text-primary);
         }
         .drawer-link-num {
           font-family: monospace;
@@ -382,7 +382,7 @@ export default function Header() {
           color: var(--text-secondary);
         }
         .drawer-socials a:hover {
-          color: #fff;
+          color: var(--text-primary);
         }
 
         @media (max-width: 1024px) {

@@ -542,7 +542,7 @@ export default function ClientServicesPage() {
         .services-title-header h1 {
           font-size: 48px;
           font-weight: 800;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
           letter-spacing: -0.02em;
         }
@@ -603,7 +603,7 @@ export default function ClientServicesPage() {
           transition: all 0.25s ease;
         }
         .cc-selector-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(255, 255, 255, 0.02);
         }
         .selector-icon {
@@ -614,34 +614,34 @@ export default function ClientServicesPage() {
 
         /* Selector states */
         .cc-selector-btn.active.theme-blue {
-          background: rgba(59, 130, 246, 0.06);
-          color: #3b82f6;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-blue .selector-icon { color: #3b82f6; }
+        .cc-selector-btn.active.theme-blue .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-emerald {
-          background: rgba(16, 185, 129, 0.06);
-          color: #10b981;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-emerald .selector-icon { color: #10b981; }
+        .cc-selector-btn.active.theme-emerald .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-purple {
-          background: rgba(168, 85, 247, 0.06);
-          color: #a855f7;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-purple .selector-icon { color: #a855f7; }
+        .cc-selector-btn.active.theme-purple .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-red {
-          background: rgba(239, 68, 68, 0.06);
-          color: #ef4444;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-red .selector-icon { color: #ef4444; }
+        .cc-selector-btn.active.theme-red .selector-icon { color: #c6f25e; }
 
         .cc-selector-btn.active.theme-green {
-          background: rgba(34, 197, 94, 0.06);
-          color: #22c55e;
+          background: rgba(198, 242, 94, 0.06);
+          color: #c6f25e;
         }
-        .cc-selector-btn.active.theme-green .selector-icon { color: #22c55e; }
+        .cc-selector-btn.active.theme-green .selector-icon { color: #c6f25e; }
 
         /* CC Spec Board */
         .cc-spec-board {
@@ -652,11 +652,11 @@ export default function ClientServicesPage() {
           background: rgba(var(--cc-accent-rgb), 0.005);
           transition: background 0.4s ease;
         }
-        .cc-spec-board.theme-blue { --cc-accent: #3b82f6; --cc-accent-rgb: 59, 130, 246; }
-        .cc-spec-board.theme-emerald { --cc-accent: #10b981; --cc-accent-rgb: 16, 185, 129; }
-        .cc-spec-board.theme-purple { --cc-accent: #a855f7; --cc-accent-rgb: 168, 85, 247; }
-        .cc-spec-board.theme-red { --cc-accent: #ef4444; --cc-accent-rgb: 239, 68, 68; }
-        .cc-spec-board.theme-green { --cc-accent: #22c55e; --cc-accent-rgb: 34, 197, 94; }
+        .cc-spec-board.theme-blue { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-emerald { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-purple { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-red { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-green { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
 
         .cc-spec-header {
           border-bottom: 1px solid var(--border-color);
@@ -666,7 +666,7 @@ export default function ClientServicesPage() {
         .cc-spec-header h2 {
           font-size: 28px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-top: 6px;
         }
 
@@ -743,7 +743,7 @@ export default function ClientServicesPage() {
           font-family: var(--font-headings);
           font-size: 13px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(var(--cc-accent-rgb), 0.08);
           border: 1px solid rgba(var(--cc-accent-rgb), 0.25);
           cursor: pointer;
@@ -788,7 +788,7 @@ export default function ClientServicesPage() {
         .process-step h4 {
           font-size: 14.5px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .process-step p {
           font-size: 12px;
@@ -832,7 +832,7 @@ export default function ClientServicesPage() {
         .metric-item-card h3 {
           font-size: 16px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .metric-item-card p {
           font-size: 13px;
@@ -867,7 +867,7 @@ export default function ClientServicesPage() {
           color: var(--text-secondary);
         }
         .ascii-val {
-          color: #fff;
+          color: var(--text-primary);
         }
         .ascii-bar {
           font-size: 18px;
@@ -922,7 +922,7 @@ export default function ClientServicesPage() {
         .macos-content h3 {
           font-size: 16px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 4px;
         }
         .macos-subtitle-desc {
@@ -943,7 +943,7 @@ export default function ClientServicesPage() {
           color: var(--text-secondary);
         }
         .macos-specs li strong {
-          color: #fff;
+          color: var(--text-primary);
         }
 
         /* FAQ Accordion */
@@ -971,7 +971,7 @@ export default function ClientServicesPage() {
           padding: 20px 24px;
           background: transparent;
           border: none;
-          color: #fff;
+          color: var(--text-primary);
           cursor: pointer;
           text-align: left;
         }
@@ -1063,7 +1063,7 @@ export default function ClientServicesPage() {
         .cta-txt-col h2 {
           font-size: 28px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin: 6px 0;
         }
         .cta-txt-col p {

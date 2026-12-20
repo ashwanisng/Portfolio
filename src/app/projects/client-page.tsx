@@ -704,8 +704,8 @@ lib/
           width: 100%;
           height: 100%;
           background-image: 
-            radial-gradient(circle at 20% 10%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
-            radial-gradient(circle at 80% 60%, rgba(168, 85, 247, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 20% 10%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 80% 60%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
             linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
             linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
           background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
@@ -723,7 +723,7 @@ lib/
         .projects-hero h1 {
           font-size: 54px;
           margin-bottom: 16px;
-          background: linear-gradient(135deg, #fff 30%, #a855f7 100%);
+          background: linear-gradient(135deg, #fff 30%, #c6f25e 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -753,7 +753,7 @@ lib/
           font-family: var(--font-headings);
           font-size: 32px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .stat-label {
           font-size: 12px;
@@ -765,7 +765,7 @@ lib/
           color: #10b981;
         }
         .stat-card.font-purple .stat-num {
-          color: #a855f7;
+          color: #c6f25e;
         }
 
         /* Console Section */
@@ -799,11 +799,11 @@ lib/
           transition: var(--transition-fast);
         }
         .filter-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
           background: rgba(255,255,255,0.02);
         }
         .filter-btn.active {
-          color: #fff;
+          color: var(--text-primary);
           background: var(--accent-blue-glow);
           border: 1px solid var(--accent-blue-border);
         }
@@ -860,7 +860,7 @@ lib/
           transition: color 0.3s ease;
         }
         .sidebar-project-btn:hover .folder-icon {
-          color: #fff;
+          color: var(--text-primary);
         }
         .btn-txt-block {
           display: flex;
@@ -870,7 +870,7 @@ lib/
         .btn-title {
           font-size: 14.5px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .btn-client {
           font-size: 11px;
@@ -881,36 +881,36 @@ lib/
           transition: transform 0.3s ease, color 0.3s ease;
         }
         .sidebar-project-btn:hover .chevron-icon {
-          color: #fff;
+          color: var(--text-primary);
           transform: translateX(4px);
         }
 
         /* Color Theme Active Sidebar Buttons */
         .sidebar-project-btn.active.theme-blue {
-          background: rgba(59, 130, 246, 0.08);
-          border-color: rgba(59, 130, 246, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-blue .folder-icon { color: #3b82f6; }
+        .sidebar-project-btn.active.theme-blue .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-emerald {
-          background: rgba(16, 185, 129, 0.08);
-          border-color: rgba(16, 185, 129, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-emerald .folder-icon { color: #10b981; }
+        .sidebar-project-btn.active.theme-emerald .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-green {
-          background: rgba(34, 197, 94, 0.08);
-          border-color: rgba(34, 197, 94, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-green .folder-icon { color: #22c55e; }
+        .sidebar-project-btn.active.theme-green .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-purple {
-          background: rgba(168, 85, 247, 0.08);
-          border-color: rgba(168, 85, 247, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-purple .folder-icon { color: #a855f7; }
+        .sidebar-project-btn.active.theme-purple .folder-icon { color: #c6f25e; }
         .sidebar-project-btn.active.theme-red {
-          background: rgba(239, 68, 68, 0.08);
-          border-color: rgba(239, 68, 68, 0.3);
+          background: rgba(198, 242, 94, 0.08);
+          border-color: rgba(198, 242, 94, 0.3);
         }
-        .sidebar-project-btn.active.theme-red .folder-icon { color: #ef4444; }
+        .sidebar-project-btn.active.theme-red .folder-icon { color: #c6f25e; }
 
         /* Main Console Panel */
         .workstation-console {
@@ -923,24 +923,24 @@ lib/
 
         /* Color configurations map dynamically */
         .workstation-console.theme-blue {
-          --console-accent: #3b82f6;
-          --console-accent-rgb: 59, 130, 246;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-emerald {
-          --console-accent: #10b981;
-          --console-accent-rgb: 16, 185, 129;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-green {
-          --console-accent: #22c55e;
-          --console-accent-rgb: 34, 197, 94;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-purple {
-          --console-accent: #a855f7;
-          --console-accent-rgb: 168, 85, 247;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-red {
-          --console-accent: #ef4444;
-          --console-accent-rgb: 239, 68, 68;
+          --console-accent: #c6f25e;
+          --console-accent-rgb: 198, 242, 94;
         }
 
         /* Console header */
@@ -963,7 +963,7 @@ lib/
         .console-header-bar h2 {
           font-size: 32px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
           margin-top: 6px;
         }
         .console-meta-sub {
@@ -1008,7 +1008,7 @@ lib/
           font-family: var(--font-headings);
           padding: 6px 12px;
           border-radius: 6px;
-          color: #fff;
+          color: var(--text-primary);
           border: 1px solid rgba(var(--console-accent-rgb), 0.25);
           background: rgba(var(--console-accent-rgb), 0.05);
           transition: all 0.25s ease;
@@ -1044,10 +1044,10 @@ lib/
           transition: color 0.25s ease;
         }
         .console-tab-btn:hover {
-          color: #fff;
+          color: var(--text-primary);
         }
         .console-tab-btn.active {
-          color: #fff;
+          color: var(--text-primary);
         }
         .console-tab-btn.active::after {
           content: "";
@@ -1210,7 +1210,7 @@ lib/
           font-family: var(--font-headings);
           font-size: 16px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .impact-lbl {
           font-size: 11px;
@@ -1344,7 +1344,7 @@ lib/
         .hudle-title {
           font-size: 13px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .hudle-time {
           font-size: 11px;
@@ -1370,7 +1370,7 @@ lib/
         .hudle-mini-slot.selected {
           background: rgba(34, 197, 94, 0.15);
           border-color: #22c55e;
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 600;
         }
         .hudle-mini-slot.available {
@@ -1392,12 +1392,12 @@ lib/
 
         /* Milkman Visual */
         .milkman-visual {
-          background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .milkman-dashboard {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(168, 85, 247, 0.2);
+          border: 1px solid rgba(198, 242, 94, 0.2);
           border-radius: 12px;
           background: #0f131a;
           padding: 14px;
@@ -1413,8 +1413,8 @@ lib/
         }
         .milkman-badge {
           font-size: 7px;
-          background: rgba(168, 85, 247, 0.2);
-          color: #a855f7;
+          background: rgba(198, 242, 94, 0.2);
+          color: #c6f25e;
           padding: 2px 6px;
           border-radius: 20px;
           font-weight: 700;
@@ -1444,8 +1444,8 @@ lib/
           border: 1px solid var(--border-color);
         }
         .cal-day.active {
-          background: rgba(168, 85, 247, 0.05);
-          border-color: rgba(168, 85, 247, 0.2);
+          background: rgba(198, 242, 94, 0.05);
+          border-color: rgba(198, 242, 94, 0.2);
         }
         .cal-day.active.paused {
           border-color: rgba(249, 115, 22, 0.3);
@@ -1457,7 +1457,7 @@ lib/
         }
         .cal-date {
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .cal-status {
           font-size: 8px;
@@ -1477,7 +1477,7 @@ lib/
         .progress-bar-fill {
           height: 100%;
           width: 75%;
-          background: linear-gradient(90deg, #a855f7, #3b82f6);
+          background: linear-gradient(90deg, #c6f25e, #c6f25e);
         }
         .telemetry-labels {
           display: flex;
@@ -1521,7 +1521,7 @@ lib/
         .hostel-name {
           font-size: 13px;
           font-weight: 600;
-          color: #fff;
+          color: var(--text-primary);
         }
         .hostel-stars {
           font-size: 8px;
@@ -1573,12 +1573,12 @@ lib/
 
         /* RightHand Visual */
         .righthand-visual {
-          background: linear-gradient(135deg, rgba(59, 130, 246, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .righthand-interface {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(59, 130, 246, 0.2);
+          border: 1px solid rgba(198, 242, 94, 0.2);
           border-radius: 12px;
           background: #0f131a;
           padding: 14px;
@@ -1621,9 +1621,9 @@ lib/
           color: var(--text-secondary);
         }
         .service-item.active {
-          background: rgba(59, 130, 246, 0.1);
-          border-color: rgba(59, 130, 246, 0.3);
-          color: #fff;
+          background: rgba(198, 242, 94, 0.1);
+          border-color: rgba(198, 242, 94, 0.3);
+          color: var(--text-primary);
           font-weight: 600;
         }
         .service-icon {
@@ -1640,10 +1640,10 @@ lib/
           color: var(--text-muted);
         }
         .rh-flow-step.done {
-          color: #3b82f6;
+          color: #c6f25e;
         }
         .rh-flow-step.active {
-          color: #fff;
+          color: var(--text-primary);
           font-weight: 700;
         }
 
@@ -1676,12 +1676,12 @@ lib/
         .ticker-symbol {
           font-size: 11px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .ticker-price {
           font-size: 13px;
           font-weight: 700;
-          color: #fff;
+          color: var(--text-primary);
         }
         .ticker-change {
           font-size: 9px;

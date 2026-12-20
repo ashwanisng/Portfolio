@@ -153,7 +153,7 @@ export default function ClientContactPage() {
           .success-next-steps h3 {
             font-size: 18px;
             margin-bottom: 24px;
-            color: #fff;
+            color: var(--text-primary);
           }
           .next-steps-list {
             list-style: none;
@@ -183,7 +183,7 @@ export default function ClientContactPage() {
           .next-steps-list strong {
             display: block;
             font-size: 15px;
-            color: #fff;
+            color: var(--text-primary);
             margin-bottom: 4px;
           }
           .next-steps-list p {
@@ -199,7 +199,7 @@ export default function ClientContactPage() {
             color: var(--text-secondary);
           }
           .back-home-link:hover {
-            color: #fff;
+            color: var(--text-primary);
           }
         `}</style>
       </div>
@@ -468,7 +468,7 @@ export default function ClientContactPage() {
           border: 1px solid var(--border-color);
           border-radius: 8px;
           padding: 12px 16px;
-          color: #fff;
+          color: var(--text-primary);
           font-family: var(--font-body);
           font-size: 14px;
           transition: var(--transition-fast);
@@ -517,7 +517,7 @@ export default function ClientContactPage() {
         .custom-checkbox-btn.checked {
           border-color: var(--accent-blue-border);
           background: var(--accent-blue-glow);
-          color: #fff;
+          color: var(--text-primary);
         }
         .checkbox-box {
           width: 14px;
@@ -545,7 +545,7 @@ export default function ClientContactPage() {
         }
         .won-do-block h3 {
           font-size: 16px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 20px;
           border-bottom: 1px solid var(--border-color);
           padding-bottom: 10px;
@@ -580,7 +580,7 @@ export default function ClientContactPage() {
         }
         .direct-channels-block h3 {
           font-size: 16px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 20px;
           border-bottom: 1px solid var(--border-color);
           padding-bottom: 10px;

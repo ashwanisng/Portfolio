@@ -158,7 +158,7 @@ export default function ClientLabsPage() {
         }
         .lab-item-card h3 {
           font-size: 18px;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 12px;
         }
         .lab-item-card p {
@@ -179,7 +179,7 @@ export default function ClientLabsPage() {
           font-size: 11px;
           text-transform: uppercase;
           letter-spacing: 0.05em;
-          color: #fff;
+          color: var(--text-primary);
           margin-bottom: 4px;
         }
         .lab-outcomes-block p {

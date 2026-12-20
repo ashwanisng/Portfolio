@@ -135,7 +135,7 @@ export default function ClientNowPage() {
         }
         .now-icon-title h3 {
           font-size: 18px;
-          color: #fff;
+          color: var(--text-primary);
         }
         .now-card p {
           font-size: 14.5px;
