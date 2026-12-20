@@ -49,7 +49,7 @@ export default function Footer() {
             <div className="footer-links-col">
               <h4>Pages</h4>
               <Link href="/">Home</Link>
-              <Link href="/projects">Selected Work</Link>
+              <Link href="/projects">Work</Link>
               <Link href="/about">About Me</Link>
               <Link href="/services">Services</Link>
             </div>

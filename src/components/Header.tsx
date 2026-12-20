@@ -132,7 +132,7 @@ export default function Header() {
               <span>{availability.text}</span>
             </div>
             <div className="drawer-socials">
-              <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer">Github</a>
+              <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer">GitHub</a>
               <a href="https://linkedin.com/in/ashwanisng" target="_blank" rel="noopener noreferrer">LinkedIn</a>
               <a href="mailto:ashwanicena5@gmail.com">Email</a>
             </div>

@@ -10,9 +10,9 @@ export default function ClientServicesPage() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  const checkupPrice = [availability.checkupPriceIntl, availability.checkupPriceIndia && `${availability.checkupPriceIndia} in India`]
-    .filter(Boolean)
-    .join(" · ");
+  const checkupPrice = availability.checkupPriceIndia
+    ? `${availability.checkupPriceIntl} (${availability.checkupPriceIndia} in India)`
+    : availability.checkupPriceIntl;
 
   const serviceOfferings = [
     {
@@ -130,6 +130,10 @@ export default function ClientServicesPage() {
     {
       q: "Can you work with my existing developers or designer?",
       a: "Yes. I work alongside backend developers and designers, turning their designs into the app and connecting it to your existing servers."
+    },
+    {
+      q: "Do you work with companies and agencies?",
+      a: "Yes. I've worked inside product teams at HDFC Securities, Hudle and Mr. Milkman, and with clients through the Squareboat product studio. I can join your planning, code reviews and release process."
     },
     {
       q: "Do you sign NDAs?",
@@ -386,7 +390,7 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">One-off job</span>
+                <span className="macos-title font-mono">Option 1</span>
               </div>
               <div className="macos-content">
                 <h3>ONE-OFF JOB</h3>
@@ -408,7 +412,7 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">Monthly</span>
+                <span className="macos-title font-mono">Option 2</span>
               </div>
               <div className="macos-content">
                 <h3>PART-TIME DEVELOPER</h3>
@@ -430,7 +434,7 @@ export default function ClientServicesPage() {
                   <span className="dot yellow"></span>
                   <span className="dot green"></span>
                 </div>
-                <span className="macos-title font-mono">New app</span>
+                <span className="macos-title font-mono">Option 3</span>
               </div>
               <div className="macos-content">
                 <h3>NEW APP</h3>
@@ -438,7 +442,7 @@ export default function ClientServicesPage() {
                 <div className="macos-divider"></div>
                 <ul className="macos-specs">
                   <li><strong>Timeline:</strong> 6 – 10 weeks</li>
-                  <li><strong>Price:</strong> Fixed, paid by milestone</li>
+                  <li><strong>Price:</strong> Fixed, agreed up front</li>
                   <li><strong>Best for:</strong> Founders launching something new</li>
                 </ul>
               </div>
@@ -455,7 +459,7 @@ export default function ClientServicesPage() {
             <span className="section-tag">FAQ</span>
             <h2 className="section-title">Common questions</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Straight answers to what business owners usually ask me first.
+              Straight answers to what business owners and teams usually ask me first.
             </p>
           </div>
 

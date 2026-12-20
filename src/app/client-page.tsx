@@ -27,7 +27,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     { slug: "hdfc-securities", name: "HDFC Securities", initials: "HS", useLogo: false, work: "Trading app", meta: "India · 2026 – now", href: "/experience" },
     { slug: "right-hands", name: "Right Hands", initials: "RH", useLogo: true, work: "Payments & UX revamp", meta: "Qatar · 2025 – 26", href: "/projects" },
     { slug: "soctr", name: "SOCTR", initials: "SO", useLogo: true, work: "Live market data", meta: "India · 2024", href: "https://apps.apple.com/us/app/soctr/id6479616881" },
-    { slug: "hudle", name: "Hudle", initials: "HU", useLogo: true, work: "Booking & partner apps", meta: "India · 2024 – 26", href: "https://apps.apple.com/in/app/hudle/id1398246473" },
+    { slug: "hudle", name: "Hudle", initials: "HU", useLogo: true, work: "Booking & partner apps", meta: "India · 2024 – 26", href: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app" },
     { slug: "mrmilkman", name: "Mr. Milkman by Ever.Ag", initials: "MM", useLogo: false, work: "Subscriptions & CI/CD", meta: "India · 2023 – 24", href: "/projects" },
     { slug: "squareboat", name: "Squareboat", initials: "SB", useLogo: true, work: "Product studio", meta: "India · 2022 – 23", href: "/experience" },
     { slug: "gostops", name: "goSTOPS", initials: "GS", useLogo: true, work: "Hostel booking app", meta: "India · via Squareboat", href: "https://apps.apple.com/in/app/gostops/id1538056051" },
@@ -49,7 +49,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "SOCTR",
       tag: "Fintech · India",
       year: "2024",
-      desc: "A social investing app with AI market insights. I built it from scratch as the only app developer, with live price charts that stay smooth while prices stream in.",
+      desc: "A stock market app with AI market insights. I built it from scratch as the only app developer, with live price charts that stay smooth while prices stream in. 10K+ downloads on Google Play (Dec 2026).",
       stack: ["Flutter", "WebSockets", "Isolates", "TradingView"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.soctrapp.android" },
@@ -69,11 +69,11 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "Hudle",
       tag: "Bookings · India",
       year: "2024 – 26",
-      desc: "Redesigned how players book sports venues, and built the separate app that venue owners use to manage their courts and schedules.",
+      desc: "Redesigned how players book sports venues, and built the separate app that venue owners use to manage their courts and schedules. Rated 4.8★ on Google Play with 500K+ downloads (Dec 2026).",
       stack: ["Flutter", "AppsFlyer", "Mixpanel", "Codemagic"],
       links: [
-        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hudle.app" },
-        { label: "App Store", href: "https://apps.apple.com/in/app/hudle/id1398246473" }
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app" },
+        { label: "App Store", href: "https://apps.apple.com/app/id1380053168" }
       ]
     },
     {
@@ -97,9 +97,9 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
   const doctorFacts = ["v0.2.0", "160/160 pub points", "MIT", "Groq · Gemini · OpenAI · Anthropic"];
   const installCmd = "dart pub global activate flutter_doctor_ai";
 
-  const checkupPrice = [availability.checkupPriceIntl, availability.checkupPriceIndia && `${availability.checkupPriceIndia} in India`]
-    .filter(Boolean)
-    .join(" · ");
+  const checkupPrice = availability.checkupPriceIndia
+    ? `${availability.checkupPriceIntl} (${availability.checkupPriceIndia} in India)`
+    : availability.checkupPriceIntl;
 
   const offerings = [
     {
@@ -196,6 +196,10 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     {
       question: "Do I own the code?",
       answer: "Yes. Everything I build is yours, in your own repository, with notes on how it works."
+    },
+    {
+      question: "Do you work with companies and agencies?",
+      answer: "Yes. I've worked inside product teams at HDFC Securities, Hudle and Mr. Milkman, and with clients through the Squareboat product studio. I can join your planning, code reviews and release process, and work to your team's standards."
     },
     {
       question: "Do you sign NDAs?",
@@ -343,7 +347,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             <div>
               <span className="section-tag">Selected work</span>
               <h2 className="section-title">
-                Apps you can <em>install</em> and check.
+                Apps I&apos;ve <em>built and shipped.</em>
               </h2>
             </div>
             <Link href="/projects" className="btn btn-outline btn-sm">

@@ -14,9 +14,9 @@ export default function ClientAboutPage() {
       description: "Defining high-performance Flutter mobile application architectures and shipping secure financial features for active traders."
     },
     {
-      company: "RightHand",
+      company: "Right Hands",
       year: "May 2025 – Feb 2026",
-      title: "Freelance Flutter Developer @ RightHand",
+      title: "Freelance Flutter Developer @ Right Hands",
       location: "Qatar (Remote)",
       description: "Led the complete UX/UI revamp of the marketplace mobile app, integrated Stripe & MyFatoorah payment gateways, and migrated legacy layouts into BLoC & Cubit state layers."
     },
@@ -82,7 +82,7 @@ export default function ClientAboutPage() {
             </p>
             <div className="about-ctas m-t-20">
               <Link href="/contact" className="btn btn-primary">
-                Book a consultation
+                Tell me about your app
                 <ArrowRight size={16} />
               </Link>
               <Link href="/resume" className="btn btn-outline">
@@ -94,18 +94,18 @@ export default function ClientAboutPage() {
             <div className="about-principles-grid">
               <div className="principle-card">
                 <div className="p-icon text-blue">01</div>
-                <h4>High Performance</h4>
-                <p>Smooth 60/120 FPS animations, caching layers, and optimized payloads.</p>
+                <h4>Fast, smooth apps</h4>
+                <p>Smooth scrolling and animations, quick loading and less data used.</p>
               </div>
               <div className="principle-card">
                 <div className="p-icon text-purple">02</div>
-                <h4>Clean Architecture</h4>
-                <p>BLoC state separation, feature-first modular folder structures.</p>
+                <h4>Code that lasts</h4>
+                <p>Tidy, well-organised code that the next developer can pick up easily.</p>
               </div>
               <div className="principle-card">
                 <div className="p-icon text-green">03</div>
-                <h4>Founder Friendly</h4>
-                <p>Weekly Loom recordings, transparent async updates, milestone tracking.</p>
+                <h4>Easy to work with</h4>
+                <p>A short video update every week, clear milestones and no surprises.</p>
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function ClientAboutPage() {
                 </div>
                 <div className="p-field">
                   <span className="p-field-lbl">AVAILABILITY</span>
-                  <span className="p-field-val">MVP Builds & Sprints</span>
+                  <span className="p-field-val">Fixes, new apps, part-time</span>
                 </div>
                 <div className="p-field">
                   <span className="p-field-lbl">FAVORITE STACK</span>

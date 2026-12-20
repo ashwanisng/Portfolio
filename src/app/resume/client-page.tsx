@@ -16,7 +16,7 @@ export default function ClientResumePage() {
       ]
     },
     {
-      company: "RightHand",
+      company: "Right Hands",
       role: "Freelance Flutter Developer",
       period: "May 2025 – Feb 2026",
       location: "Qatar (Remote)",
@@ -75,8 +75,8 @@ export default function ClientResumePage() {
 
   const projects = [
     {
-      title: "RightHand Home Services App",
-      context: "Freelance Project (RightHand)",
+      title: "Right Hands Home Services App",
+      context: "Freelance Project (Right Hands)",
       period: "May 2025 – Feb 2026",
       platforms: "PlayStore | iOS",
       bullets: [

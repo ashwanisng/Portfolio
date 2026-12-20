@@ -67,8 +67,8 @@ export default function ClientNowPage() {
           </div>
 
           <div className="now-sidebar-cta card-glass">
-            <h3>Interested in collaborating?</h3>
-            <p>If you have an MVP idea or need assistance modernizing an existing codebase, let's connect and map out your requirements.</p>
+            <h3>Need help with an app?</h3>
+            <p>Whether it&apos;s a new idea or an app that needs fixing, send me a few lines and I&apos;ll reply within 24 hours.</p>
             <Link href="/contact" className="btn btn-primary btn-full m-t-20">
               Get in Touch
             </Link>

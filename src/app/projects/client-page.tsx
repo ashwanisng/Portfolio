@@ -28,17 +28,17 @@ export default function ClientProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("all");
 
   const filters = [
-    { key: "all", label: "All Work" },
-    { key: "mobile", label: "Mobile Apps" },
-    { key: "saas", label: "SaaS" },
-    { key: "ai", label: "AI Integration" },
-    { key: "b2b", label: "B2B/Consumer" }
+    { key: "all", label: "All work" },
+    { key: "mobile", label: "Mobile apps" },
+    { key: "saas", label: "Software products" },
+    { key: "ai", label: "AI features" },
+    { key: "b2b", label: "Business apps" }
   ];
 
   const projects = [
     {
-      title: "RightHand Home Services",
-      client: "RightHand (Qatar)",
+      title: "Right Hands Home Services",
+      client: "Right Hands (Qatar)",
       period: "May 2025 – Feb 2026",
       tags: ["mobile", "consumer"],
       tech: "Flutter, BLoC & Cubit, Stripe, MyFatoorah, Firebase FCM, Go REST APIs",
@@ -48,7 +48,7 @@ export default function ClientProjectsPage() {
       architecture: "Decoupled BLoC state controller interfaces. Implemented absolute local storage locks during checkout sessions.",
       engineering: "I rebuilt checkout with Stripe and MyFatoorah so the order stays safe while the customer approves the payment at their bank. I also redesigned every screen, and built map-based booking and job tracking that keeps working on a weak connection.",
       lessons: "Explicit transaction lifecycle isolation prevents UI state misalignment across asynchronous bank callbacks.",
-      outcomes: ["-30% Checkout Drops", "99.9% Payment Success", "+25% Booking Conversions"],
+      outcomes: ["30% fewer people giving up at checkout", "99.9% of payments going through", "+25% more bookings"],
       dirStructure: `lib/
 ├── core/
 │   ├── network/ (HTTP wrappers)
@@ -72,18 +72,19 @@ export default function ClientProjectsPage() {
       screenshots: [] as string[]
     },
     {
-      title: "SOCTR Fintech Platform",
+      title: "SOCTR Stock Market App",
       client: "SOCTR (India)",
       period: "Jun 2024 – Nov 2024",
       tags: ["mobile", "saas", "ai"],
       tech: "Flutter, BLoC & Cubit, Go REST APIs, WebSockets, Syncfusion Charts, TradingView SDK, Firebase Suite",
-      overview: "Built a social investing and AI-powered market insights fintech app from scratch as the sole Flutter developer.",
-      problem: "Handling high-frequency WebSocket stock ticker feeds (50+ updates/sec) while rendering heavy Syncfusion charts caused frame drops and UI freezes.",
-      research: "Used DevTools profiling to identify layout bottlenecks. Main UI thread was blocked by stock model parsing overhead.",
+      overview: "SOCTR is a stock market app in India with tips from SEBI-registered experts, live charts and AI market insights. I built the app from scratch as its only app developer.",
+      problem: "Stock prices arrive dozens of times a second. Drawing all of them on the charts made the app stutter and freeze.",
+      research: "I measured where the phone spent its time and found it was busy reading price data on the same track it uses to draw the screen.",
       architecture: "Designed a multi-isolate parsing pipeline. Isolated state feeds so tick calculations run off the main rendering thread.",
-      engineering: "Constructed dynamic candle chart controllers, integrated TradingView widgets, and implemented custom OTP login security flows.",
+      engineering: "I moved the price reading into the background so the screen only draws, built the live candle charts and added secure login with a one-time code.",
       lessons: "Shifting serialization workloads to Dart background isolates keeps the layout running at a steady 60fps.",
-      outcomes: ["60fps Constant Rendering", "Live Tick Sync", "100% Crash-Free Launch"],
+      outcomes: ["Smooth charts at 60 frames a second", "Live prices with no lag", "No crashes at launch"],
+      storeStats: "4.1★ on Google Play · 10K+ downloads (Dec 2026)",
       dirStructure: `lib/
 ├── core/
 │   └── websocket/ (SocketClientManager)
@@ -100,18 +101,19 @@ export default function ClientProjectsPage() {
       appStoreUrl: "https://apps.apple.com/us/app/soctr/id6479616881"
     },
     {
-      title: "Hudle Partner & Consumer Apps",
+      title: "Hudle Sports Booking Apps",
       client: "Hudle (India)",
       period: "Feb 2024 – Jan 2026",
       tags: ["mobile", "b2b", "consumer"],
-      tech: "Flutter, BLoC, AppsFlyer, Mix-Panel, REST APIs, Codemagic",
-      overview: "Redesigned consumer booking flows and built the B2B Partner dashboard from scratch for India's leading sports venue marketplace.",
-      problem: "Heavy venue configurations and complex schedule tables resulted in high load latencies and layout rendering delays.",
-      research: "Traced layout bottlenecks to nested scroll nodes and un-cached repetitive REST payload parsing.",
+      tech: "Flutter, BLoC, AppsFlyer, Mixpanel, REST APIs, Codemagic",
+      overview: "Hudle lets players in India find and book sports venues. I redesigned how players book, and built the separate app that venue owners use to run their courts.",
+      problem: "Venues with many courts and time slots made the booking screens slow to load and slow to scroll.",
+      research: "I found the screens were fetching the same data again and again, and drawing far more than anyone could see.",
       architecture: "Constructed modular feature-first directories. Implemented aggressive HTTP cache rules and optimistic state updates.",
-      engineering: "Engineered high-performance schedule grids, localized app instances, and set up automated Codemagic pipelines.",
+      engineering: "I rebuilt the schedule screens to stay fast for large venues, kept data on the phone so it isn't fetched twice, and set up automatic test builds for every change.",
       lessons: "Separating API contracts from UI widgets makes it easier to update individual components without breaking the app.",
-      outcomes: ["+30% User Engagement", "-40% API Latency", "+20% Attribution Tracking"],
+      outcomes: ["+30% user engagement", "40% faster server responses", "20% better user acquisition"],
+      storeStats: "4.8★ on Google Play · 500K+ downloads (Dec 2026)",
       dirStructure: `lib/
 └── src/
     ├── features/
@@ -120,22 +122,22 @@ export default function ClientProjectsPage() {
     └── shared/
         └── services/ (MixpanelService, AppsflyerSDK)`,
       colorTheme: "theme-green",
-      playStoreUrl: "https://play.google.com/store/apps/details?id=com.hudle.app",
-      appStoreUrl: "https://apps.apple.com/in/app/hudle/id1398246473"
+      playStoreUrl: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app",
+      appStoreUrl: "https://apps.apple.com/app/id1380053168"
     },
     {
-      title: "MrMilkMan B2C Subscription App",
-      client: "MrMilkMan by EverAg",
+      title: "Mr. Milkman Subscription App",
+      client: "Mr. Milkman by Ever.Ag",
       period: "May 2023 – Jan 2024",
       tags: ["mobile", "saas", "b2b"],
       tech: "Flutter, GraphQL, Firebase, GitHub Actions CI/CD",
-      overview: "Built subscription management, tracking, and localization for SaaS dairy management platform serving 10K+ daily orders.",
-      problem: "Repetitive order updates created heavy GraphQL payload overhead. Slow manual builds delayed critical updates.",
-      research: "Identified redundant nested GraphQL fields and localized asset reload loops that were hurting start times.",
+      overview: "Mr. Milkman runs daily milk and grocery subscriptions, handling 10K+ orders a day. I built subscription management and order tracking, and translated the app into 3+ languages.",
+      problem: "Each order update pulled far more data than needed, which slowed the app, and releasing a fix was a slow manual job.",
+      research: "I found the app was asking the server for data it never used, and reloading the same files every time it started.",
       architecture: "Clean repository boundaries backed by local SQLite cache buffers.",
-      engineering: "Configured automated GitHub Actions workflows, localized app into 3+ languages, and built order tracking states.",
+      engineering: "I trimmed what the app asks for, set up automatic builds and releases, and built order tracking.",
       lessons: "Automated pre-commit lint and test suites reduce staging regression bugs by over 60%.",
-      outcomes: ["-35% Data Fetch Time", "-60% Deploy Time", "+15% User Retention"],
+      outcomes: ["35% faster data loading", "60% faster releases", "+15% users coming back"],
       dirStructure: `.github/workflows/
 └── main_deploy.yml (build apk & ipa)
 lib/
@@ -146,18 +148,19 @@ lib/
       colorTheme: "theme-purple"
     },
     {
-      title: "goStops Travel Booking App",
-      client: "goStops (India)",
+      title: "goSTOPS Hostel Booking App",
+      client: "goSTOPS (India), via Squareboat",
       period: "Jan 2022 – May 2023",
       tags: ["mobile", "consumer"],
-      tech: "Flutter, GetX, Firebase Analytics, Mix-Panel",
-      overview: "Developed hostel booking and trip planning application serving 50K+ travel enthusiasts.",
-      problem: "High drop-off rates during the checkout stage due to payment validation errors.",
-      research: "Analyzed Mix-Panel user funnels to pinpoint drop-offs at checkout, tracing them to missing error boundaries in payment forms.",
+      tech: "Flutter, GetX, Firebase Analytics, Mixpanel",
+      overview: "goSTOPS is India's backpacker hostel chain, and its app lets travellers book beds and plan trips. I worked on it at Squareboat.",
+      problem: "Many people gave up at checkout because of payment errors.",
+      research: "Using the app's analytics, I found exactly where people dropped off: the payment form didn't tell them clearly what was wrong.",
       architecture: "GetX controller bindings with strict state isolation and active error handlers.",
-      engineering: "Refactored checkout integrations, added inline validation checks, and integrated dynamic tracking triggers.",
+      engineering: "I reworked checkout, added clear messages while people fill in the payment form, and added tracking to see what works.",
       lessons: "Adding clear, inline user feedback and loading states prevents double-charge retries and reduces user drop-offs.",
-      outcomes: ["+18% Booking Conversions", "99.5% Crash-Free", "50K+ Active Users"],
+      outcomes: ["+18% more bookings", "99.5% crash-free", "50K+ active users"],
+      storeStats: "100K+ downloads on Google Play (Dec 2026)",
       dirStructure: `lib/
 ├── modules/
 │   ├── booking/ (view, controller, binding)
@@ -178,17 +181,17 @@ lib/
   const radarCategories = [
     {
       title: "Core Expertise",
-      desc: "Technologies I build with daily under high production standards.",
+      desc: "What I use every day on client apps.",
       skills: ["Flutter Framework", "Dart Language", "REST APIs", "Firebase Suite"]
     },
     {
       title: "Production Experience",
-      desc: "Frameworks I use confidently for backend, database, and ops layers.",
+      desc: "What I use for servers, databases and hosting.",
       skills: ["Go (Golang)", "PostgreSQL DB", "Docker containers", "AWS Infrastructure"]
     },
     {
       title: "Currently Learning",
-      desc: "Emerging domains I am actively building prototypes with.",
+      desc: "What I&apos;m exploring in my own projects.",
       skills: ["MCP Tools", "AI Agents", "RAG Pipeline Setup", "Next.js Framework"]
     }
   ];
@@ -201,28 +204,29 @@ lib/
       <section className="projects-hero">
         <div className="container">
           <span className="section-tag">SELECTED WORK</span>
-          <h1>Developer Workstation & Case Studies</h1>
+          <h1>Case studies</h1>
           <p className="subtitle">
-            Explore live specs, file system architecture, and concrete shipped metrics of my mobile applications.
+            Apps I&apos;ve worked on: the problem, what I built and what changed. Developers can open the technical details
+            on each one.
           </p>
 
           {/* Core Shipped Stats row */}
           <div className="core-stats-row m-t-40">
             <div className="stat-card card-glass">
               <span className="stat-num">5+</span>
-              <span className="stat-label">Shipped Apps</span>
+              <span className="stat-label">Apps shipped</span>
             </div>
             <div className="stat-card card-glass">
               <span className="stat-num">100K+</span>
-              <span className="stat-label">Active Users</span>
+              <span className="stat-label">Users reached</span>
             </div>
             <div className="stat-card card-glass font-emerald">
               <span className="stat-num">99.5%</span>
-              <span className="stat-label">Crash-Free Rate</span>
+              <span className="stat-label">Crash-free rate</span>
             </div>
             <div className="stat-card card-glass font-purple">
-              <span className="stat-num">4.7★</span>
-              <span className="stat-label">App Store Avg</span>
+              <span className="stat-num">4.8★</span>
+              <span className="stat-label">Hudle on Google Play</span>
             </div>
           </div>
         </div>
@@ -253,7 +257,7 @@ lib/
           <div className="workstation-grid m-t-40">
             {/* Sidebar: Projects Directory */}
             <div className="workstation-sidebar">
-              <span className="sidebar-title-lbl">PROJECT DIRECTORY</span>
+              <span className="sidebar-title-lbl">PROJECTS</span>
               <div className="sidebar-projects-list">
                 {filteredProjects.map((p, idx) => {
                   const isActive = activeProject.title === p.title;
@@ -286,7 +290,7 @@ lib/
               {/* Console Header */}
               <div className="console-header-bar">
                 <div className="header-meta">
-                  <span className="console-badge">ACTIVE SPECIFICATION</span>
+                  <span className="console-badge">CASE STUDY</span>
                   <h2>{activeProject.title}</h2>
                   <p className="console-meta-sub">
                     <span>{activeProject.client}</span>
@@ -302,7 +306,9 @@ lib/
                     <span>
                       {"storeNote" in activeProject && activeProject.storeNote
                         ? `Android & iOS · ${activeProject.storeNote}`
-                        : "Android & iOS, live on the app stores"}
+                        : "storeStats" in activeProject && activeProject.storeStats
+                          ? `Android & iOS · ${activeProject.storeStats}`
+                          : "Android & iOS, live on the app stores"}
                     </span>
                   </div>
 
@@ -435,7 +441,7 @@ lib/
                     <div className="mini-preview-panel m-t-30">
                       <span className="preview-lbl">ILLUSTRATION</span>
                       
-                      {activeProject.title.includes("RightHand") && (
+                      {activeProject.title.includes("Right Hands") && (
                         <div className="project-mini-visual righthand-visual">
                           <div className="righthand-interface">
                             <div className="rh-phone-header">
@@ -668,7 +674,7 @@ lib/
             <span className="section-tag">MY RADAR</span>
             <h2 className="section-title">Technology Radar</h2>
             <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              My operational familiarity levels across different tech stacks.
+              The tools I use, for technical readers.
             </p>
           </div>
 
@@ -1745,7 +1751,7 @@ lib/
         /* Responsive */
         @media (max-width: 1024px) {
           .workstation-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .workstation-sidebar {
             overflow-x: auto;
