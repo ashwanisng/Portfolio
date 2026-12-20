@@ -95,7 +95,7 @@ export default function ClientProjectsPage() {
     {
       title: "Hudle Partner & Consumer Apps",
       client: "Hudle (India)",
-      period: "Feb 2024 – Present",
+      period: "Feb 2024 – Jan 2026",
       tags: ["mobile", "b2b", "consumer"],
       tech: "Flutter, BLoC, AppsFlyer, Mix-Panel, REST APIs, Codemagic",
       overview: "Redesigned consumer booking flows and built the B2B Partner dashboard from scratch for India's leading sports venue marketplace.",
@@ -118,7 +118,7 @@ export default function ClientProjectsPage() {
     },
     {
       title: "MrMilkMan B2C Subscription App",
-      client: "MrMilkman by EverAg",
+      client: "MrMilkMan by EverAg",
       period: "May 2023 – Jan 2024",
       tags: ["mobile", "saas", "b2b"],
       tech: "Flutter, GraphQL, Firebase, GitHub Actions CI/CD",

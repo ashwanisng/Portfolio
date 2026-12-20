@@ -27,11 +27,12 @@ test.describe("header navigation", () => {
     await expect(page).toHaveURL("/");
   });
 
-  test("header 'Book a Call' goes to contact", async ({ page }) => {
+  test("header 'Book a free call' opens the booking page", async ({ page }) => {
     await page.setViewportSize(DESKTOP);
     await page.goto("/");
-    await page.locator("header").getByRole("link", { name: /book a call/i }).click();
-    await expect(page).toHaveURL("/contact");
+    const link = page.locator("header").getByRole("link", { name: /book a free call/i }).first();
+    await expect(link).toHaveAttribute("href", /calendly\.com\/ashwanisng/);
+    await expect(link).toHaveAttribute("target", "_blank");
   });
 
   test("header switches to its compact style after scrolling", async ({ page }) => {
@@ -95,9 +96,9 @@ test.describe("homepage CTAs", () => {
     await page.goto("/");
   });
 
-  test("hero 'Book a 20-min call' goes to contact", async ({ page }) => {
-    await page.locator(".hero").getByRole("link", { name: /book a 20-min call/i }).click();
-    await expect(page).toHaveURL("/contact");
+  test("hero 'Book a free call' opens the booking page", async ({ page }) => {
+    const link = page.locator(".hero").getByRole("link", { name: /book a free call/i });
+    await expect(link).toHaveAttribute("href", /calendly\.com\/ashwanisng/);
   });
 
   test("hero 'See selected work' scrolls to the work section", async ({ page }) => {

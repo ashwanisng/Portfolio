@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientResumePage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Online Resume & PDF CV | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "Online Resume & PDF CV | Ashwani Singh, Senior Flutter Developer" },
   description:
     "Review my online resume or download my standard engineering CV. Core skill sets, experience bullets, and awards list.",
   alternates: {
     canonical: "/resume",
   },
   openGraph: {
-    title: "Online Resume & PDF CV | Ashwani Singh - Mobile Product Engineer",
+    title: "Online Resume & PDF CV | Ashwani Singh, Senior Flutter Developer",
     description:
       "Review my online resume or download my standard engineering CV. Core skill sets, experience bullets, and awards list.",
     url: "https://ashwanisng.com/resume",
   },
   twitter: {
-    title: "Online Resume & PDF CV | Ashwani Singh - Mobile Product Engineer",
+    title: "Online Resume & PDF CV | Ashwani Singh, Senior Flutter Developer",
     description:
       "Review my online resume or download my standard engineering CV. Core skill sets, experience bullets, and awards list.",
   },

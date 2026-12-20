@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientProcessPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "My Development Process & Workflow | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer" },
   description:
     "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
   alternates: {
     canonical: "/process",
   },
   openGraph: {
-    title: "My Development Process & Workflow | Ashwani Singh - Mobile Product Engineer",
+    title: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer",
     description:
       "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
     url: "https://ashwanisng.com/process",
   },
   twitter: {
-    title: "My Development Process & Workflow | Ashwani Singh - Mobile Product Engineer",
+    title: "My Development Process & Workflow | Ashwani Singh, Senior Flutter Developer",
     description:
       "An overview of my structured engineering process from Discovery & Scoping to Architecture, Development, Release, and Handover support.",
   },
@@ -25,7 +25,7 @@ export default function ProcessPage() {
   const processJsonLd = {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "Mobile Product Engineering Process",
+    "name": "Senior Flutter Developering Process",
     "description": "The exact multi-stage delivery process I use to build Flutter apps.",
     "step": [
       {

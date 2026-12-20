@@ -121,7 +121,7 @@ export default function ClientClosePitchPage() {
           <div className="case-meta-grid card-glass m-t-40">
             <div className="meta-item">
               <span className="lbl">Role</span>
-              <span className="val">Mobile Product Engineer</span>
+              <span className="val">Senior Flutter Developer</span>
             </div>
             <div className="meta-item">
               <span className="lbl">Architecture</span>
@@ -243,7 +243,7 @@ export default function ClientClosePitchPage() {
                 </div>
                 <div className="rationale-card card-glass">
                   <strong>Why Go (Golang)?</strong>
-                  <p>Go microservices compile to native binary, offering sub-millisecond execution times, native concurrency, and small memory foot prints under load.</p>
+                  <p>Go microservices compile to native binary, offering sub-millisecond execution times, native concurrency, and small memory footprints under load.</p>
                 </div>
                 <div className="rationale-card card-glass">
                   <strong>Why PostgreSQL?</strong>

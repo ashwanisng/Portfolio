@@ -4,6 +4,10 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import availability from "../config/availability.json";
+
+const BOOKING_URL = availability.bookingUrl || "/contact";
+const BOOKING_EXTERNAL = Boolean(availability.bookingUrl);
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -57,10 +61,12 @@ export default function Header() {
 
           <div className="header-nav-actions">
             <a
-              href="/contact"
+              href={BOOKING_URL}
+              target={BOOKING_EXTERNAL ? "_blank" : undefined}
+              rel={BOOKING_EXTERNAL ? "noopener noreferrer" : undefined}
               className="btn btn-outline btn-sm desktop-only-btn"
             >
-              Book a Call
+              Book a free call
               <ArrowUpRight className="icon icon-xs" />
             </a>
             <button
@@ -109,11 +115,13 @@ export default function Header() {
               );
             })}
             <a
-              href="/contact"
+              href={BOOKING_URL}
+              target={BOOKING_EXTERNAL ? "_blank" : undefined}
+              rel={BOOKING_EXTERNAL ? "noopener noreferrer" : undefined}
               className="btn btn-primary m-t-20 mobile-drawer-cta"
               onClick={() => setIsOpen(false)}
             >
-              Book a Call
+              Book a free call
               <ArrowUpRight size={16} />
             </a>
           </nav>
@@ -121,7 +129,7 @@ export default function Header() {
           <div className="mobile-drawer-footer">
             <div className="drawer-status-badge">
               <span className="status-dot"></span>
-              <span>Available for contracts</span>
+              <span>{availability.text} · {availability.capacity}</span>
             </div>
             <div className="drawer-socials">
               <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer">Github</a>

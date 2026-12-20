@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientProjectsPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "Case Studies & Shipped Projects | Ashwani Singh, Senior Flutter Developer" },
   description:
     "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
   alternates: {
     canonical: "/projects",
   },
   openGraph: {
-    title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+    title: "Case Studies & Shipped Projects | Ashwani Singh, Senior Flutter Developer",
     description:
       "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
     url: "https://ashwanisng.com/projects",
   },
   twitter: {
-    title: "Case Studies & Shipped Projects | Ashwani Singh - Mobile Product Engineer",
+    title: "Case Studies & Shipped Projects | Ashwani Singh, Senior Flutter Developer",
     description:
       "Explore case studies of shipped mobile apps including Hudle, MrMilkMan, and goStops. Measured business outcomes, technical architectures, and engineering stories.",
   },

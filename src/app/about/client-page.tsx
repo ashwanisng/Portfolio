@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, BookOpen, Award, Briefcase, GraduationCap } from "lucide-react";
+import availability from "../../config/availability.json";
 
 export default function ClientAboutPage() {
   const milestones = [
@@ -71,7 +72,7 @@ export default function ClientAboutPage() {
             <span className="section-tag">MY STORY</span>
             <h1>Who I am & What drives me</h1>
             <p className="large-lead">
-              I am a <span className="highlight-text-blue">Mobile Product Engineer</span> based in India, specializing in developing cross-platform applications using the <strong className="text-white">Flutter</strong> framework and constructing scalable backend pipelines.
+              I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, and the servers behind them.
             </p>
             <p>
               I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last four years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong>, integrated complex AI capabilities, and streamlined release cycles.
@@ -117,12 +118,12 @@ export default function ClientAboutPage() {
                 <span className="status-indicator">
                   <span className="status-dot"></span>
                 </span>
-                <span className="status-text">Available for contracts</span>
+                <span className="status-text">{availability.text} · {availability.capacity}</span>
               </div>
 
               <div className="initials-avatar">AS</div>
               <h3>Ashwani Kumar Singh</h3>
-              <span className="profile-subtitle">Mobile Product Engineer</span>
+              <span className="profile-subtitle">Senior Flutter Developer</span>
               
               <div className="credentials-list-mini">
                 <div className="cred-row">

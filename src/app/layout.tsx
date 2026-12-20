@@ -38,7 +38,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashwani Singh | Mobile Product Engineer",
+    default: "Ashwani Singh | Senior Flutter Developer",
     template: "%s | Ashwani Singh",
   },
   description:
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Ashwani Singh | Mobile Product Engineer",
+    title: "Ashwani Singh | Senior Flutter Developer",
     description:
       "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
     url: BASE_URL,
@@ -79,13 +79,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Ashwani Singh - Mobile Product Engineer",
+        alt: "Ashwani Singh, Senior Flutter Developer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Singh | Mobile Product Engineer",
+    title: "Ashwani Singh | Senior Flutter Developer",
     description:
       "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
     images: ["/og-image.png"],
@@ -113,7 +113,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Ashwani Kumar Singh",
-    jobTitle: "Mobile Product Engineer",
+    jobTitle: "Senior Flutter Developer",
     url: BASE_URL,
     email: "ashwanicena5@gmail.com",
     image: `${BASE_URL}/og-image.png`,

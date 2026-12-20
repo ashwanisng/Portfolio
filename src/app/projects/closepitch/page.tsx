@@ -2,20 +2,20 @@ import { Metadata } from "next";
 import ClientClosePitchPage from "./client-page";
 
 export const metadata: Metadata = {
-  title: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh - Mobile Product Engineer",
+  title: { absolute: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh, Senior Flutter Developer" },
   description:
     "An in-depth technical case study of building and scaling ClosePitch. Learn about the Flutter frontend architecture, Go backend microservices, and AWS deployment pipelines.",
   alternates: {
     canonical: "/projects/closepitch",
   },
   openGraph: {
-    title: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh - Mobile Product Engineer",
+    title: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh, Senior Flutter Developer",
     description:
       "An in-depth technical case study of building and scaling ClosePitch. Learn about the Flutter frontend architecture, Go backend microservices, and AWS deployment pipelines.",
     url: "https://ashwanisng.com/projects/closepitch",
   },
   twitter: {
-    title: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh - Mobile Product Engineer",
+    title: "ClosePitch Case Study: AI Sales Platform | Ashwani Singh, Senior Flutter Developer",
     description:
       "An in-depth technical case study of building and scaling ClosePitch. Learn about the Flutter frontend architecture, Go backend microservices, and AWS deployment pipelines.",
   },

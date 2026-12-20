@@ -31,7 +31,7 @@ export default function ClientNowPage() {
                 <h3>Building</h3>
               </div>
               <p>
-                Refactoring **ClosePitch** core Go microservices and enhancing its dynamic prompt assembly workflows to support context-aware custom pitch generations.
+                Refactoring <strong>ClosePitch</strong> core Go microservices and enhancing its dynamic prompt assembly workflows to support context-aware custom pitch generations.
               </p>
             </div>
 
@@ -41,7 +41,7 @@ export default function ClientNowPage() {
                 <h3>Learning & Exploring</h3>
               </div>
               <p>
-                Exploring **Model Context Protocol (MCP)** integrations for AI developer environments, alongside local vector embedding pipelines for retrieval augmented generation (RAG) devices.
+                Exploring <strong>Model Context Protocol (MCP)</strong> integrations for AI developer environments, alongside local vector embedding pipelines for retrieval augmented generation (RAG) apps.
               </p>
             </div>
 
@@ -51,7 +51,7 @@ export default function ClientNowPage() {
                 <h3>Reading</h3>
               </div>
               <p>
-                Currently reading **"Designing Data-Intensive Applications"** by Martin Kleppmann to deepen my understanding of transaction isolation boundaries and message broker configurations under scale.
+                Currently reading <strong>"Designing Data-Intensive Applications"</strong> by Martin Kleppmann to deepen my understanding of transaction isolation boundaries and message broker configurations under scale.
               </p>
             </div>
 

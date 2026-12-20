@@ -6,6 +6,16 @@ import { Download, Award, Briefcase, GraduationCap, Code, FolderGit } from "luci
 export default function ClientResumePage() {
   const experiences = [
     {
+      company: "HDFC Securities",
+      role: "Senior Mobile Engineer",
+      period: "Feb 2026 – Present",
+      location: "Mumbai, India (Remote)",
+      bullets: [
+        "Lead mobile engineering work on the trading app, defining Flutter app architecture for trading features.",
+        "Work with product and backend teams to ship secure, production-grade financial features for active traders."
+      ]
+    },
+    {
       company: "RightHand",
       role: "Freelance Flutter Developer",
       period: "May 2025 – Feb 2026",
@@ -20,7 +30,7 @@ export default function ClientResumePage() {
     {
       company: "Hudle",
       role: "Mobile Engineer",
-      period: "Feb 2024 – Present",
+      period: "Feb 2024 – Jan 2026",
       location: "New Delhi",
       bullets: [
         "Led the redesign of the app’s interface by developing custom Flutter widgets and optimizing layout structures, achieving a 30% boost in user engagement.",
@@ -58,7 +68,7 @@ export default function ClientResumePage() {
       location: "Gurgaon, Haryana",
       bullets: [
         "Built 3 production Flutter apps serving 100K+ users with 99.5% crash-free rate, implementing clean architecture.",
-        "Translated Figma/Adobe XD designs into pixel-perfect responsive UI code, maintaining 99.5% design consistency across Android and iOS platforms."
+        "Translated Figma and Adobe XD designs into pixel-perfect, responsive screens that look the same on Android and iOS."
       ]
     }
   ];
@@ -87,7 +97,7 @@ export default function ClientResumePage() {
     {
       title: "Hudle Partner & Consumer Apps",
       context: "Company Project (Hudle)",
-      period: "Feb 2024 – Present",
+      period: "Feb 2024 – Jan 2026",
       platforms: "PlayStore | iOS",
       bullets: [
         "Developed Partner App from scratch and led Consumer App redesign for India’s leading SportsTech platform.",
@@ -111,7 +121,7 @@ export default function ClientResumePage() {
       platforms: "PlayStore | iOS",
       bullets: [
         "Developed hostel booking and trip planning for 50K+ users with Flutter, GetX, Firebase.",
-        "Integrated Mix-Panel analytics, optimizing conversion funnel and increasing bookings by 18%."
+        "Integrated Mixpanel analytics, optimizing conversion funnel and increasing bookings by 18%."
       ]
     }
   ];
@@ -135,7 +145,7 @@ export default function ClientResumePage() {
     },
     {
       category: "DevOps & Analytics",
-      skills: ["CI/CD (Codemagic, GitHub Actions)", "AppsFlyer", "Mix-Panel", "Firebase Analytics"]
+      skills: ["CI/CD (Codemagic, GitHub Actions)", "AppsFlyer", "Mixpanel", "Firebase Analytics"]
     }
   ];
 
@@ -170,7 +180,7 @@ export default function ClientResumePage() {
               </div>
               <div className="cv-exp-card card-glass m-b-30">
                 <p className="cv-simple-text" style={{ fontSize: "15px", lineHeight: "1.7" }}>
-                  As a Flutter developer, I have expertise in creating cross-platform mobile applications using the Flutter framework. I have a deep understanding of the Dart programming language, along with experience in developing UI components and widgets for building.
+                  Senior Flutter developer with 4+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
                 </p>
               </div>
 
@@ -310,7 +320,7 @@ export default function ClientResumePage() {
         <section className="print-section">
           <h2>Professional Summary</h2>
           <p className="print-summary-text">
-            As a Flutter developer, I have expertise in creating cross-platform mobile applications using the Flutter framework. I have a deep understanding of the Dart programming language, along with experience in developing UI components and widgets for building.
+            Senior Flutter developer with 4+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
           </p>
         </section>
 

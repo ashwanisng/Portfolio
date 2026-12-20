@@ -40,7 +40,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "HDFC Securities",
       tag: "Trading · India",
       year: "2026 – now",
-      desc: "Senior Mobile Engineer on the trading app of one of India's largest brokerages. Flutter architecture for trading features, shipped with product and backend squads.",
+      desc: "Senior Mobile Engineer on the trading app of one of India's largest stockbrokers, building trading features with the product and backend teams.",
       stack: ["Flutter", "Android SDK", "REST"],
       links: [{ label: "Experience", href: "/experience" }],
       note: "Details under NDA"
@@ -49,7 +49,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "SOCTR",
       tag: "Fintech · India",
       year: "2024",
-      desc: "Social investing app with AI market insights, built from scratch as the sole Flutter developer. WebSocket ticker feeds parsed in background isolates keep candle charts at 60fps.",
+      desc: "A social investing app with AI market insights. I built it from scratch as the only app developer, with live price charts that stay smooth while prices stream in.",
       stack: ["Flutter", "WebSockets", "Isolates", "TradingView"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.soctrapp.android" },
@@ -60,7 +60,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "Right Hands",
       tag: "Payments · Qatar",
       year: "2025 – 26",
-      desc: "Full UX revamp and checkout rebuild for a home services marketplace across the GCC. Stripe and MyFatoorah, with checkout state that survives app-to-bank redirects.",
+      desc: "Redesigned the whole app and rebuilt checkout for a home services marketplace in the Gulf, so a payment isn't lost when a customer switches to their bank app to approve it.",
       stack: ["Flutter", "Stripe", "MyFatoorah", "BLoC"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.righthands" },
@@ -71,7 +71,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "Hudle",
       tag: "Bookings · India",
       year: "2024 – 26",
-      desc: "Redesigned consumer booking flows and built the B2B partner app for a sports venue marketplace, with schedule grids for heavy venue configurations.",
+      desc: "Redesigned how players book sports venues, and built the separate app that venue owners use to manage their courts and schedules.",
       stack: ["Flutter", "AppsFlyer", "Mixpanel", "Codemagic"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hudle.app" },
@@ -82,7 +82,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "ClosePitch",
       tag: "Own product · Beta",
       year: "Private beta",
-      desc: "AI sales assistant I'm building end to end: Flutter app, Go services on AWS, schema-validated LLM drafting and offline sync.",
+      desc: "An AI sales assistant I'm building myself, from the phone app to the servers behind it. It drafts sales follow-ups and works offline.",
       stack: ["Flutter", "Go", "AWS", "Redis"],
       links: [{ label: "Case study", href: "/projects/closepitch" }]
     }
@@ -99,29 +99,38 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
   const doctorFacts = ["v0.2.0", "160/160 pub points", "MIT", "Groq · Gemini · OpenAI · Anthropic"];
   const installCmd = "dart pub global activate flutter_doctor_ai";
 
+  const checkupPrice = [availability.checkupPriceIntl, availability.checkupPriceIndia && `${availability.checkupPriceIndia} in India`]
+    .filter(Boolean)
+    .join(" · ");
+
   const offerings = [
     {
+      title: "App check-up & crash fixes",
+      desc: "I go through your app, explain in plain words what's causing crashes, bugs or slow screens, and fix the most important problems first.",
+      meta: checkupPrice ? `Fixed price · from ${checkupPrice}` : "Fixed price"
+    },
+    {
       title: "Payments & checkout",
-      desc: "Stripe, MyFatoorah or your gateway, wired end to end: 3-D Secure redirects, webhooks, retries and failure states that don't lose orders.",
+      desc: "Stripe, MyFatoorah or your payment provider set up properly, so customers can pay smoothly and a failed or interrupted payment doesn't lose you the order.",
       meta: "Fixed price"
     },
     {
-      title: "Real-time & trading UI",
-      desc: "WebSocket feeds, live charts and order screens that stay smooth under heavy update rates, with parsing kept off the UI thread.",
+      title: "Live data & trading screens",
+      desc: "Live prices, charts and order screens that stay fast and smooth, even when the numbers change many times a second.",
       meta: "Fixed price or retainer"
     },
     {
-      title: "Part-time Flutter engineer",
-      desc: `${availability.capacity} inside your team: features, releases, CI/CD and crash fixes, with weekly demos.`,
+      title: "Part-time Flutter developer",
+      desc: `${availability.capacity} on your team: new features, App Store and Google Play releases, and bug fixes, with a demo every week.`,
       meta: "Monthly retainer"
     }
   ];
 
   const processSteps = [
-    { title: "Scope call", desc: "30 minutes on the problem, constraints and what done looks like." },
-    { title: "Fixed plan", desc: "A written scope, milestones and a price before any code." },
-    { title: "Weekly demos", desc: "Loom walkthroughs and builds you can install every week." },
-    { title: "Release & handover", desc: "Store release, documentation and a clean repo you own." }
+    { title: "Free call", desc: "A short call about what's going wrong or what you want built, your deadline and your budget." },
+    { title: "Fixed plan", desc: "A written plan with milestones and a price, agreed before any work starts." },
+    { title: "Weekly demos", desc: "A short video and a test version of the app you can install on your phone, every week." },
+    { title: "Release & handover", desc: "I publish to the App Store and Google Play, write up how it works, and you own all the code." }
   ];
 
   // Only attributed quotes are shown. Fill in `author` and `role` (e.g. "Engineering Manager, Hudle")
@@ -161,30 +170,43 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
 
   const faqs = [
     {
+      question: "I'm not technical. Is that a problem?",
+      answer: "Not at all. I explain what I find and what I'm doing in plain words, show progress in a short video every week, and tell you what each choice means for your users and your budget."
+    },
+    {
       question: "How quickly can you start?",
-      answer: `I have ${availability.capacity} open right now, so I can usually start within a week of agreeing scope. Smaller fixed-price tasks (a bug fix, a payment gateway integration, a performance audit) can often start in a couple of days.`
+      answer: `I have ${availability.capacity} open right now, so I can usually start within a week of agreeing the plan. Smaller fixed-price jobs, like an app check-up, a bug fix or a payment setup, can often start in a couple of days.`
     },
     {
-      question: "What time zones do you overlap with?",
-      answer: "I'm in India (IST) and regularly work with teams in the Gulf, Europe and North America, keeping at least 3-4 hours of live overlap each day."
+      question: "How much does it cost?",
+      answer: checkupPrice
+        ? `An app check-up starts from ${checkupPrice}. Bigger jobs get a fixed price after a free call, and ongoing work on your team is a monthly retainer.`
+        : "Clear, one-off jobs like a check-up, a bug fix or a payment setup get a fixed price after a free call. Ongoing work on your team is a monthly retainer."
     },
     {
-      question: "How do you communicate during development?",
-      answer: "Async-first: Slack or Discord for daily coordination, a Loom walkthrough every week, and Notion or GitHub Projects for scope and milestones."
+      question: "How fast will my work be done?",
+      answer: "We agree a deadline before I start, and I finish within it, as quickly as the work allows. I'm in India (IST) and regularly work with clients in the Gulf, Europe and North America."
     },
     {
-      question: "Do you work on fixed-price or hourly rates?",
-      answer: "Fixed price for well-defined builds and integrations. For ongoing work inside your team I work on a monthly retainer."
+      question: "How will we stay in touch?",
+      answer: "Slack, Discord or WhatsApp for quick questions, a short video every week showing progress, and a shared board in Notion or GitHub so you can always see what's done and what's next."
     },
     {
-      question: "Can you work with our existing backend or design team?",
-      answer: "Yes. Most of my work has been alongside product designers (Figma to Flutter) and backend engineers (REST, GraphQL, WebSockets, payload and caching design)."
+      question: "Can you work with my existing designer or backend developer?",
+      answer: "Yes. Most of my work has been alongside designers and backend developers: I turn their Figma designs into the app and connect it to your existing servers."
+    },
+    {
+      question: "Do I own the code?",
+      answer: "Yes. Everything I build is yours, in your own repository, with notes on how it works."
     },
     {
       question: "Do you sign NDAs?",
-      answer: "Yes, and I'm happy to sign one before we discuss your codebase or product details."
+      answer: "Yes, and I'm happy to sign one before we discuss your app or product details."
     }
   ];
+
+  const bookingHref = availability.bookingUrl || "/contact";
+  const bookingLabel = availability.bookingUrl ? "Book a free call" : "Tell me about your app";
 
   const [copied, setCopied] = useState(false);
   const copyInstall = async () => {
@@ -213,27 +235,32 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             </div>
 
             <h1 className="hero-title animate-in-2">
-              Senior Flutter engineer who ships <em>production apps.</em>
+              I build and fix iPhone and Android apps <em>for growing businesses.</em>
             </h1>
 
             <p className="hero-lede animate-in-3">
-              4+ years taking iOS and Android apps from first commit to the store: architecture, payments,
-              real-time features, CI/CD and releases. Senior Mobile Engineer at HDFC Securities; previously
-              Hudle, Right Hands, SOCTR and Mr. Milkman.
+              Senior Flutter developer with 4+ years of shipping apps used by 100K+ people. I can find and fix
+              what&apos;s making your app crash, set up payments that work, or join your team part-time. Senior
+              Mobile Engineer at HDFC Securities; previously Hudle, Right Hands, SOCTR and Mr. Milkman.
             </p>
 
             <div className="hero-actions animate-in-4">
-              <Link href="/contact" className="btn btn-primary">
-                Book a 20-min call
+              <a
+                href={bookingHref}
+                target={availability.bookingUrl ? "_blank" : undefined}
+                rel={availability.bookingUrl ? "noopener noreferrer" : undefined}
+                className="btn btn-primary"
+              >
+                {bookingLabel}
                 <ArrowRight size={16} />
-              </Link>
+              </a>
               <a href="#work" className="btn btn-outline">
                 See selected work
               </a>
             </div>
 
             <ul className="hero-stack animate-in-4">
-              {["Flutter", "Stripe", "MyFatoorah", "WebSockets", "BLoC", "Firebase", "Go"].map((t) => (
+              {["iPhone & Android", "Crash fixes", "Payments", "Live data", "App Store releases"].map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
@@ -364,6 +391,45 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
         </div>
       </section>
 
+      {/* Offerings */}
+      <section className="offer">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">How I can help</span>
+              <h2 className="section-title">
+                Four ways to <em>work together.</em>
+              </h2>
+            </div>
+            <Link href="/services" className="btn btn-outline btn-sm">
+              Services in detail
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <div className="offer-grid reveal-on-scroll">
+            {offerings.map((o, idx) => (
+              <div key={o.title} className="offer-cell">
+                <span className="offer-num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3>{o.title}</h3>
+                <p>{o.desc}</p>
+                <span className="offer-meta">{o.meta}</span>
+              </div>
+            ))}
+          </div>
+
+          <ol className="process reveal-on-scroll">
+            {processSteps.map((p, idx) => (
+              <li key={p.title} className="process-step">
+                <span className="process-num">Step {idx + 1}</span>
+                <h4>{p.title}</h4>
+                <p>{p.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* Open source */}
       <section className="oss" id="open-source">
         <div className="container">
@@ -372,8 +438,9 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
               <span className="section-tag">Open source · pub.dev</span>
               <h2 className="oss-title">flutter_doctor_ai</h2>
               <p className="oss-lede">
-                A CLI I built and maintain that finds Flutter-specific anti-patterns the built-in analyzer misses,
-                scores project health from 0 to 100, and asks your AI provider for a concrete fix.
+                A free tool I built that checks a Flutter app&apos;s code for common mistakes that cause crashes,
+                memory leaks and slow screens, gives it a health score from 0 to 100, and suggests a fix for each
+                problem. Developers can install it from pub.dev.
               </p>
 
               <ul className="oss-facts">
@@ -415,45 +482,6 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
               <DoctorTerminal />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Offerings */}
-      <section className="offer">
-        <div className="container">
-          <div className="section-head reveal-on-scroll">
-            <div>
-              <span className="section-tag">How I can help</span>
-              <h2 className="section-title">
-                Three ways to <em>work together.</em>
-              </h2>
-            </div>
-            <Link href="/services" className="btn btn-outline btn-sm">
-              Services in detail
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-
-          <div className="offer-grid reveal-on-scroll">
-            {offerings.map((o, idx) => (
-              <div key={o.title} className="offer-cell">
-                <span className="offer-num">{String(idx + 1).padStart(2, "0")}</span>
-                <h3>{o.title}</h3>
-                <p>{o.desc}</p>
-                <span className="offer-meta">{o.meta}</span>
-              </div>
-            ))}
-          </div>
-
-          <ol className="process reveal-on-scroll">
-            {processSteps.map((p, idx) => (
-              <li key={p.title} className="process-step">
-                <span className="process-num">Step {idx + 1}</span>
-                <h4>{p.title}</h4>
-                <p>{p.desc}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -530,10 +558,15 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
               Tell me what you&apos;re building. I reply within 24 hours with how I&apos;d approach it.
             </p>
             <div className="hero-actions">
-              <Link href="/contact" className="btn btn-primary">
-                Book a 20-min call
+              <a
+                href={bookingHref}
+                target={availability.bookingUrl ? "_blank" : undefined}
+                rel={availability.bookingUrl ? "noopener noreferrer" : undefined}
+                className="btn btn-primary"
+              >
+                {bookingLabel}
                 <ArrowRight size={16} />
-              </Link>
+              </a>
               <a href="mailto:ashwanicena5@gmail.com" className="btn btn-outline">
                 ashwanicena5@gmail.com
               </a>
@@ -1002,7 +1035,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
         }
         .offer-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           border: 1px solid var(--border-color);
           border-radius: 16px;
           overflow: hidden;
@@ -1014,8 +1047,11 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           border-left: 1px solid var(--border-color);
           background: var(--bg-secondary);
         }
-        .offer-cell:first-child {
+        .offer-cell:nth-child(odd) {
           border-left: none;
+        }
+        .offer-cell:nth-child(n + 3) {
+          border-top: 1px solid var(--border-color);
         }
         .offer-num {
           font-family: var(--font-mono);
@@ -1271,7 +1307,8 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           .offer-grid {
             grid-template-columns: 1fr;
           }
-          .offer-cell {
+          .offer-cell,
+          .offer-cell:nth-child(odd) {
             border-left: none;
             border-top: 1px solid var(--border-color);
           }

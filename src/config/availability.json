@@ -2,5 +2,8 @@
   "status": "available",
   "text": "Available now",
   "capacity": "20 hrs/week",
-  "showBanner": true
+  "showBanner": true,
+  "bookingUrl": "https://calendly.com/ashwanisng/",
+  "checkupPriceIntl": "$299",
+  "checkupPriceIndia": "₹14,999"
 }

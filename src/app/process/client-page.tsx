@@ -33,7 +33,7 @@ export default function ClientProcessPage() {
       num: "03",
       title: "UI Design Parity Review",
       icon: <Layout size={20} />,
-      desc: "Reviewing your Figma/Adobe XD designs to plan out layout modularity and widget structures in Flutter.",
+      desc: "Reviewing your Figma designs to plan out layout modularity and widget structures in Flutter.",
       deliverables: ["Widget directory mapping blueprints", "Interactive design token configurations (fonts, colors)", "Pixel-perfect Parity review checklist"]
     },
     {
@@ -61,8 +61,8 @@ export default function ClientProcessPage() {
       num: "07",
       title: "App Store Deployments",
       icon: <CheckCircle size={20} />,
-      desc: "Deploying finalized container builds to AWS and managing the app stores approval pipelines.",
-      deliverables: ["Apple App Store submission passes", "Google Play Store live releases", "Production AWS ECS configurations"]
+      desc: "Submitting the app to the App Store and Google Play and handling their review process.",
+      deliverables: ["App Store release", "Google Play release", "Store listing text and screenshots set up"]
     },
     {
       num: "08",
