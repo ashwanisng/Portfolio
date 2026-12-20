@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashwani Singh | Senior Flutter Developer",
+    default: "Ashwani Singh | Freelance Flutter Developer for iPhone & Android Apps",
     template: "%s | Ashwani Singh",
   },
   description:
-    "I help startups turn ideas into production-ready mobile products. Flutter Engineer specializing in cross-platform mobile apps, AI-enabled workflows, and scalable architectures.",
+    "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.json",
   keywords: [
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ashwani Singh | Senior Flutter Developer",
     description:
-      "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
+      "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
     url: BASE_URL,
     siteName: "Ashwani Singh",
     locale: "en_US",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ashwani Singh | Senior Flutter Developer",
     description:
-      "I help startups turn ideas into production-ready mobile products. Flutter, Go, and AWS engineering expertise.",
+      "Hire a senior Flutter developer from India to fix app crashes and bugs, add payments, speed up slow apps or build a new iPhone and Android app. Fixed prices, reply within 24 hours.",
     images: ["/og-image.png"],
     creator: "@ashwanisng",
   },
