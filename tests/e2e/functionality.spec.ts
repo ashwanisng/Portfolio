@@ -10,14 +10,14 @@ test.describe("homepage interactions", () => {
     await page.goto("/");
     const values = page.locator(".stat-value");
     await page.locator(".stats").scrollIntoViewIfNeeded();
-    await expect(values).toHaveText(["4+", "9", "5+", "100K+"], { timeout: 5_000 });
+    await expect(values).toHaveText(["5+", "9", "5+", "100K+"], { timeout: 5_000 });
   });
 
   test("stats show final numbers straight away for reduced-motion users", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "reduce", viewport: DESKTOP });
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page.locator(".stat-value")).toHaveText(["4+", "9", "5+", "100K+"], { timeout: 1_000 });
+    await expect(page.locator(".stat-value")).toHaveText(["5+", "9", "5+", "100K+"], { timeout: 1_000 });
     await context.close();
   });
 
@@ -26,12 +26,12 @@ test.describe("homepage interactions", () => {
     await page.goto("/");
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(600);
-    await expect(page.locator(".stat-value")).toHaveText(["4+", "9", "5+", "100K+"]);
+    await expect(page.locator(".stat-value")).toHaveText(["5+", "9", "5+", "100K+"]);
   });
 
   test("server HTML already contains the real stats (no-JS visitors and crawlers)", async ({ request }) => {
     const html = await (await request.get("/")).text();
-    for (const label of ['aria-label="4+"', 'aria-label="9"', 'aria-label="5+"', 'aria-label="100K+"']) {
+    for (const label of ['aria-label="5+"', 'aria-label="9"', 'aria-label="5+"', 'aria-label="100K+"']) {
       expect(html).toContain(label);
     }
   });

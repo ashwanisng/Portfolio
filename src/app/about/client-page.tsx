@@ -75,7 +75,7 @@ export default function ClientAboutPage() {
               I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, and the servers behind them.
             </p>
             <p>
-              I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last four years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong>, integrated complex AI capabilities, and streamlined release cycles.
+              I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last five years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong>, integrated complex AI capabilities, and streamlined release cycles.
             </p>
             <p>
               Startups enjoy working with me because I communicate clearly, work independently, and prioritize <strong className="text-white">modular, maintainable architectures</strong> over quick hacks. I believe that performance is a feature, and code should be documented and tested.
