@@ -15,7 +15,7 @@ type ClientHomePageProps = {
 
 export default function ClientHomePage({ logos }: ClientHomePageProps) {
   const stats = [
-    { end: 4, suffix: "+", label: "Years shipping Flutter" },
+    { end: 5, suffix: "+", label: "Years shipping Flutter" },
     { end: 9, suffix: "", label: "Companies & clients" },
     { end: 5, suffix: "+", label: "Apps live on the stores" },
     { end: 100000, suffix: "+", label: "Users reached" }
@@ -241,7 +241,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             </h1>
 
             <p className="hero-lede animate-in-3">
-              Senior Flutter developer with 4+ years of shipping apps used by 100K+ people. I can find and fix
+              Senior Flutter developer with 5+ years of shipping apps used by 100K+ people. I can find and fix
               what&apos;s making your app crash, set up payments that work, or join your team part-time. Senior
               Mobile Engineer at HDFC Securities; previously Hudle, Right Hands, SOCTR and Mr. Milkman.
             </p>

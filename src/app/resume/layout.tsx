@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Resume",
-  description: "Ashwani Kumar Singh's professional resume — Flutter Mobile Engineer with 4+ years of experience at HDFC Securities, Hudle, EverAg, and Squareboat.",
+  description: "Ashwani Kumar Singh's professional resume — Flutter Mobile Engineer with 5+ years of experience at HDFC Securities, Hudle, EverAg, and Squareboat.",
   alternates: { canonical: "/resume" },
   openGraph: {
     title: "Resume | Ashwani Singh — Flutter Engineer",

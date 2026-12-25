@@ -180,7 +180,7 @@ export default function ClientResumePage() {
               </div>
               <div className="cv-exp-card card-glass m-b-30">
                 <p className="cv-simple-text" style={{ fontSize: "15px", lineHeight: "1.7" }}>
-                  Senior Flutter developer with 4+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
+                  Senior Flutter developer with 5+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
                 </p>
               </div>
 
@@ -320,7 +320,7 @@ export default function ClientResumePage() {
         <section className="print-section">
           <h2>Professional Summary</h2>
           <p className="print-summary-text">
-            Senior Flutter developer with 4+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
+            Senior Flutter developer with 5+ years of building and shipping iPhone and Android apps used by 100K+ people, across trading, payments, bookings and subscriptions. I take apps from first design to the App Store and Google Play, fix crashes and slow screens, and work closely with designers and backend teams.
           </p>
         </section>
 
