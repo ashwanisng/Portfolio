@@ -15,6 +15,12 @@ export const RINGS = [
   { r: 206, label: "2" },
   { r: 248, label: "1" }
 ];
+// Rough text sizes in viewBox units, used to keep names apart. They match the font sizes in
+// StackExplorer: tool names at 19px, group names at 13px mono with wide letter spacing.
+const LABEL_CHAR_W = 10.6;
+const LABEL_H = 24;
+const GROUP_CHAR_W = 9.9;
+const GROUP_H = 19;
 const ringFor = (count: number) => (count >= 5 ? 0 : count >= 3 ? 1 : count === 2 ? 2 : 3);
 
 export const polar = (r: number, deg: number) => {
@@ -48,9 +54,9 @@ const anchorAt = (deg: number): Anchor => {
 const labelFor = (x: number, y: number, angle: number) => {
   const cos = Math.cos((angle * Math.PI) / 180);
   if (Math.abs(cos) < 0.3) {
-    return { lx: x, ly: y < C ? y - 20 : y + 21, anchor: "middle" as const };
+    return { lx: x, ly: y < C ? y - 25 : y + 26, anchor: "middle" as const };
   }
-  return x >= C ? { lx: x + 13, ly: y, anchor: "start" as const } : { lx: x - 13, ly: y, anchor: "end" as const };
+  return x >= C ? { lx: x + 16, ly: y, anchor: "start" as const } : { lx: x - 16, ly: y, anchor: "end" as const };
 };
 
 export type Box = { x0: number; y0: number; x1: number; y1: number };
@@ -88,10 +94,34 @@ export function layoutRadar(groups: StackGroup[]) {
     });
     return { group: g, gi, from, to, mid: (from + to) / 2, dots };
   });
+  // If a tool's name would cover another dot or name, try it on the other side of its dot.
+  const dotBoxes = built.flatMap((s) => s.dots.map((d) => ({ d, box: { x0: d.x - 14, y0: d.y - 14, x1: d.x + 14, y1: d.y + 14 } })));
+  const placed: Box[] = [{ x0: C - CORE_R - 6, y0: C - CORE_R - 6, x1: C + CORE_R + 6, y1: C + CORE_R + 6 }];
+  for (const s of built) {
+    for (const d of s.dots) {
+      const width = (d.tool.short ?? d.tool.name).length * LABEL_CHAR_W;
+      const flipped =
+        d.anchor === "middle"
+          ? { lx: d.x, ly: d.ly < d.y ? d.y + 26 : d.y - 25, anchor: "middle" as const }
+          : d.anchor === "start"
+            ? { lx: d.x - 16, ly: d.y, anchor: "end" as const }
+            : { lx: d.x + 16, ly: d.y, anchor: "start" as const };
+      const clashes = (c: { lx: number; ly: number; anchor: Anchor }) => {
+        const box = boxFor(c.lx, c.ly, c.anchor, width, LABEL_H);
+        return (
+          dotBoxes.filter((o) => o.d !== d && overlaps(o.box, box)).length + placed.filter((p) => overlaps(p, box)).length
+        );
+      };
+      const current = { lx: d.lx, ly: d.ly, anchor: d.anchor };
+      if (clashes(current) > 0 && clashes(flipped) < clashes(current)) Object.assign(d, flipped);
+      placed.push(boxFor(d.lx, d.ly, d.anchor, width, LABEL_H));
+    }
+  }
+
   // Group names sit just outside their arc; if one would cover a tool's name, slide it along
   // the arc or a little further out until it's clear.
   const toolBoxes = built.flatMap((s) =>
-    s.dots.map((d) => boxFor(d.lx, d.ly, d.anchor, (d.tool.short ?? d.tool.name).length * 7.8, 18))
+    s.dots.map((d) => boxFor(d.lx, d.ly, d.anchor, (d.tool.short ?? d.tool.name).length * LABEL_CHAR_W, LABEL_H))
   );
   return built.map((s) => {
     const text = s.group.label.toUpperCase();
@@ -102,7 +132,7 @@ export function layoutRadar(groups: StackGroup[]) {
     for (const t of tries) {
       const p = polar(t.r, t.a);
       const anchor = anchorAt(t.a);
-      const box = boxFor(p.x, p.y, anchor, text.length * 8.2, 16);
+      const box = boxFor(p.x, p.y, anchor, text.length * GROUP_CHAR_W, GROUP_H);
       if (!toolBoxes.some((b) => overlaps(b, box))) {
         pick = { r: t.r, a: t.a, anchor };
         break;

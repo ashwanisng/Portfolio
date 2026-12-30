@@ -22,7 +22,7 @@ export const stack: StackGroup[] = [
     label: "Architecture",
     blurb: "Structure that keeps a growing app fast to change and easy to test.",
     tools: [
-      { name: "BLoC & Cubit", usedIn: ["Right Hands", "Hudle", "SOCTR"] },
+      { name: "BLoC & Cubit", short: "BLoC", usedIn: ["Right Hands", "Hudle", "SOCTR"] },
       { name: "Clean Architecture", short: "Clean Arch.", usedIn: ["Right Hands", "SOCTR", "Squareboat"] },
       { name: "Isolates", usedIn: ["SOCTR"] },
       { name: "GetX", usedIn: ["Squareboat"] }
@@ -33,9 +33,9 @@ export const stack: StackGroup[] = [
     label: "AI",
     blurb: "AI features that run through your server, with a backup model when the main one fails.",
     tools: [
-      { name: "Claude API", usedIn: ["ClosePitch", "flutter_doctor_ai"] },
-      { name: "Gemini API", usedIn: ["ClosePitch", "flutter_doctor_ai"] },
-      { name: "OpenAI API", usedIn: ["flutter_doctor_ai"] },
+      { name: "Claude API", short: "Claude", usedIn: ["ClosePitch", "flutter_doctor_ai"] },
+      { name: "Gemini API", short: "Gemini", usedIn: ["ClosePitch", "flutter_doctor_ai"] },
+      { name: "OpenAI API", short: "OpenAI", usedIn: ["flutter_doctor_ai"] },
       { name: "Groq", usedIn: ["flutter_doctor_ai"] }
     ]
   },
