@@ -2,51 +2,9 @@
 
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, Calendar } from "lucide-react";
+import { posts } from "../../content/posts";
 
 export default function ClientBlogPage() {
-  const posts = [
-    {
-      slug: "build-mvp-no-waste",
-      title: "How to build an MVP without wasting six months",
-      category: "Product Strategy",
-      date: "July 12, 2026",
-      readTime: "5 min read",
-      excerpt: "Startup velocity defines success. Learn how to scope your MVP, defer technical debt responsibly, and ship within weeks rather than months."
-    },
-    {
-      slug: "when-flutter-right-choice",
-      title: "When Flutter is the right choice (and when it isn't)",
-      category: "Mobile Architecture",
-      date: "June 28, 2026",
-      readTime: "6 min read",
-      excerpt: "An honest breakdown of cross-platform mobile frameworks. Evaluate the UI, latency, and cost benefits of Flutter for your next product."
-    },
-    {
-      slug: "startup-hiring-mistakes",
-      title: "Common mistakes startups make before hiring developers",
-      category: "Product Management",
-      date: "June 14, 2026",
-      readTime: "4 min read",
-      excerpt: "Avoid the typical alignment traps. How to structure your specifications, define timelines, and qualify engineering leads before starting code."
-    },
-    {
-      slug: "lessons-shipping-closepitch",
-      title: "Lessons from shipping ClosePitch",
-      category: "Engineering Retrospective",
-      date: "May 20, 2026",
-      readTime: "7 min read",
-      excerpt: "An engineering review of building an AI-powered sales platform. Caching, JSON validation, microservices boundaries, and AWS deployments."
-    },
-    {
-      slug: "ai-features-improve-ux",
-      title: "AI features that actually improve user experience",
-      category: "AI & Product Design",
-      date: "May 02, 2026",
-      readTime: "5 min read",
-      excerpt: "Move past chatbot widgets. Learn how to design localized context layers and prompt boundaries that deliver real utility to your users."
-    }
-  ];
-
   const featuredPost = posts[0];
   const regularPosts = posts.slice(1);
 
@@ -359,7 +317,7 @@ export default function ClientBlogPage() {
           height: 140px;
           border-radius: 8px;
           border: 1px solid var(--border-color);
-          background: rgba(255, 255, 255, 0.005);
+          background: rgba(var(--fg-rgb), 0.005);
           overflow: hidden;
           position: relative;
           display: flex;
@@ -369,11 +327,11 @@ export default function ClientBlogPage() {
 
         /* Featured Banner Card specific overrides */
         .featured-banner-card {
-          border-color: rgba(198, 242, 94, 0.25) !important;
-          box-shadow: 0 20px 40px -15px rgba(198, 242, 94, 0.05), var(--blue-glow-shadow);
+          border-color: rgba(var(--accent-rgb), 0.25) !important;
+          box-shadow: 0 20px 40px -15px rgba(var(--accent-rgb), 0.05), var(--blue-glow-shadow);
         }
         .featured-banner-card:hover {
-          border-color: rgba(198, 242, 94, 0.45) !important;
+          border-color: rgba(var(--accent-rgb), 0.45) !important;
         }
         .featured-grid {
           grid-template-columns: 200px 1fr;
@@ -410,7 +368,7 @@ export default function ClientBlogPage() {
         }
         
         .blog-illus.strategy {
-          background: linear-gradient(135deg, rgba(198, 242, 94, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
           display: flex;
           align-items: flex-end;
           gap: 6px;
@@ -423,13 +381,13 @@ export default function ClientBlogPage() {
         }
         
         .blog-illus.architecture {
-          background: linear-gradient(135deg, rgba(198, 242, 94, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .blog-illus.architecture .node {
           position: absolute;
           border-radius: 50%;
           border: 1.5px solid var(--accent-purple);
-          background: #0f131a;
+          background: var(--bg-secondary);
         }
         .blog-illus.architecture .node.master {
           width: 20px;
@@ -466,7 +424,7 @@ export default function ClientBlogPage() {
         }
         
         .blog-illus.management {
-          background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
           display: flex;
           flex-direction: column;
           gap: 10px;
@@ -477,7 +435,7 @@ export default function ClientBlogPage() {
           height: 18px;
           border-radius: 4px;
           border: 1px solid var(--border-color);
-          background: rgba(255, 255, 255, 0.01);
+          background: rgba(var(--fg-rgb), 0.01);
           font-size: 10px;
           display: flex;
           align-items: center;
@@ -485,9 +443,9 @@ export default function ClientBlogPage() {
           color: var(--text-muted);
         }
         .blog-illus.management .chk.done {
-          border-color: rgba(16, 185, 129, 0.3);
-          background: rgba(16, 185, 129, 0.05);
-          color: #10b981;
+          border-color: rgba(var(--accent-rgb), 0.3);
+          background: rgba(var(--accent-rgb), 0.05);
+          color: var(--accent-text);
         }
         
         .blog-illus.retrospective {
@@ -509,7 +467,7 @@ export default function ClientBlogPage() {
           height: 100%;
           border: 1px solid var(--border-color);
           border-radius: 6px;
-          background: rgba(255,255,255,0.01);
+          background: rgba(var(--fg-rgb), 0.01);
           position: relative;
         }
         
@@ -566,15 +524,15 @@ export default function ClientBlogPage() {
           border-radius: 20px;
           color: var(--text-secondary);
           border: 1px solid var(--border-color);
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           transition: all 0.25s ease;
           text-decoration: none;
         }
         .medium-badge-btn:hover {
           color: var(--text-primary);
           border-color: var(--accent-blue-border);
-          background: rgba(198, 242, 94, 0.05);
-          box-shadow: 0 0 15px rgba(198, 242, 94, 0.15);
+          background: rgba(var(--accent-rgb), 0.05);
+          box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.15);
           transform: translateY(-1px);
         }
 

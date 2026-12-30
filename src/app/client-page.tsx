@@ -7,6 +7,9 @@ import CountUp from "../components/CountUp";
 import HeroTicket from "../components/HeroTicket";
 import DoctorTerminal from "../components/DoctorTerminal";
 import availability from "../config/availability.json";
+import SplitWords from "../components/SplitWords";
+import LocalTime from "../components/LocalTime";
+import { posts } from "../content/posts";
 
 // Live numbers for flutter_doctor_ai, read from pub.dev on the server (see page.tsx).
 export type DoctorStats = {
@@ -275,6 +278,9 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
 
   const isExternal = (href: string) => !href.startsWith("/");
 
+  // Posts are listed newest first in src/content/posts.ts
+  const latestPosts = posts.slice(0, 3);
+
   return (
     <div className="home">
       {/* Hero */}
@@ -293,7 +299,9 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
               )}
               <span>{availability.text} · {availability.promise}</span>
               <span className="hero-status-sep" />
-              <span className="hero-status-muted">Delhi NCR · IST</span>
+              <span className="hero-status-muted">
+                Delhi NCR · <LocalTime />
+              </span>
             </div>
 
             <h1 className="hero-title animate-in-2">
@@ -357,7 +365,8 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
             <div>
               <span className="section-tag">Clients</span>
               <h2 className="section-title">
-                Shipped for teams in India, <em>the Gulf</em> and the US.
+                <SplitWords text="Shipped for teams in India," /> <em><SplitWords text="the Gulf" start={5} /></em>{" "}
+                <SplitWords text="and the US." start={7} />
               </h2>
             </div>
             <p className="section-aside">
@@ -409,7 +418,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
             <div>
               <span className="section-tag">Selected work</span>
               <h2 className="section-title">
-                Apps I&apos;ve <em>built and shipped.</em>
+                <SplitWords text="Apps I've" /> <em><SplitWords text="built and shipped." start={2} /></em>
               </h2>
             </div>
             <Link href="/projects" className="btn btn-outline btn-sm">
@@ -463,7 +472,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
             <div>
               <span className="section-tag">How I can help</span>
               <h2 className="section-title">
-                Five ways to <em>work together.</em>
+                <SplitWords text="Five ways to" /> <em><SplitWords text="work together." start={3} /></em>
               </h2>
             </div>
             <Link href="/services" className="btn btn-outline btn-sm">
@@ -594,13 +603,48 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         </section>
       )}
 
+      {/* Latest writing */}
+      <section className="writing">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Writing</span>
+              <h2 className="section-title">
+                <SplitWords text="Notes from" /> <em><SplitWords text="the work." start={2} /></em>
+              </h2>
+            </div>
+            <Link href="/blog" className="btn btn-outline btn-sm">
+              All articles
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+
+          <ul className="writing-list">
+            {latestPosts.map((post) => (
+              <li key={post.slug} className="reveal-on-scroll">
+                <Link href={`/blog/${post.slug}`} className="writing-card">
+                  <span className="writing-meta">
+                    {post.category} · {post.readTime}
+                  </span>
+                  <h3 className="writing-title">{post.title}</h3>
+                  <p className="writing-excerpt">{post.excerpt}</p>
+                  <span className="writing-more">
+                    Read <ArrowRight size={13} />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="faq">
         <div className="container faq-grid">
           <div className="faq-intro reveal-on-scroll">
             <span className="section-tag">FAQ</span>
             <h2 className="section-title">
-              Before we <em>start.</em>
+              <SplitWords text="Before we" /> <em><SplitWords text="start." start={2} /></em>
             </h2>
             <p className="section-aside">
               Something else on your mind? <Link href="/contact" className="inline-link">Ask me directly</Link>.
@@ -634,7 +678,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           <div className="closing-panel reveal-on-scroll">
             <span className="section-tag">Next step</span>
             <h2 className="closing-title">
-              Have an app to build, fix <em>or make smarter with AI?</em>
+              <SplitWords text="Have an app to build, fix" /> <em><SplitWords text="or make smarter with AI?" start={6} /></em>
             </h2>
             <p className="closing-lede">
               Tell me what you&apos;re building. I reply within 24 hours with how I&apos;d approach it.
@@ -665,6 +709,25 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         /* Hero */
         .hero {
           padding: 96px 0 88px;
+        }
+        .hero-visual {
+          position: relative;
+          isolation: isolate;
+        }
+        /* Soft accent glow behind the hero cards */
+        .hero-visual::before {
+          content: "";
+          position: absolute;
+          inset: -12% -18% -6% -18%;
+          background: radial-gradient(closest-side, rgba(var(--accent-rgb), 0.14), transparent 72%);
+          filter: blur(24px);
+          z-index: -1;
+          pointer-events: none;
+          animation: heroGlow 7s ease-in-out infinite alternate;
+        }
+        @keyframes heroGlow {
+          from { opacity: 0.7; transform: scale(0.96); }
+          to { opacity: 1; transform: scale(1.04); }
         }
         .hero-grid {
           display: grid;
@@ -712,13 +775,13 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           height: 7px;
           border-radius: 50%;
           background: var(--accent);
-          box-shadow: 0 0 0 0 rgba(198, 242, 94, 0.6);
+          box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.6);
           animation: livePulse 2s infinite;
         }
         @keyframes livePulse {
-          0% { box-shadow: 0 0 0 0 rgba(198, 242, 94, 0.55); }
-          70% { box-shadow: 0 0 0 7px rgba(198, 242, 94, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(198, 242, 94, 0); }
+          0% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55); }
+          70% { box-shadow: 0 0 0 7px rgba(var(--accent-rgb), 0); }
+          100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }
         }
         .hero-status-sep {
           width: 1px;
@@ -741,7 +804,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           font-style: italic;
           font-weight: 400;
           letter-spacing: -0.02em;
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .hero-lede {
           font-size: 19px;
@@ -924,7 +987,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         }
         .client-wall :global(.client-cell:hover .client-arrow) {
           opacity: 1;
-          color: var(--accent);
+          color: var(--accent-text);
           transform: translate(0, 0);
         }
 
@@ -947,7 +1010,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         .work-num {
           font-family: var(--font-mono);
           font-size: 13px;
-          color: var(--accent);
+          color: var(--accent-text);
           padding-top: 10px;
         }
         .work-title {
@@ -967,7 +1030,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           font-family: var(--font-mono);
           font-size: 13px;
           line-height: 1.5;
-          color: var(--accent);
+          color: var(--accent-text);
           max-width: 620px;
           margin: -6px 0 18px;
         }
@@ -1021,7 +1084,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           transition: border-color var(--transition-fast), color var(--transition-fast);
         }
         .work-links :global(.work-link:hover) {
-          color: var(--accent);
+          color: var(--accent-text);
           border-color: var(--accent);
         }
         .work-note {
@@ -1044,7 +1107,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           border: 1px solid var(--border-color);
           border-radius: 24px;
           background:
-            radial-gradient(500px 260px at 100% 100%, rgba(198, 242, 94, 0.06), transparent 70%),
+            radial-gradient(500px 260px at 100% 100%, rgba(var(--accent-rgb), 0.06), transparent 70%),
             var(--bg-secondary);
         }
         /* Let the terminal scroll inside its box instead of widening the grid */
@@ -1075,7 +1138,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         .oss-facts li {
           font-family: var(--font-mono);
           font-size: 11px;
-          color: var(--accent);
+          color: var(--accent-text);
           padding: 4px 10px;
           border: 1px solid var(--accent-line);
           border-radius: 999px;
@@ -1157,7 +1220,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         }
         .oss-install code::before {
           content: "$ ";
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .oss-install button {
           flex-shrink: 0;
@@ -1173,7 +1236,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           cursor: pointer;
         }
         .oss-install button:hover {
-          color: var(--accent);
+          color: var(--accent-text);
           border-color: var(--accent-line);
         }
 
@@ -1209,7 +1272,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         .offer-num {
           font-family: var(--font-mono);
           font-size: 12px;
-          color: var(--accent);
+          color: var(--accent-text);
           margin-bottom: 40px;
         }
         .offer-cell h3 {
@@ -1309,6 +1372,59 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         }
 
         /* FAQ */
+        /* Latest writing */
+        .writing {
+          padding: 112px 0 40px;
+        }
+        .writing-list {
+          list-style: none;
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+        .writing-list li:nth-child(2) { transition-delay: 0.08s; }
+        .writing-list li:nth-child(3) { transition-delay: 0.16s; }
+        .writing-list :global(.writing-card) {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+          padding: 24px;
+          border: 1px solid var(--border-color);
+          border-radius: 16px;
+          background: var(--bg-secondary);
+          transition: border-color var(--transition-normal), transform var(--transition-normal);
+        }
+        .writing-list :global(.writing-card:hover) {
+          border-color: var(--accent-line);
+          transform: translateY(-3px);
+        }
+        .writing-meta {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 14px;
+        }
+        .writing-title {
+          font-size: 19px;
+          line-height: 1.3;
+          margin-bottom: 10px;
+        }
+        .writing-excerpt {
+          font-size: 14px;
+          line-height: 1.6;
+          margin-bottom: 20px;
+          flex-grow: 1;
+        }
+        .writing-more {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          font-size: 13px;
+          color: var(--accent-text);
+        }
+
         .faq {
           padding: 112px 0 40px;
         }
@@ -1349,7 +1465,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           cursor: pointer;
         }
         .faq-q:hover {
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .faq-q :global(.faq-icon) {
           flex-shrink: 0;
@@ -1358,7 +1474,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         }
         .faq-item.open .faq-q :global(.faq-icon) {
           transform: rotate(180deg);
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .faq-a {
           display: grid;
@@ -1387,7 +1503,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           border: 1px solid var(--border-color);
           border-radius: 24px;
           background:
-            radial-gradient(600px 240px at 85% 0%, rgba(198, 242, 94, 0.08), transparent 70%),
+            radial-gradient(600px 240px at 85% 0%, rgba(var(--accent-rgb), 0.08), transparent 70%),
             var(--bg-secondary);
         }
         .closing-title {
@@ -1403,7 +1519,7 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
           font-style: italic;
           font-weight: 400;
           letter-spacing: -0.02em;
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .closing-lede {
           font-size: 18px;
@@ -1437,6 +1553,9 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
 
         /* Responsive */
         @media (max-width: 1024px) {
+          .writing-list {
+            grid-template-columns: 1fr;
+          }
           .hero {
             padding: 64px 0 72px;
           }

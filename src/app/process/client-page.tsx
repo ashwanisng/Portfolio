@@ -207,7 +207,7 @@ export default function ClientProcessPage() {
           background: var(--bg-primary);
           border: 2.5px solid var(--accent-blue);
           top: 40px;
-          box-shadow: 0 0 10px rgba(198, 242, 94, 0.3);
+          box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.3);
         }
         .timeline-step-row.even .timeline-step-card::before {
           right: -31px;

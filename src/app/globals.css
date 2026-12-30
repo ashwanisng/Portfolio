@@ -8,10 +8,17 @@
   --bg-secondary: #0e0e11;
   --bg-tertiary: #17171b;
 
-  --accent: #c6f25e;
+  --accent: #c6f25e;               /* fills: buttons, dots, bars */
   --accent-ink: #0b0d05;           /* text on accent */
+  --accent-text: #c6f25e;          /* accent used as text or thin lines */
   --accent-soft: rgba(198, 242, 94, 0.1);
   --accent-line: rgba(198, 242, 94, 0.28);
+
+  /* Channels for see-through tints: rgba(var(--accent-rgb), 0.1) */
+  --accent-rgb: 198, 242, 94;      /* glows and tints of the accent */
+  --fg-rgb: 255, 255, 255;         /* faint overlays and lines on surfaces */
+  --bg-rgb: 9, 9, 11;              /* see-through page background (sticky bars) */
+  --surface-rgb: 23, 23, 27;       /* see-through raised cards */
 
   /* Legacy names kept so every page picks up the new palette */
   --accent-blue: var(--accent);
@@ -54,6 +61,47 @@
   --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+/* Light theme: set by the switch in the header (html[data-theme="light"]).
+   Dark stays the default. The lime stays for fills; text and thin lines use a deeper green to stay readable on white. */
+:root[data-theme="light"] {
+  --bg-primary: #fafaf8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f0f0ec;
+
+  --accent-ink: #0b0d05;
+  --accent-text: #4a7a0c;
+  --accent-soft: rgba(74, 122, 12, 0.08);
+  --accent-line: rgba(74, 122, 12, 0.3);
+  --accent-rgb: 101, 163, 13;
+  --fg-rgb: 0, 0, 0;
+  --bg-rgb: 250, 250, 248;
+  --surface-rgb: 255, 255, 255;
+
+  --accent-blue-light: #3f6a08;
+  --accent-purple: #27272a;
+  --accent-purple-glow: rgba(0, 0, 0, 0.04);
+  --accent-purple-border: rgba(0, 0, 0, 0.14);
+
+  --accent-green: #15803d;
+  --accent-red: #dc2626;
+
+  --text-primary: #18181b;
+  --text-secondary: #4b4b53;
+  --text-muted: #686871;           /* 4.5:1+ on every light surface */
+
+  --border-color: rgba(0, 0, 0, 0.09);
+  --border-hover: rgba(0, 0, 0, 0.16);
+  --border-glowing: rgba(0, 0, 0, 0.18);
+
+  color-scheme: light;
+}
+
+html {
+  transition: background-color 0.3s ease;
 }
 
 /* Reset and Base Styles */
@@ -80,7 +128,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: radial-gradient(1200px 500px at 50% -200px, rgba(198, 242, 94, 0.05), transparent 70%);
+  background: radial-gradient(1200px 500px at 50% -200px, rgba(var(--accent-rgb), 0.05), transparent 70%);
   z-index: -10;
   pointer-events: none;
 }
@@ -205,8 +253,8 @@ select:focus-visible {
 }
 
 .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(var(--fg-rgb), 0.05);
+  border-color: rgba(var(--fg-rgb), 0.28);
 }
 
 .btn-sm {
@@ -225,7 +273,7 @@ select:focus-visible {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .text-glow-purple {
   color: var(--text-primary);
@@ -270,7 +318,7 @@ select:focus-visible {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 768px) {
@@ -320,7 +368,7 @@ select:focus-visible {
   border-radius: 36px;
   box-shadow: 
     0 30px 60px -15px rgba(0,0,0,0.8),
-    0 0 20px rgba(198, 242, 94, 0.05);
+    0 0 20px rgba(var(--accent-rgb), 0.05);
   overflow: hidden;
   z-index: 5;
 }
@@ -392,7 +440,7 @@ select:focus-visible {
 
 /* Availability Banner */
 .availability-banner {
-  background: rgba(255, 255, 255, 0.01);
+  background: rgba(var(--fg-rgb), 0.01);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 16px 24px;
@@ -424,13 +472,13 @@ select:focus-visible {
   flex-grow: 1;
 }
 .slot-date {
-  color: #fff;
+  color: var(--text-primary);
 }
 .availability-link {
   font-family: var(--font-headings);
   font-size: 14px;
   font-weight: 500;
-  color: var(--accent-blue);
+  color: var(--accent-text);
 }
 .availability-link:hover {
   color: var(--accent-blue-light);
@@ -520,7 +568,7 @@ select:focus-visible {
   font-size: 11px;
   font-family: var(--font-mono);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-text);
   background: var(--accent-soft);
   border: 1px solid var(--accent-line);
   padding: 4px 10px;
@@ -533,7 +581,7 @@ select:focus-visible {
   color: var(--text-secondary);
 }
 .footer-links-col a:hover {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 /* Bottom Row */
@@ -599,7 +647,7 @@ select:focus-visible {
   margin-bottom: 40px;
 }
 .back-link:hover {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 /* Header */
@@ -622,7 +670,7 @@ select:focus-visible {
   font-size: 38px;
   line-height: 1.25;
   margin-bottom: 20px;
-  color: #fff;
+  color: var(--text-primary);
 }
 .post-meta-row {
   display: flex;
@@ -703,7 +751,7 @@ select:focus-visible {
   padding: 100px 0;
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  background: rgba(255, 255, 255, 0.005);
+  background: rgba(var(--fg-rgb), 0.005);
 }
 
 .centered-subtitle {
@@ -743,7 +791,7 @@ select:focus-visible {
   font-size: 20px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #fff;
+  color: var(--text-primary);
   letter-spacing: -0.01em;
 }
 
@@ -786,7 +834,7 @@ select:focus-visible {
   top: 45%;
   left: 12px;
   right: 12px;
-  background: rgba(16, 185, 129, 0.95);
+  background: rgba(var(--accent-rgb), 0.95);
   border: 1px solid var(--accent-green);
   border-radius: 8px;
   padding: 6px 10px;
@@ -814,7 +862,7 @@ select:focus-visible {
 
 @keyframes valPulse {
   0%, 75%, 100% { transform: scale(1); color: #fff; }
-  12%, 60% { transform: scale(1.15); color: #22c55e; text-shadow: 0 0 8px rgba(34, 197, 150, 0.4); }
+  12%, 60% { transform: scale(1.15); color: var(--accent-text); text-shadow: 0 0 8px rgba(var(--accent-rgb), 0.4); }
 }
 
 @media (max-width: 1024px) {
@@ -828,14 +876,14 @@ select:focus-visible {
 .floating-card {
   position: absolute;
   padding: 12px 16px;
-  background: rgba(17, 20, 29, 0.75);
+  background: rgba(var(--surface-rgb), 0.75);
   border: 1px solid var(--border-color);
   border-radius: 12px;
   backdrop-filter: blur(12px);
   z-index: 10;
   box-shadow: 
     0 15px 35px -5px rgba(0, 0, 0, 0.6),
-    0 0 15px rgba(198, 242, 94, 0.05);
+    0 0 15px rgba(var(--accent-rgb), 0.05);
   font-family: var(--font-headings);
   display: flex;
   flex-direction: column;
@@ -896,7 +944,7 @@ select:focus-visible {
 .card-val {
   font-size: 18px;
   font-weight: 800;
-  color: #22c55e;
+  color: var(--accent-text);
 }
 
 .mini-bar-chart {
@@ -935,7 +983,7 @@ select:focus-visible {
 
 .hero-stack-card .badge-sm {
   font-size: 9px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(var(--fg-rgb), 0.03);
   border: 1px solid var(--border-color);
   padding: 2px 6px;
   border-radius: 4px;
@@ -1083,6 +1131,19 @@ select:focus-visible {
 .reveal-on-scroll.in-view {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* Headings split by SplitWords rise in word by word once their block is in view */
+.reveal-on-scroll .word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 55ms + 0.1s);
+}
+.reveal-on-scroll.in-view .word {
+  opacity: 1;
+  transform: none;
 }
 
 /* Staggered transition delays */

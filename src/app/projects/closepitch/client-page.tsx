@@ -300,12 +300,12 @@ export default function ClientClosePitchPage() {
                   </g>
 
                   {/* Connectors */}
-                  <line x1="100" y1="110" x2="140" y2="110" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-                  <line x1="220" y1="110" x2="260" y2="110" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
+                  <line x1="100" y1="110" x2="140" y2="110" stroke="rgba(var(--fg-rgb), 0.2)" strokeWidth="2" />
+                  <line x1="220" y1="110" x2="260" y2="110" stroke="rgba(var(--fg-rgb), 0.2)" strokeWidth="2" />
                   
-                  <path d="M 340 110 L 360 110 L 360 50 L 380 50" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-                  <line x1="340" y1="110" x2="380" y2="110" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-                  <path d="M 340 110 L 360 110 L 360 190 L 380 190" fill="none" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
+                  <path d="M 340 110 L 360 110 L 360 50 L 380 50" fill="none" stroke="rgba(var(--fg-rgb), 0.2)" strokeWidth="2" />
+                  <line x1="340" y1="110" x2="380" y2="110" stroke="rgba(var(--fg-rgb), 0.2)" strokeWidth="2" />
+                  <path d="M 340 110 L 360 110 L 360 190 L 380 190" fill="none" stroke="rgba(var(--fg-rgb), 0.2)" strokeWidth="2" />
                 </svg>
 
                 {/* Info Card */}
@@ -648,7 +648,7 @@ export default function ClientClosePitchPage() {
           content: '→';
           position: absolute;
           left: 0;
-          color: var(--accent-blue);
+          color: var(--accent-text);
         }
 
         /* UX Section Specifics */
@@ -734,7 +734,7 @@ export default function ClientClosePitchPage() {
           stroke: var(--accent-blue);
         }
         .svg-node.active text {
-          fill: #fff;
+          fill: var(--text-primary);
           font-weight: 700;
         }
         .diagram-info-card {
@@ -757,7 +757,7 @@ export default function ClientClosePitchPage() {
         }
         .tech-badge {
           font-size: 10px;
-          background: rgba(255,255,255,0.03);
+          background: rgba(var(--fg-rgb), 0.03);
           border: 1px solid var(--border-color);
           padding: 2px 8px;
           border-radius: 4px;
@@ -826,7 +826,7 @@ export default function ClientClosePitchPage() {
         .solution-line {
           margin-top: 16px;
           font-size: 13px !important;
-          background: rgba(198, 242, 94,0.03);
+          background: rgba(var(--accent-rgb), 0.03);
           border-left: 2px solid var(--accent-blue);
           padding: 8px 12px;
         }
@@ -885,7 +885,7 @@ export default function ClientClosePitchPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(255,255,255,0.01);
+          background: rgba(var(--fg-rgb), 0.01);
           color: var(--accent-blue-light);
         }
         .roadmap-checkbox.checked .check-box-square {

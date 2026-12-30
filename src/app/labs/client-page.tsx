@@ -168,7 +168,7 @@ export default function ClientLabsPage() {
           margin-bottom: 16px;
         }
         .lab-outcomes-block {
-          background: rgba(255, 255, 255, 0.01);
+          background: rgba(var(--fg-rgb), 0.01);
           border: 1px solid var(--border-color);
           padding: 12px 16px;
           border-radius: 8px;

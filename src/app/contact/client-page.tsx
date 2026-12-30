@@ -130,7 +130,7 @@ export default function ClientContactPage() {
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: rgba(16, 185, 129, 0.1);
+            background: rgba(var(--accent-rgb), 0.1);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -468,7 +468,7 @@ export default function ClientContactPage() {
         .form-input-box input, 
         .form-input-box select, 
         .form-input-box textarea {
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           border-radius: 8px;
           padding: 12px 16px;
@@ -482,7 +482,7 @@ export default function ClientContactPage() {
         .form-input-box select:focus, 
         .form-input-box textarea:focus {
           border-color: var(--accent-blue);
-          background: rgba(255,255,255,0.04);
+          background: rgba(var(--fg-rgb), 0.04);
           box-shadow: 0 0 0 3px var(--accent-blue-glow);
           outline: none;
         }
@@ -502,7 +502,7 @@ export default function ClientContactPage() {
           gap: 10px;
         }
         .custom-checkbox-btn {
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           border-radius: 8px;
           padding: 10px 16px;
@@ -516,7 +516,7 @@ export default function ClientContactPage() {
         }
         .custom-checkbox-btn:hover {
           border-color: var(--border-hover);
-          background: rgba(255,255,255,0.04);
+          background: rgba(var(--fg-rgb), 0.04);
         }
         .custom-checkbox-btn.checked {
           border-color: var(--accent-blue-border);
@@ -568,12 +568,12 @@ export default function ClientContactPage() {
           line-height: 1.5;
         }
         .contact-hero .subtitle a {
-          color: var(--accent);
+          color: var(--accent-text);
           text-decoration: underline;
           text-underline-offset: 3px;
         }
         .bullet {
-          color: var(--accent);
+          color: var(--accent-text);
           font-weight: 700;
           font-size: 16px;
           line-height: 1;
