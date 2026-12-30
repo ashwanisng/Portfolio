@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { logFirebaseEvent } from "../../lib/firebase";
+import PageIntro from "../../components/PageIntro";
+import StatStrip from "../../components/StatStrip";
+import ClosingCta from "../../components/ClosingCta";
+import SplitWords from "../../components/SplitWords";
 import { 
-  Folder, 
   Cpu, 
   Activity, 
-  Filter, 
   ChevronRight, 
   Terminal, 
   Zap, 
@@ -248,6 +250,41 @@ shared/
     : projects.filter(p => p.tags.includes(activeFilter));
 
   const activeProject = filteredProjects[selectedProjIdx] || filteredProjects[0] || projects[0];
+  const countFor = (key: string) => (key === "all" ? projects.length : projects.filter((p) => p.tags.includes(key)).length);
+
+  const pickProject = (idx: number) => {
+    if (idx === selectedProjIdx) return;
+    setSelectedProjIdx(idx);
+    setActiveTab("spec");
+    logFirebaseEvent("select_project_tab", { project: filteredProjects[idx]?.title });
+  };
+
+  // With a mouse, pointing at a project shows it after a short pause, so the panel doesn't
+  // flicker while the cursor passes over the list. Click, tap and focus still pick at once.
+  const hoverTimer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+  const previewProject = (e: PointerEvent<HTMLButtonElement>, idx: number) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => pickProject(idx), 120);
+  };
+  const onProjectKey = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let next = -1;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (idx + 1) % filteredProjects.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (idx - 1 + filteredProjects.length) % filteredProjects.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = filteredProjects.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    document.getElementById(`proj-tab-${next}`)?.focus();
+  };
+
+  // A soft light follows the pointer across the case study panel.
+  const onPanelMove = (e: PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - box.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - box.top}px`);
+  };
 
   const radarCategories = [
     {
@@ -262,94 +299,82 @@ shared/
     },
     {
       title: "Currently Learning",
-      desc: "What I&apos;m exploring in my own projects.",
+      desc: "What I'm exploring in my own projects.",
       skills: ["MCP Tools", "AI Agents", "RAG Pipeline Setup", "Next.js Framework"]
     }
   ];
 
   return (
     <div className="projects-page-wrapper">
-      {/* Background Mesh Grid */}
-      <div className="mesh-grid-overlay"></div>
+      <PageIntro
+        tag="Selected work"
+        title={
+          <>
+            <SplitWords text="Case studies, from" /> <em><SplitWords text="problem to result." start={3} /></em>
+          </>
+        }
+        lede="Apps I've worked on: the problem, what I built and what changed. Developers can open the technical details on each one."
+      >
+        <StatStrip
+          stats={[
+            { value: 5, suffix: "+", label: "Apps shipped" },
+            { value: 100000, suffix: "+", label: "Users reached" },
+            { value: 99.5, suffix: "%", decimals: 1, label: "Crash-free rate" },
+            { value: 4.8, suffix: "★", decimals: 1, label: "Hudle on Google Play" },
+          ]}
+        />
+      </PageIntro>
 
-      <section className="projects-hero">
-        <div className="container">
-          <span className="section-tag">SELECTED WORK</span>
-          <h1>Case studies</h1>
-          <p className="subtitle">
-            Apps I&apos;ve worked on: the problem, what I built and what changed. Developers can open the technical details
-            on each one.
-          </p>
-
-          {/* Core Shipped Stats row */}
-          <div className="core-stats-row m-t-40">
-            <div className="stat-card card-glass">
-              <span className="stat-num">5+</span>
-              <span className="stat-label">Apps shipped</span>
-            </div>
-            <div className="stat-card card-glass">
-              <span className="stat-num">100K+</span>
-              <span className="stat-label">Users reached</span>
-            </div>
-            <div className="stat-card card-glass font-emerald">
-              <span className="stat-num">99.5%</span>
-              <span className="stat-label">Crash-free rate</span>
-            </div>
-            <div className="stat-card card-glass font-purple">
-              <span className="stat-num">4.8★</span>
-              <span className="stat-label">Hudle on Google Play</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Filter and Interactive Console Area */}
+      {/* Filters and the case study explorer */}
       <section className="console-section">
         <div className="container">
-          
-          <div className="filter-controls-row">
-            <div className="filter-badge-row">
-              <Filter size={14} className="text-muted" />
-              {filters.map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => {
-                    setActiveFilter(f.key);
-                    setSelectedProjIdx(0);
-                  }}
-                  className={`filter-btn ${activeFilter === f.key ? "active" : ""}`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
+          <div className="filter-chips reveal-on-scroll" role="group" aria-label="Filter case studies">
+            {filters.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                aria-pressed={activeFilter === f.key}
+                onClick={() => {
+                  setActiveFilter(f.key);
+                  setSelectedProjIdx(0);
+                  setActiveTab("spec");
+                }}
+                className={`filter-chip ${activeFilter === f.key ? "active" : ""}`}
+              >
+                {f.label}
+                <span className="filter-count">{countFor(f.key)}</span>
+              </button>
+            ))}
           </div>
 
-          <div className="workstation-grid m-t-40">
-            {/* Sidebar: Projects Directory */}
+          <div className="workstation-grid reveal-on-scroll">
+            {/* Project list */}
             <div className="workstation-sidebar">
-              <span className="sidebar-title-lbl">PROJECTS</span>
-              <div className="sidebar-projects-list">
+              <div className="sidebar-projects-list" role="tablist" aria-label="Case studies" aria-orientation="vertical">
                 {filteredProjects.map((p, idx) => {
                   const isActive = activeProject.title === p.title;
                   return (
                     <button
-                      key={idx}
-                      onClick={() => {
-                        setSelectedProjIdx(idx);
-                        setActiveTab("spec");
-                        logFirebaseEvent("select_project_tab", { project: p.title });
-                      }}
-                      className={`sidebar-project-btn card-glass ${isActive ? "active " + p.colorTheme : ""}`}
+                      key={p.title}
+                      id={`proj-tab-${idx}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls="case-panel"
+                      tabIndex={isActive ? 0 : -1}
+                      onClick={() => pickProject(idx)}
+                      onFocus={() => pickProject(idx)}
+                      onPointerEnter={(e) => previewProject(e, idx)}
+                      onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+                      onKeyDown={(e) => onProjectKey(e, idx)}
+                      className={`proj-row ${isActive ? "active" : ""}`}
                     >
-                      <div className="btn-left">
-                        <Folder size={16} className="folder-icon" />
-                        <div className="btn-txt-block">
-                          <span className="btn-title">{p.title}</span>
-                          <span className="btn-client">{p.client}</span>
-                        </div>
-                      </div>
-                      <ChevronRight size={14} className="chevron-icon" />
+                      <span className="proj-num">{String(idx + 1).padStart(2, "0")}</span>
+                      <span className="proj-txt">
+                        <span className="proj-title">{p.title}</span>
+                        <span className="proj-client">{p.client}</span>
+                      </span>
+                      <ChevronRight size={16} className="proj-chev" aria-hidden="true" />
                     </button>
                   );
                 })}
@@ -357,11 +382,12 @@ shared/
             </div>
 
             {/* Main Console Details Pane */}
-            <div className={`workstation-console card-glass ${activeProject.colorTheme}`}>
+            <div className="workstation-console" id="case-panel" role="tabpanel" onPointerMove={onPanelMove}>
+              <span className="console-light" aria-hidden="true" />
               {/* Console Header */}
               <div className="console-header-bar">
                 <div className="header-meta">
-                  <span className="console-badge">CASE STUDY</span>
+                  <span className="console-badge">Case study · {String(selectedProjIdx + 1).padStart(2, "0")} / {String(filteredProjects.length).padStart(2, "0")}</span>
                   <h2>{activeProject.title}</h2>
                   <p className="console-meta-sub">
                     <span>{activeProject.client}</span>
@@ -460,7 +486,7 @@ shared/
               </div>
 
               {/* Console Body Area */}
-              <div className="console-body">
+              <div className="console-body" key={`${activeProject.title}-${activeTab}`}>
                 {activeTab === "spec" && (
                   <div className="console-tab-panel reveal-tab">
                     <p className="project-highlight-p">{activeProject.overview}</p>
@@ -724,7 +750,7 @@ shared/
 
                     <div className="impact-grid m-t-20">
                       {activeProject.outcomes.map((o, oIdx) => (
-                        <div key={oIdx} className="impact-badge-card card-glass">
+                        <div key={oIdx} className="impact-badge-card">
                           <Award size={20} className="impact-icon" />
                           <div className="impact-text-side">
                             <span className="impact-num">{o}</span>
@@ -754,20 +780,22 @@ shared/
         </div>
       </section>
 
-      {/* Tech Radar section */}
+      {/* Toolbox */}
       <section className="tech-radar-section">
         <div className="container">
-          <div className="section-header text-center">
-            <span className="section-tag">MY RADAR</span>
-            <h2 className="section-title">Technology Radar</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              The tools I use, for technical readers.
-            </p>
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Toolbox</span>
+              <h2 className="section-title">
+                <SplitWords text="What I reach for," /> <em><SplitWords text="and what's next." start={4} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">The tools behind these case studies, for technical readers.</p>
           </div>
 
-          <div className="radar-grid m-t-40">
+          <div className="radar-grid">
             {radarCategories.map((cat, idx) => (
-              <div key={idx} className="radar-card card-glass">
+              <div key={cat.title} className="radar-card reveal-on-scroll" style={{ transitionDelay: `${idx * 80}ms` }}>
                 <span className="radar-num">0{idx + 1}</span>
                 <h3>{cat.title}</h3>
                 <p className="radar-desc">{cat.desc}</p>
@@ -782,444 +810,391 @@ shared/
         </div>
       </section>
 
+      <ClosingCta
+        title={
+          <>
+            <SplitWords text="Have an app like" /> <em><SplitWords text="one of these?" start={4} /></em>
+          </>
+        }
+        lede="Tell me what you're building or what's going wrong. I reply within 24 hours with how I'd approach it."
+      />
+
       <style jsx>{`
         .projects-page-wrapper {
-          padding-bottom: 80px;
+          padding-bottom: 40px;
           position: relative;
           background: var(--bg-primary);
         }
 
-        /* Mesh Grid Backdrop */
-        .mesh-grid-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background-image: 
-            radial-gradient(circle at 20% 10%, rgba(var(--accent-rgb), 0.03) 0%, transparent 40%),
-            radial-gradient(circle at 80% 60%, rgba(var(--accent-rgb), 0.03) 0%, transparent 40%),
-            linear-gradient(rgba(var(--fg-rgb), 0.003) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(var(--fg-rgb), 0.003) 1px, transparent 1px);
-          background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-          pointer-events: none;
-          z-index: 1;
-        }
-
-        /* Hero */
-        .projects-hero {
-          padding: 100px 0 40px;
-          position: relative;
-          z-index: 2;
-          border-bottom: 1px solid var(--border-color);
-        }
-        .projects-hero h1 {
-          font-size: 54px;
-          margin-bottom: 16px;
-          background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-text) 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-        .projects-hero .subtitle {
-          font-size: 18px;
-          color: var(--text-secondary);
-          max-width: 720px;
-        }
-
-        /* Career core stats */
-        .core-stats-row {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 16px;
-        }
-        .stat-card {
-          padding: 24px;
-          text-align: center;
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          border: 1px solid rgba(var(--fg-rgb), 0.03);
-          border-radius: 12px;
-          background: rgba(var(--fg-rgb), 0.01);
-        }
-        .stat-num {
-          font-family: var(--font-headings);
-          font-size: 32px;
-          font-weight: 700;
-          color: var(--text-primary);
-        }
-        .stat-label {
-          font-size: 12px;
-          color: var(--text-secondary);
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-        .stat-card.font-emerald .stat-num {
-          color: var(--accent-text);
-        }
-        .stat-card.font-purple .stat-num {
-          color: var(--accent-text);
-        }
-
-        /* Console Section */
+        /* Filters */
         .console-section {
-          padding: 60px 0;
-          position: relative;
-          z-index: 2;
+          padding: 72px 0 40px;
         }
-        .filter-controls-row {
+        .filter-chips {
           display: flex;
-          align-items: center;
-          border-bottom: 1px solid var(--border-color);
-          padding-bottom: 16px;
-        }
-        .filter-badge-row {
-          display: flex;
-          align-items: center;
-          gap: 16px;
           flex-wrap: wrap;
+          gap: 8px;
+          margin-bottom: 32px;
         }
-        .filter-btn {
-          background: none;
-          border: none;
+        .filter-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 9px 14px 9px 16px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
+          background: transparent;
           color: var(--text-secondary);
-          font-family: var(--font-headings);
           font-size: 14px;
-          font-weight: 500;
           cursor: pointer;
-          padding: 6px 16px;
-          border-radius: 6px;
-          transition: var(--transition-fast);
+          transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
-        .filter-btn:hover {
+        .filter-chip:hover {
           color: var(--text-primary);
-          background: rgba(var(--fg-rgb), 0.02);
+          border-color: var(--border-hover);
         }
-        .filter-btn.active {
+        .filter-chip.active {
           color: var(--text-primary);
-          background: var(--accent-blue-glow);
-          border: 1px solid var(--accent-blue-border);
+          border-color: var(--accent-line);
+          background: rgba(var(--accent-rgb), 0.08);
+        }
+        .filter-count {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          min-width: 20px;
+          height: 20px;
+          padding: 0 6px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 999px;
+          background: rgba(var(--fg-rgb), 0.06);
+          color: var(--text-muted);
+        }
+        .filter-chip.active .filter-count {
+          background: var(--accent);
+          color: var(--accent-ink);
+        }
+        .filter-chip:focus-visible,
+        .proj-row:focus-visible,
+        .console-tab-btn:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
         }
 
-        /* Workstation Layout */
+        /* Explorer layout */
         .workstation-grid {
           display: grid;
-          grid-template-columns: 320px 1fr;
+          grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
           gap: 32px;
           align-items: start;
         }
         .workstation-sidebar {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-        .sidebar-title-lbl {
-          font-family: var(--font-headings);
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          color: var(--text-muted);
-          text-transform: uppercase;
+          position: sticky;
+          top: 96px;
         }
         .sidebar-projects-list {
           display: flex;
           flex-direction: column;
+          border-top: 1px solid var(--border-color);
+        }
+        .proj-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: 36px minmax(0, 1fr) 20px;
+          align-items: center;
           gap: 12px;
-        }
-        .sidebar-project-btn {
           width: 100%;
+          padding: 20px 4px;
           text-align: left;
-          padding: 16px 20px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          border: 1px solid rgba(var(--fg-rgb), 0.03);
-          background: rgba(var(--fg-rgb), 0.005);
-          border-radius: 12px;
+          background: none;
+          border: none;
+          border-bottom: 1px solid var(--border-color);
+          color: inherit;
           cursor: pointer;
-          transition: all 0.3s ease;
         }
-        .sidebar-project-btn:hover {
-          background: rgba(var(--fg-rgb), 0.02);
-          border-color: rgba(var(--fg-rgb), 0.1);
+        .proj-row::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: -1px;
+          height: 2px;
+          background: var(--accent);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .btn-left {
-          display: flex;
-          align-items: center;
-          gap: 14px;
+        .proj-row.active::before {
+          transform: scaleX(1);
         }
-        .folder-icon {
-          color: var(--text-secondary);
-          transition: color 0.3s ease;
+        .proj-num {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-muted);
+          transition: color 0.2s ease;
         }
-        .sidebar-project-btn:hover .folder-icon {
-          color: var(--text-primary);
+        .proj-row.active .proj-num {
+          color: var(--accent-text);
         }
-        .btn-txt-block {
+        .proj-txt {
           display: flex;
           flex-direction: column;
           gap: 4px;
+          min-width: 0;
         }
-        .btn-title {
-          font-size: 14.5px;
+        .proj-title {
+          font-size: 17px;
           font-weight: 600;
-          color: var(--text-primary);
-        }
-        .btn-client {
-          font-size: 11px;
+          letter-spacing: -0.02em;
           color: var(--text-secondary);
+          transition: color 0.2s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .chevron-icon {
-          color: var(--text-muted);
-          transition: transform 0.3s ease, color 0.3s ease;
-        }
-        .sidebar-project-btn:hover .chevron-icon {
+        .proj-row:hover .proj-title,
+        .proj-row.active .proj-title {
           color: var(--text-primary);
-          transform: translateX(4px);
         }
-
-        /* Color Theme Active Sidebar Buttons */
-        .sidebar-project-btn.active.theme-blue {
-          background: rgba(var(--accent-rgb), 0.08);
-          border-color: rgba(var(--accent-rgb), 0.3);
+        .proj-row.active .proj-title {
+          transform: translateX(6px);
         }
-        .sidebar-project-btn.active.theme-blue .folder-icon { color: var(--accent-text); }
-        .sidebar-project-btn.active.theme-emerald {
-          background: rgba(var(--accent-rgb), 0.08);
-          border-color: rgba(var(--accent-rgb), 0.3);
-        }
-        .sidebar-project-btn.active.theme-emerald .folder-icon { color: var(--accent-text); }
-        .sidebar-project-btn.active.theme-green {
-          background: rgba(var(--accent-rgb), 0.08);
-          border-color: rgba(var(--accent-rgb), 0.3);
-        }
-        .sidebar-project-btn.active.theme-green .folder-icon { color: var(--accent-text); }
-        .sidebar-project-btn.active.theme-purple {
-          background: rgba(var(--accent-rgb), 0.08);
-          border-color: rgba(var(--accent-rgb), 0.3);
-        }
-        .sidebar-project-btn.active.theme-purple .folder-icon { color: var(--accent-text); }
-        .sidebar-project-btn.active.theme-red {
-          background: rgba(var(--accent-rgb), 0.08);
-          border-color: rgba(var(--accent-rgb), 0.3);
-        }
-        .sidebar-project-btn.active.theme-red .folder-icon { color: var(--accent-text); }
-
-        /* Main Console Panel */
-        .workstation-console {
-          border: 1px solid rgba(var(--console-accent-rgb, 255, 255, 255), 0.08) !important;
-          box-shadow: 0 0 40px rgba(var(--console-accent-rgb, 255, 255, 255), 0.02);
-          border-radius: 16px;
+        .proj-client {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          white-space: nowrap;
           overflow: hidden;
-          transition: border-color 0.4s ease, box-shadow 0.4s ease;
+          text-overflow: ellipsis;
+        }
+        .proj-row :global(.proj-chev) {
+          color: var(--text-muted);
+          opacity: 0;
+          transform: translateX(-6px);
+          transition: opacity 0.2s ease, transform 0.3s ease, color 0.2s ease;
+        }
+        .proj-row:hover :global(.proj-chev),
+        .proj-row.active :global(.proj-chev) {
+          opacity: 1;
+          transform: none;
+        }
+        .proj-row.active :global(.proj-chev) {
+          color: var(--accent-text);
         }
 
-        /* Color configurations map dynamically */
-        .workstation-console.theme-blue {
+        /* Case study panel */
+        .workstation-console {
           --console-accent: var(--accent);
-          --console-accent-rgb: 198, 242, 94;
+          --console-accent-rgb: var(--accent-rgb);
+          position: relative;
+          border: 1px solid var(--border-color);
+          border-radius: 24px;
+          background: var(--bg-secondary);
+          overflow: hidden;
+          isolation: isolate;
         }
-        .workstation-console.theme-emerald {
-          --console-accent: var(--accent);
-          --console-accent-rgb: 198, 242, 94;
+        .console-light {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background:
+            radial-gradient(420px circle at var(--mx, 80%) var(--my, 0%), rgba(var(--accent-rgb), 0.08), transparent 60%),
+            radial-gradient(rgba(var(--fg-rgb), 0.06) 1px, transparent 1px) 0 0 / 22px 22px;
+          -webkit-mask-image: linear-gradient(180deg, #000, transparent 420px);
+          mask-image: linear-gradient(180deg, #000, transparent 420px);
         }
-        .workstation-console.theme-green {
-          --console-accent: var(--accent);
-          --console-accent-rgb: 198, 242, 94;
-        }
-        .workstation-console.theme-purple {
-          --console-accent: var(--accent);
-          --console-accent-rgb: 198, 242, 94;
-        }
-        .workstation-console.theme-red {
-          --console-accent: var(--accent);
-          --console-accent-rgb: 198, 242, 94;
-        }
-
-        /* Console header */
         .console-header-bar {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
-          padding: 32px;
-          border-bottom: 1px solid var(--border-color);
-          background: rgba(var(--fg-rgb), 0.005);
+          gap: 24px;
+          padding: 36px 36px 28px;
         }
         .console-badge {
-          font-family: var(--font-headings);
-          font-size: 9px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          color: var(--console-accent);
+          display: inline-block;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          letter-spacing: 0.08em;
           text-transform: uppercase;
+          color: var(--accent-text);
+          margin-bottom: 12px;
         }
         .console-header-bar h2 {
-          font-size: 32px;
-          font-weight: 700;
-          color: var(--text-primary);
-          margin-top: 6px;
+          font-size: 36px;
+          font-weight: 600;
+          line-height: 1.05;
+          letter-spacing: -0.04em;
+          margin-bottom: 10px;
         }
         .console-meta-sub {
           display: flex;
-          align-items: center;
-          gap: 12px;
-          font-size: 13.5px;
+          flex-wrap: wrap;
+          gap: 10px;
+          font-size: 14px;
           color: var(--text-secondary);
-          margin-top: 6px;
         }
         .meta-divider {
-          color: var(--text-muted);
+          color: var(--border-hover);
         }
         .console-actions-block {
           display: flex;
           flex-direction: column;
           align-items: flex-end;
           gap: 10px;
+          flex-shrink: 0;
         }
         .console-platforms {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 6px;
-          font-size: 11px;
-          background: rgba(var(--fg-rgb), 0.02);
+          gap: 8px;
+          padding: 7px 12px;
+          border-radius: 999px;
           border: 1px solid var(--border-color);
-          padding: 6px 12px;
-          border-radius: 6px;
+          font-family: var(--font-mono);
+          font-size: 11px;
           color: var(--text-secondary);
+          max-width: 280px;
         }
         .console-store-buttons {
           display: flex;
-          align-items: center;
           gap: 8px;
         }
         .store-link-btn {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 8px;
-          font-size: 11px;
-          font-weight: 600;
-          font-family: var(--font-headings);
-          padding: 6px 12px;
-          border-radius: 6px;
+          gap: 6px;
+          padding: 8px 14px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
+          font-size: 13px;
           color: var(--text-primary);
-          border: 1px solid rgba(var(--console-accent-rgb), 0.25);
-          background: rgba(var(--console-accent-rgb), 0.05);
-          transition: all 0.25s ease;
-          text-decoration: none;
+          transition: border-color 0.2s ease, background 0.2s ease;
         }
         .store-link-btn:hover {
-          background: var(--console-accent);
-          color: var(--accent-ink);
-          border-color: var(--console-accent);
-          box-shadow: 0 0 15px rgba(var(--console-accent-rgb), 0.3);
+          border-color: var(--accent-line);
+          background: rgba(var(--accent-rgb), 0.08);
         }
 
-        /* Console tab navigation */
+        /* Tabs */
         .console-tab-bar {
           display: flex;
-          background: rgba(0, 0, 0, 0.15);
+          gap: 4px;
+          padding: 0 28px;
+          border-top: 1px solid var(--border-color);
           border-bottom: 1px solid var(--border-color);
-          padding: 0 24px;
+          overflow-x: auto;
         }
         .console-tab-btn {
-          background: none;
-          border: none;
-          font-family: var(--font-headings);
-          font-size: 13.5px;
-          font-weight: 600;
-          color: var(--text-secondary);
-          padding: 16px 20px;
-          cursor: pointer;
+          position: relative;
           display: flex;
           align-items: center;
           gap: 8px;
-          position: relative;
-          transition: color 0.25s ease;
+          padding: 16px 12px;
+          background: none;
+          border: none;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--text-muted);
+          cursor: pointer;
+          white-space: nowrap;
+          transition: color 0.2s ease;
         }
-        .console-tab-btn:hover {
-          color: var(--text-primary);
-        }
+        .console-tab-btn:hover,
         .console-tab-btn.active {
           color: var(--text-primary);
         }
-        .console-tab-btn.active::after {
+        .console-tab-btn::after {
           content: "";
           position: absolute;
+          left: 12px;
+          right: 12px;
           bottom: -1px;
-          left: 0;
-          width: 100%;
           height: 2px;
-          background: var(--console-accent);
+          background: var(--accent);
+          transform: scaleX(0);
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .console-tab-btn.active::after {
+          transform: scaleX(1);
         }
 
-        /* Console body panels */
+        /* Panel body */
         .console-body {
-          padding: 32px;
+          padding: 32px 36px 40px;
+          animation: panelIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes panelIn {
+          from {
+            opacity: 0;
+            transform: translateY(10px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
         }
         .project-highlight-p {
-          font-size: 16px;
+          font-size: 18px;
           line-height: 1.6;
-          color: var(--text-secondary);
+          color: var(--text-primary);
+          max-width: 720px;
         }
         .spec-splits {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
         }
         .spec-split-card {
           padding: 24px;
-          border-radius: 12px;
-          background: rgba(var(--fg-rgb), 0.008);
-          border: 1px solid rgba(var(--fg-rgb), 0.02);
+          border-radius: 16px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-primary);
+          transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .store-review-label {
-          font-size: 12px;
-          color: var(--text-muted);
-          letter-spacing: 0.02em;
-        }
-        .store-review blockquote {
-          margin: 0;
-          color: var(--text-primary);
-          line-height: 1.6;
-        }
-        .store-review figcaption {
-          font-size: 13px;
-          color: var(--text-secondary);
+        .spec-split-card:hover {
+          border-color: var(--border-hover);
+          transform: translateY(-2px);
         }
         .split-header {
           display: flex;
           align-items: center;
           gap: 10px;
           margin-bottom: 12px;
-        }
-        .split-header svg {
-          color: var(--console-accent);
+          color: var(--accent-text);
         }
         .split-header h4 {
-          font-family: var(--font-headings);
-          font-size: 11px;
-          font-weight: 700;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 500;
           letter-spacing: 0.08em;
-          color: var(--console-accent);
+          text-transform: uppercase;
+          color: var(--text-secondary);
         }
         .spec-split-card p {
-          font-size: 14px;
+          font-size: 15px;
+          line-height: 1.7;
           color: var(--text-secondary);
-          line-height: 1.6;
         }
-        
-        .challenge-alert {
-          border-color: rgba(239, 68, 68, 0.08);
-          background: rgba(239, 68, 68, 0.005);
+        .spec-split-card blockquote {
+          margin: 0;
+          font-family: var(--font-serif);
+          font-style: italic;
+          font-size: 20px;
+          line-height: 1.5;
+          color: var(--text-primary);
         }
-        .challenge-alert svg {
-          color: #ef4444;
+        .spec-split-card figcaption {
+          font-size: 13px;
+          color: var(--text-muted);
         }
-        .challenge-alert h4 {
-          color: #ef4444;
+        .store-review-label {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+          color: var(--text-muted);
         }
-
-        /* Previews and CSS Mockups inside console */
         .project-shots {
           display: grid;
           grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -1232,24 +1207,23 @@ shared/
         }
         .mini-preview-panel {
           border-top: 1px dashed var(--border-color);
-          padding-top: 30px;
+          padding-top: 28px;
         }
         .preview-lbl {
-          font-family: var(--font-headings);
-          font-size: 9px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          color: var(--text-muted);
-          text-transform: uppercase;
           display: block;
-          margin-bottom: 16px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--text-muted);
+          margin-bottom: 14px;
         }
         .project-mini-visual {
           width: 100%;
           height: 240px;
-          border-radius: 12px;
-          border: 1px solid rgba(var(--console-accent-rgb), 0.12);
-          background: rgba(var(--console-accent-rgb), 0.005);
+          border-radius: 16px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-primary);
           overflow: hidden;
           position: relative;
           display: flex;
@@ -1257,11 +1231,11 @@ shared/
           justify-content: center;
         }
 
-        /* Monospace codebase tree visual */
+        /* Developer tab */
         .dir-tree-box {
           border: 1px solid var(--border-color);
-          background: rgba(0,0,0,0.2);
-          border-radius: 12px;
+          background: var(--bg-primary);
+          border-radius: 16px;
           overflow: hidden;
         }
         .dir-tree-header {
@@ -1270,140 +1244,161 @@ shared/
           gap: 10px;
           padding: 12px 20px;
           border-bottom: 1px solid var(--border-color);
-          background: rgba(var(--fg-rgb), 0.01);
+          color: var(--accent-text);
         }
         .dir-tree-header span {
-          font-family: var(--font-headings);
-          font-size: 10px;
-          font-weight: 700;
+          font-family: var(--font-mono);
+          font-size: 11px;
           letter-spacing: 0.08em;
           color: var(--text-muted);
         }
         .dir-tree-pre {
           padding: 20px;
-          font-family: Menlo, Monaco, Consolas, Courier New, monospace;
-          font-size: 13.5px;
-          color: var(--accent-blue-light);
-          line-height: 1.5;
+          font-family: var(--font-mono);
+          font-size: 13px;
+          color: var(--text-secondary);
+          line-height: 1.6;
           margin: 0;
           overflow-x: auto;
         }
 
-        /* Shipped Metrics outcomes */
+        /* Results tab */
         .impact-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 16px;
         }
         .impact-badge-card {
-          padding: 20px;
+          padding: 22px;
           display: flex;
-          align-items: center;
-          gap: 16px;
-          border: 1px solid rgba(var(--console-accent-rgb), 0.15);
-          background: rgba(var(--console-accent-rgb), 0.03);
-          border-radius: 12px;
+          align-items: flex-start;
+          gap: 14px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-primary);
+          border-radius: 16px;
         }
-        .impact-icon {
-          color: var(--console-accent);
+        .impact-badge-card :global(.impact-icon) {
+          color: var(--accent-text);
           flex-shrink: 0;
         }
         .impact-text-side {
           display: flex;
           flex-direction: column;
-          gap: 4px;
+          gap: 6px;
         }
         .impact-num {
-          font-family: var(--font-headings);
-          font-size: 16px;
-          font-weight: 700;
+          font-size: 17px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
           color: var(--text-primary);
         }
         .impact-lbl {
+          font-family: var(--font-mono);
           font-size: 11px;
-          color: var(--text-secondary);
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--text-muted);
         }
-        
         .tech-capsules-grid {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
         }
         .tech-badge-capsule {
+          font-family: var(--font-mono);
           font-size: 12px;
-          background: rgba(var(--fg-rgb), 0.02);
-          border: 1px solid var(--border-color);
           padding: 6px 12px;
-          border-radius: 6px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
           color: var(--text-secondary);
         }
-
-        /* Staggered entry animation */
         .reveal-tab {
-          animation: revealTab 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes revealTab {
-          from {
-            opacity: 0;
-            transform: translateY(8px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
+          animation: none;
         }
 
-        /* Tech Radar section */
+        /* Toolbox */
         .tech-radar-section {
-          padding: 100px 0;
-          border-top: 1px solid var(--border-color);
-          position: relative;
-          z-index: 2;
+          padding: 112px 0 40px;
+        }
+        .section-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 32px;
+          margin-bottom: 48px;
+          flex-wrap: wrap;
+        }
+        .section-head .section-title {
+          max-width: 640px;
+          margin-bottom: 0;
+        }
+        .section-aside {
+          max-width: 340px;
+          font-size: 15px;
+          color: var(--text-secondary);
         }
         .radar-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
         }
         .radar-card {
-          padding: 30px;
-          display: flex;
-          flex-direction: column;
+          padding: 32px 28px;
+          border: 1px solid var(--border-color);
+          border-radius: 20px;
+          background: var(--bg-secondary);
+          transition: border-color 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .radar-card:hover {
+          border-color: var(--accent-line);
+          transform: translateY(-4px);
         }
         .radar-num {
-          font-family: var(--font-headings);
+          font-family: var(--font-mono);
           font-size: 12px;
-          font-weight: 700;
           color: var(--accent-text);
-          margin-bottom: 12px;
         }
         .radar-card h3 {
-          font-size: 18px;
-          margin-bottom: 8px;
+          font-size: 24px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          margin: 16px 0 8px;
         }
         .radar-desc {
-          font-size: 13px;
+          font-size: 15px;
           color: var(--text-secondary);
           margin-bottom: 20px;
-          line-height: 1.5;
         }
         .radar-skills-list {
           display: flex;
           flex-wrap: wrap;
           gap: 8px;
-          margin-top: auto;
         }
         .radar-tag {
-          font-size: 11px;
-          background: rgba(var(--fg-rgb), 0.02);
+          font-family: var(--font-mono);
+          font-size: 12px;
+          padding: 6px 12px;
+          border-radius: 999px;
           border: 1px solid var(--border-color);
-          padding: 4px 8px;
-          border-radius: 6px;
           color: var(--text-secondary);
+          transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .radar-card:hover .radar-tag {
+          color: var(--text-primary);
         }
 
-        /* Custom Mockup Animations and Graphics */
-        /* Hudle Visual */
+        @media (prefers-reduced-motion: reduce) {
+          .console-body {
+            animation: none;
+          }
+          .proj-row.active .proj-title,
+          .spec-split-card:hover,
+          .radar-card:hover {
+            transform: none;
+          }
+        }
+
+        /* Illustrations */
         .hudle-visual {
           background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
@@ -1855,51 +1850,70 @@ shared/
             grid-template-columns: minmax(0, 1fr);
           }
           .workstation-sidebar {
+            position: static;
             overflow-x: auto;
-            padding-bottom: 12px;
+            -webkit-overflow-scrolling: touch;
           }
           .sidebar-projects-list {
             flex-direction: row;
-            gap: 12px;
+            gap: 10px;
+            border-top: none;
+            padding-bottom: 6px;
           }
-          .sidebar-project-btn {
-            width: 260px;
+          .proj-row {
+            width: 240px;
             flex-shrink: 0;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
           }
-          .chevron-icon {
-            display: none;
+          .proj-row::before {
+            left: 16px;
+            right: 16px;
+            top: auto;
+            bottom: -1px;
           }
-          .core-stats-row {
-            grid-template-columns: repeat(2, 1fr);
+          .proj-row.active {
+            border-color: var(--accent-line);
           }
-          .projects-hero h1 {
-            font-size: 40px;
+          .proj-row.active .proj-title {
+            transform: none;
+          }
+          .radar-grid {
+            grid-template-columns: minmax(0, 1fr);
           }
         }
 
         @media (max-width: 768px) {
-          .spec-splits {
-            grid-template-columns: 1fr;
+          .console-section {
+            padding-top: 48px;
           }
+          .spec-splits,
           .impact-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .console-header-bar {
             flex-direction: column;
-            gap: 20px;
-            padding: 24px;
+            gap: 16px;
+            padding: 24px 20px 20px;
+          }
+          .console-header-bar h2 {
+            font-size: 28px;
           }
           .console-actions-block {
             align-items: flex-start;
           }
+          .console-tab-bar {
+            padding: 0 12px;
+          }
           .console-body {
-            padding: 24px 16px;
+            padding: 24px 20px 28px;
           }
-          .core-stats-row {
-            grid-template-columns: 1fr;
+          .project-highlight-p {
+            font-size: 16px;
           }
-          .radar-grid {
-            grid-template-columns: 1fr;
+          .tech-radar-section {
+            padding-top: 80px;
           }
         }
       `}</style>
