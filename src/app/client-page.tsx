@@ -324,11 +324,8 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
             </h1>
 
             <p className="hero-lede animate-in-3">
-              Senior Flutter developer with 5+ years of shipping apps used by 100K+ people. I add AI features
-              like drafted replies, summaries and scores, fix what&apos;s making your app crash, set up payments
-              that work, or join your team part-time. I&apos;ve built two AI products of my own, ClosePitch and
-              flutter_doctor_ai. Senior Mobile Engineer at HDFC Securities; previously Hudle, Right Hands, SOCTR
-              and Mr. Milkman.
+              Senior Flutter developer, 5+ years, apps used by 100K+ people. I add AI features, fix crashes and
+              set up payments, for a whole project or part-time.
             </p>
 
             <div className="hero-actions animate-in-4">
@@ -685,29 +682,8 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         </section>
       )}
 
-      {/* Medium */}
-      {mediumPosts.length > 0 && (
-        <section className="medium-section" id="medium">
-          <div className="container">
-            <div className="section-head reveal-on-scroll">
-              <div>
-                <span className="section-tag">On Medium</span>
-                <h2 className="section-title">
-                  <SplitWords text="Written down," /> <em><SplitWords text="in long form." start={2} /></em>
-                </h2>
-              </div>
-              <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
-                All posts on Medium
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-            <MediumCards posts={mediumPosts} />
-          </div>
-        </section>
-      )}
-
-      {/* Latest writing */}
-      <section className="writing">
+      {/* Writing: Medium posts first, then the notes on this site */}
+      <section className="writing" id="writing">
         <div className="container">
           <div className="section-head reveal-on-scroll">
             <div>
@@ -716,12 +692,28 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
                 <SplitWords text="Notes from" /> <em><SplitWords text="the work." start={2} /></em>
               </h2>
             </div>
-            <Link href="/blog" className="btn btn-outline btn-sm">
-              All articles
-              <ArrowRight size={14} />
-            </Link>
+            <div className="writing-links">
+              {mediumPosts.length > 0 && (
+                <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                  All on Medium
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              <Link href="/blog" className="btn btn-outline btn-sm">
+                All articles
+                <ArrowRight size={14} />
+              </Link>
+            </div>
           </div>
 
+          {mediumPosts.length > 0 && (
+            <div className="writing-group" id="medium">
+              <h3 className="writing-subhead reveal-on-scroll">On Medium</h3>
+              <MediumCards posts={mediumPosts} />
+            </div>
+          )}
+
+          {mediumPosts.length > 0 && <h3 className="writing-subhead reveal-on-scroll">On this site</h3>}
           <ul className="writing-list">
             {latestPosts.map((post) => (
               <li key={post.slug} className="reveal-on-scroll">
@@ -1479,9 +1471,6 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         .experience,
         .stack-section,
         .github-section,
-        .medium-section {
-          padding: 112px 0 40px;
-        }
         .section-side {
           display: flex;
           flex-direction: column;
@@ -1496,6 +1485,23 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         /* Latest writing */
         .writing {
           padding: 112px 0 40px;
+        }
+        .writing-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+        .writing-group {
+          margin-bottom: 48px;
+        }
+        .writing-subhead {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 500;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--text-muted);
+          margin-bottom: 16px;
         }
         .writing-list {
           list-style: none;
@@ -1729,6 +1735,11 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         @media (max-width: 768px) {
           .hero-title {
             font-size: 46px;
+          }
+          /* Keep the status on one line: the place and time step out on phones */
+          .hero-status-sep,
+          .hero-status-muted {
+            display: none;
           }
           .hero-lede {
             font-size: 17px;

@@ -115,13 +115,18 @@ export default function MediumCards({ posts }: Props) {
           opacity: 1;
         }
         .medium-cover {
+          position: relative;
           display: block;
+          flex-shrink: 0;
           aspect-ratio: 16 / 8;
           overflow: hidden;
           border-bottom: 1px solid var(--border-color);
           background: var(--bg-tertiary);
         }
+        /* Pinned to the cover box, so every card's picture is the same height whatever its size */
         .medium-cover img {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
           object-fit: cover;
@@ -169,12 +174,22 @@ export default function MediumCards({ posts }: Props) {
           line-height: 1.3;
           letter-spacing: -0.02em;
           color: var(--text-primary);
+          /* Always two lines tall, so the titles and the text under them line up across cards */
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          min-height: calc(2 * 1.3em);
         }
         .medium-excerpt {
           font-size: 14px;
           line-height: 1.6;
           color: var(--text-secondary);
           flex-grow: 1;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
         }
         .medium-tags {
           display: flex;
