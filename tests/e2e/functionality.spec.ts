@@ -80,6 +80,16 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".stack-used")).toContainText("flutter_doctor_ai");
   });
 
+  test("stack areas switch when the mouse points at a tab, and with arrow keys", async ({ page }) => {
+    await page.goto("/");
+    const ai = page.getByRole("tab", { name: /^AI/ });
+    await ai.hover();
+    await expect(ai).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#stack-panel h3")).toHaveText("AI");
+    await ai.press("ArrowRight");
+    await expect(page.getByRole("tab", { name: /Data & servers/ })).toHaveAttribute("aria-selected", "true");
+  });
+
   test("services: picking a service shows it in the panel", async ({ page }) => {
     await page.goto("/");
     const tab = page.getByRole("tab", { name: /Payments & checkout/ });
