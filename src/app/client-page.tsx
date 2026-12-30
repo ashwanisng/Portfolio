@@ -1467,10 +1467,12 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         }
 
         /* FAQ */
-        /* Experience, stack, GitHub and Medium sections */
+        /* Experience, stack and GitHub sections */
         .experience,
         .stack-section,
-        .github-section,
+        .github-section {
+          padding: 112px 0 40px;
+        }
         .section-side {
           display: flex;
           flex-direction: column;
