@@ -8,12 +8,24 @@ import HeroTicket from "../components/HeroTicket";
 import DoctorTerminal from "../components/DoctorTerminal";
 import availability from "../config/availability.json";
 
+// Live numbers for flutter_doctor_ai, read from pub.dev on the server (see page.tsx).
+export type DoctorStats = {
+  version?: string;
+  points?: number;
+  maxPoints?: number;
+  likes?: number;
+  downloads30Days?: number;
+};
+
 type ClientHomePageProps = {
   // slug -> public path, found in public/logos at build time
   logos: Record<string, string>;
+  // Public path of the headshot in public/photo.*, if one has been added
+  photo?: string;
+  doctorStats?: DoctorStats;
 };
 
-export default function ClientHomePage({ logos }: ClientHomePageProps) {
+export default function ClientHomePage({ logos, photo, doctorStats }: ClientHomePageProps) {
   const stats = [
     { end: 5, suffix: "+", label: "Years shipping Flutter" },
     { end: 9, suffix: "", label: "Companies & clients" },
@@ -35,7 +47,18 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     { slug: "harbormoor", name: "HarborMoor", initials: "HM", useLogo: true, logoBg: "#1d5fb4", work: "Boating community app", meta: "US · via Squareboat", href: "https://www.squareboat.com/clients/harbormoor" }
   ];
 
-  const selectedWork = [
+  // `result` is one real, checkable number per project, taken from the case studies on /projects
+  // and the store listings. Leave it out rather than guess: HDFC Securities has none while the work is under NDA.
+  const selectedWork: {
+    title: string;
+    tag: string;
+    year: string;
+    desc: string;
+    result?: string;
+    stack: string[];
+    links: { label: string; href: string }[];
+    note?: string;
+  }[] = [
     {
       title: "HDFC Securities",
       tag: "Trading · India",
@@ -50,6 +73,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       tag: "Own AI product · Beta",
       year: "Private beta",
       desc: "An AI sales assistant I'm building myself, from the Flutter app to the Go servers behind it. It drafts follow-ups for WhatsApp, email, LinkedIn and cold calls, scores a sales call from its transcript with tips for the next one, and rates how likely each lead is to buy. It runs on Claude, switches to Gemini if Claude fails, and works offline.",
+      result: "60% fewer database reads with Redis caching",
       stack: ["Flutter", "Go", "Claude API", "Gemini API", "AWS", "Redis"],
       links: [{ label: "Case study", href: "/projects/closepitch" }]
     },
@@ -57,7 +81,8 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "SOCTR",
       tag: "Fintech · India",
       year: "2024",
-      desc: "A stock market app with AI market insights. I built it from scratch as the only app developer, with live price charts that stay smooth while prices stream in. 10K+ downloads on Google Play (Dec 2026).",
+      desc: "A stock market app with AI market insights. I built it from scratch as the only app developer, with live price charts that stay smooth while prices stream in.",
+      result: "10K+ downloads · 4.1★ on Google Play (Dec 2026)",
       stack: ["Flutter", "WebSockets", "Isolates", "TradingView"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.soctrapp.android" },
@@ -69,6 +94,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       tag: "Payments · Qatar",
       year: "2025 – 26",
       desc: "Redesigned the whole app and rebuilt checkout for a home services marketplace in the Gulf, so a payment isn't lost when a customer switches to their bank app to approve it.",
+      result: "99.9% of payments going through · 30% fewer people giving up at checkout",
       stack: ["Flutter", "Stripe", "MyFatoorah", "BLoC"],
       // Store listings were gone on Dec 20, 2026, so this links to the case study instead.
       links: [{ label: "Case study", href: "/projects" }]
@@ -77,7 +103,8 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       title: "Hudle",
       tag: "Bookings · India",
       year: "2024 – 26",
-      desc: "Redesigned how players book sports venues, and built the separate app that venue owners use to manage their courts and schedules. Rated 4.8★ on Google Play with 500K+ downloads (Dec 2026).",
+      desc: "Redesigned how players book sports venues, and built the separate app that venue owners use to manage their courts and schedules.",
+      result: "500K+ downloads · 4.8★ on Google Play (Dec 2026)",
       stack: ["Flutter", "AppsFlyer", "Mixpanel", "Codemagic"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app" },
@@ -94,7 +121,22 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     { name: "empty_setstate", catches: "setState(() {}) triggering silent rebuilds" },
     { name: "print_statement", catches: "Debug print() shipping to production" }
   ];
-  const doctorFacts = ["v0.2.1", "MIT", "Groq · Gemini · OpenAI · Anthropic", "Tries the next model if one is down"];
+  const doctorFacts = [
+    `v${doctorStats?.version ?? "0.2.1"}`,
+    "MIT",
+    "Groq · Gemini · OpenAI · Anthropic",
+    "Tries the next model if one is down"
+  ];
+  // Shown only when pub.dev answered, so the numbers are always current.
+  const doctorLive = [
+    doctorStats?.points !== undefined && doctorStats.maxPoints !== undefined
+      ? { value: `${doctorStats.points}/${doctorStats.maxPoints}`, label: "pub points" }
+      : undefined,
+    doctorStats?.downloads30Days !== undefined
+      ? { value: doctorStats.downloads30Days.toLocaleString("en-US"), label: "downloads, last 30 days" }
+      : undefined,
+    doctorStats?.likes !== undefined ? { value: doctorStats.likes.toLocaleString("en-US"), label: "likes" } : undefined
+  ].filter((s): s is { value: string; label: string } => s !== undefined);
   const installCmd = "dart pub global activate flutter_doctor_ai";
 
   const checkupPrice = availability.checkupPriceIndia
@@ -239,8 +281,16 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       <section className="hero">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <div className="hero-status animate-in-1">
-              <span className="live-dot" />
+            <div className={`hero-status animate-in-1 ${photo ? "has-photo" : ""}`}>
+              {photo ? (
+                <span className="hero-avatar">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={photo} alt="Ashwani Singh" width={28} height={28} />
+                  <span className="live-dot hero-avatar-dot" />
+                </span>
+              ) : (
+                <span className="live-dot" />
+              )}
               <span>{availability.text} · {availability.promise}</span>
               <span className="hero-status-sep" />
               <span className="hero-status-muted">Delhi NCR · IST</span>
@@ -375,6 +425,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
                 <div className="work-main">
                   <h3 className="work-title">{work.title}</h3>
                   <p className="work-desc">{work.desc}</p>
+                  {work.result && <p className="work-result">{work.result}</p>}
                   <ul className="work-stack">
                     {work.stack.map((s) => (
                       <li key={s}>{s}</li>
@@ -462,6 +513,23 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
+
+              {doctorLive.length > 0 && (
+                <div className="oss-live">
+                  <span className="oss-live-tag">
+                    <span className="live-dot" />
+                    Live from pub.dev
+                  </span>
+                  <dl className="oss-live-stats">
+                    {doctorLive.map((s) => (
+                      <div key={s.label}>
+                        <dt>{s.label}</dt>
+                        <dd>{s.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
 
               <ul className="oss-rules">
                 {doctorRules.map((r) => (
@@ -616,6 +684,28 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           border-radius: 999px;
           background: var(--bg-secondary);
           margin-bottom: 32px;
+        }
+        .hero-status.has-photo {
+          padding-left: 5px;
+        }
+        .hero-avatar {
+          position: relative;
+          display: inline-flex;
+          flex-shrink: 0;
+        }
+        .hero-avatar img {
+          width: 28px;
+          height: 28px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 1px solid var(--border-hover);
+        }
+        .hero-avatar-dot {
+          position: absolute;
+          right: -1px;
+          bottom: -1px;
+          border: 2px solid var(--bg-secondary);
+          box-sizing: content-box;
         }
         .live-dot {
           width: 7px;
@@ -873,6 +963,14 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           max-width: 620px;
           margin-bottom: 18px;
         }
+        .work-result {
+          font-family: var(--font-mono);
+          font-size: 13px;
+          line-height: 1.5;
+          color: var(--accent);
+          max-width: 620px;
+          margin: -6px 0 18px;
+        }
         .work-stack {
           list-style: none;
           display: flex;
@@ -982,6 +1080,42 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           border: 1px solid var(--accent-line);
           border-radius: 999px;
           background: var(--accent-soft);
+        }
+        .oss-live {
+          margin: -8px 0 28px;
+        }
+        .oss-live-tag {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 12px;
+        }
+        .oss-live-stats {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px 32px;
+        }
+        .oss-live-stats div {
+          display: flex;
+          flex-direction: column-reverse;
+          gap: 2px;
+        }
+        .oss-live-stats dd {
+          font-size: 24px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          color: var(--text-primary);
+          font-variant-numeric: tabular-nums;
+        }
+        .oss-live-stats dt {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          color: var(--text-muted);
         }
         .oss-rules {
           list-style: none;

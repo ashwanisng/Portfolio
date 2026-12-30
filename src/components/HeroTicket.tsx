@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-const STEPS = [
-  { label: "Order placed", time: "09:41:02" },
-  { label: "Bank check passed", time: "09:41:09" },
-  { label: "Payment received", time: "09:41:11" }
-];
+// Example ClosePitch follow-up, typed out as if the AI were writing it.
+const DRAFT =
+  "Hi Neha, thanks for the demo on Tuesday. As you asked, here's the pricing for your 6 designers. Would Thursday at 4 work to set up your team?";
+const CHANNELS = ["WhatsApp", "Email", "LinkedIn"];
+const TYPE_MS = 28;
+const THINK_MS = 900;
+const HOLD_MS = 3600;
 
 const BASE_PRICE = 24812.4;
 const START_POINTS = [
@@ -14,19 +16,31 @@ const START_POINTS = [
   24809, 24818, 24823, 24817, 24826, 24821, 24816, 24824, 24830, 24822, 24819, 24812.4
 ];
 
-// Illustrative UI only: a checkout ticket stepping through a card payment and a sample price feed.
+// Illustrative UI only: a ClosePitch-style AI follow-up being written, and a sample price feed.
 export default function HeroTicket() {
-  const [step, setStep] = useState(STEPS.length);
+  // Starts fully written, so the server render and reduced-motion users see the finished draft.
+  const [typed, setTyped] = useState(DRAFT.length);
   const [points, setPoints] = useState(START_POINTS);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let current = 0;
-    const stepTimer = setInterval(() => {
-      current = current >= STEPS.length + 2 ? 0 : current + 1;
-      setStep(Math.min(current, STEPS.length));
-    }, 1100);
+    let timer: ReturnType<typeof setTimeout>;
+    const write = (n: number) => {
+      setTyped(n);
+      if (n < DRAFT.length) {
+        timer = setTimeout(() => write(n + 1), TYPE_MS);
+      } else {
+        timer = setTimeout(() => {
+          setTyped(-1); // "thinking" before the next draft
+          timer = setTimeout(() => write(0), THINK_MS);
+        }, HOLD_MS);
+      }
+    };
+    timer = setTimeout(() => {
+      setTyped(-1);
+      timer = setTimeout(() => write(0), THINK_MS);
+    }, HOLD_MS);
 
     const priceTimer = setInterval(() => {
       setPoints((prev) => {
@@ -37,11 +51,12 @@ export default function HeroTicket() {
     }, 1400);
 
     return () => {
-      clearInterval(stepTimer);
+      clearTimeout(timer);
       clearInterval(priceTimer);
     };
   }, []);
 
+  const done = typed >= DRAFT.length;
   const price = points[points.length - 1];
   const change = ((price - BASE_PRICE) / BASE_PRICE) * 100 + 0.42;
   const up = change >= 0;
@@ -55,36 +70,41 @@ export default function HeroTicket() {
     <div className="ticket-stack" aria-hidden="true">
       <div className="ticket">
         <div className="ticket-head">
-          <span>Checkout · RH-20481</span>
-          <span className={`ticket-state ${step >= STEPS.length ? "done" : ""}`}>
-            {step >= STEPS.length ? "Paid" : "Processing"}
-          </span>
+          <span>ClosePitch · AI follow-up</span>
+          <span className={`ticket-state ${done ? "done" : ""}`}>{done ? "Ready" : "Writing"}</span>
         </div>
 
         <div className="ticket-item">
           <div>
-            <span className="ticket-item-name">Deep cleaning</span>
-            <span className="ticket-item-sub">3 hrs · Thu, 10:00</span>
+            <span className="ticket-item-name">Neha, Brightway Interiors</span>
+            <span className="ticket-item-sub">Demo call · Tue, 16:00</span>
           </div>
-          <span className="ticket-amount">QAR 240.00</span>
+          <div className="lead-score">
+            <span className="lead-score-num">82</span>
+            <span className="lead-score-label">Lead score</span>
+          </div>
         </div>
 
-        <ol className="ticket-steps">
-          {STEPS.map((s, i) => {
-            const state = i < step ? "done" : i === step ? "active" : "todo";
-            return (
-              <li key={s.label} className={`ticket-step ${state}`}>
-                <span className="ticket-dot" />
-                <span className="ticket-step-label">{s.label}</span>
-                <span className="ticket-step-time">{state === "done" ? s.time : "—"}</span>
-              </li>
-            );
-          })}
-        </ol>
+        <div className="draft-channels">
+          {CHANNELS.map((c, i) => (
+            <span key={c} className={`draft-channel ${i === 0 ? "active" : ""}`}>
+              {c}
+            </span>
+          ))}
+        </div>
+
+        <div className="draft">
+          {/* The full text holds the box at its final height while the draft is typed over it. */}
+          <span className="draft-ghost">{DRAFT}</span>
+          <span className="draft-text">
+            {typed < 0 ? <span className="draft-thinking">Reading the call notes…</span> : DRAFT.slice(0, typed)}
+            {!done && typed >= 0 && <span className="draft-caret" />}
+          </span>
+        </div>
 
         <div className="ticket-foot">
-          <span>Example checkout</span>
-          <span>MyFatoorah</span>
+          <span>Example draft</span>
+          <span>Claude · Gemini backup</span>
         </div>
       </div>
 
@@ -163,53 +183,74 @@ export default function HeroTicket() {
           font-size: 12px;
           color: var(--text-muted);
         }
-        .ticket-amount {
-          font-size: 22px;
-          color: var(--text-primary);
-          letter-spacing: -0.03em;
-        }
-        .ticket-steps {
-          list-style: none;
+        .lead-score {
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          align-items: flex-end;
+        }
+        .lead-score-num {
+          font-size: 22px;
+          color: var(--accent);
+          letter-spacing: -0.03em;
+          line-height: 1;
+        }
+        .lead-score-label {
+          font-size: 10px;
+          color: var(--text-muted);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          margin-top: 4px;
+        }
+        .draft-channels {
+          display: flex;
+          gap: 6px;
+          margin-bottom: 12px;
+        }
+        .draft-channel {
+          font-size: 11px;
+          padding: 3px 9px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
+          color: var(--text-muted);
+        }
+        .draft-channel.active {
+          border-color: var(--accent-line, var(--accent));
+          color: var(--accent);
+        }
+        .draft {
+          display: grid;
+          font-family: var(--font-body);
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--text-primary);
+          background: var(--bg-primary, transparent);
+          border: 1px solid var(--border-color);
+          border-radius: 12px;
+          padding: 14px;
           margin-bottom: 20px;
         }
-        .ticket-step {
-          display: grid;
-          grid-template-columns: 14px 1fr auto;
-          align-items: center;
-          gap: 10px;
-          font-size: 13px;
+        .draft-ghost,
+        .draft-text {
+          grid-area: 1 / 1;
+        }
+        .draft-ghost {
+          visibility: hidden;
+        }
+        .draft-thinking {
           color: var(--text-muted);
-          transition: color 0.3s ease;
+          font-style: italic;
         }
-        .ticket-step.done,
-        .ticket-step.active {
-          color: var(--text-primary);
-        }
-        .ticket-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          border: 1px solid var(--border-hover);
-          transition: all 0.3s ease;
-        }
-        .ticket-step.done .ticket-dot {
+        .draft-caret {
+          display: inline-block;
+          width: 2px;
+          height: 1em;
+          margin-left: 2px;
+          vertical-align: -2px;
           background: var(--accent);
-          border-color: var(--accent);
+          animation: caretBlink 0.9s steps(1) infinite;
         }
-        .ticket-step.active .ticket-dot {
-          border-color: var(--accent);
-          animation: ticketPulse 1s ease-in-out infinite;
-        }
-        .ticket-step-time {
-          font-size: 12px;
-          color: var(--text-muted);
-        }
-        @keyframes ticketPulse {
-          0%, 100% { box-shadow: 0 0 0 0 rgba(198, 242, 94, 0.5); }
-          50% { box-shadow: 0 0 0 5px rgba(198, 242, 94, 0); }
+        @keyframes caretBlink {
+          50% { opacity: 0; }
         }
 
         .ticker {

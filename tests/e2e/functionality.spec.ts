@@ -36,10 +36,17 @@ test.describe("homepage interactions", () => {
     }
   });
 
-  test("hero checkout ticket animates through to 'Paid'", async ({ page }) => {
+  test("hero AI draft card writes the follow-up through to 'Ready'", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator(".ticket-state")).toHaveText("Paid", { timeout: 8_000 });
-    await expect(page.locator(".ticker-tag")).toHaveText(/sample data/i);
+    await expect(page.locator(".ticket-state")).toHaveText("Writing", { timeout: 8_000 });
+    await expect(page.locator(".ticket-state")).toHaveText("Ready", { timeout: 12_000 });
+    await expect(page.locator(".draft-text")).toContainText("Would Thursday at 4 work");
+    await expect(page.locator(".ticker-tag")).toHaveText(/example/i);
+  });
+
+  test("project cards show one result line each, except HDFC Securities", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".work-row .work-result")).toHaveCount(4);
   });
 
   test("flutter_doctor_ai terminal types out the full sample run", async ({ page }) => {
