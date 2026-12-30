@@ -1,9 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { submitContactForm } from "../actions/contact";
-import { CheckCircle2, ArrowLeft, Mail, FileText } from "lucide-react";
+import { CheckCircle2, ArrowLeft, ArrowRight, ArrowUpRight, Mail, FileText } from "lucide-react";
+import PageIntro from "../../components/PageIntro";
+import SplitWords from "../../components/SplitWords";
 import { logFirebaseEvent } from "../../lib/firebase";
 import availability from "../../config/availability.json";
 
@@ -170,9 +172,9 @@ export default function ClientContactPage() {
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: var(--accent-blue-glow);
-            border: 1px solid var(--accent-blue-border);
-            color: var(--accent-blue-light);
+            background: rgba(var(--accent-rgb), 0.1);
+            border: 1px solid var(--accent-line);
+            color: var(--accent-text);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -206,426 +208,712 @@ export default function ClientContactPage() {
     );
   }
 
+  const needOptions = [
+    "Fix crashes or bugs",
+    "Check my app's code",
+    "Make my app faster",
+    "Add payments",
+    "Add new features",
+    "Build a new app",
+    "App design",
+    "Publish to the app stores",
+    "AI features"
+  ];
+
+  // How much of the form that's needed is filled in, for the bar at the top
+  const requiredDone = [
+    formData.name.trim().length > 0,
+    /\S+@\S+\.\S+/.test(formData.email),
+    formData.description.trim().length > 0
+  ].filter(Boolean).length;
+
+  const bookingHref = availability.bookingUrl || "https://calendly.com/ashwanisng/";
+
+  const channels = [
+    { href: "mailto:ashwanicena5@gmail.com", label: "Email", value: "ashwanicena5@gmail.com", icon: <Mail size={16} />, external: false },
+    {
+      href: "https://linkedin.com/in/ashwanisng",
+      label: "LinkedIn",
+      value: "linkedin.com/in/ashwanisng",
+      external: true,
+      icon: (
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+      )
+    },
+    {
+      href: "https://github.com/ashwanisng",
+      label: "GitHub",
+      value: "github.com/ashwanisng",
+      external: true,
+      icon: (
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
+      )
+    },
+    {
+      href: "https://wa.me/919999848986",
+      label: "WhatsApp",
+      value: "WhatsApp",
+      external: true,
+      icon: (
+        <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      )
+    },
+    {
+      href: "https://medium.com/@ashwanisng",
+      label: "Medium",
+      value: "medium.com/@ashwanisng",
+      external: true,
+      icon: (
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42s-3.38-2.88-3.38-6.42 1.51-6.42 3.38-6.42 3.38 2.88 3.38 6.42zm3.04 0c0 3.24-.31 5.86-.7 5.86s-.7-2.62-.7-5.86.31-5.86.7-5.86.7 2.62.7 5.86z"/></svg>
+      )
+    }
+  ];
+
+  const promises = [
+    "Small one-off fixes and long-term work are both welcome.",
+    "You get a fixed price before any work starts.",
+    "I explain things in plain words, not jargon.",
+    "I don't promise deadlines I can't meet."
+  ];
+
   return (
-    <div className="contact-page-wrapper">
-      <section className="contact-hero">
-        <div className="container">
-          <span className="section-tag">GET IN TOUCH</span>
-          <h1>Tell me about your app.</h1>
-          <p className="subtitle">
-            Whether it&apos;s crashing, slow, missing a feature or not built yet, send a few lines below. I reply within
-            24 hours with how I&apos;d approach it. Prefer to talk?{" "}
-            <a href={availability.bookingUrl || "https://calendly.com/ashwanisng/"} target="_blank" rel="noopener noreferrer" >
+    <div className="contact-page">
+      <PageIntro
+        tag="Contact"
+        title={
+          <>
+            <SplitWords text="Tell me about" /> <em><SplitWords text="your app." start={3} /></em>
+          </>
+        }
+        lede={
+          <>
+            Whether it&apos;s crashing, slow, missing a feature or not built yet, send a few lines below. I reply within 24
+            hours with how I&apos;d approach it. Prefer to talk?{" "}
+            <a href={bookingHref} target="_blank" rel="noopener noreferrer" className="intro-link">
               Book a free call
             </a>
             .
-          </p>
-        </div>
-      </section>
+          </>
+        }
+      />
 
-      <section className="contact-layout-section">
+      <section className="contact-main">
         <div className="container contact-grid">
-          
-          {/* Form */}
-          <form className="contact-form card-glass" onSubmit={handleSubmit}>
-            <div className="form-group-row">
-              <div className="form-input-box">
-                <label htmlFor="name">Your Name</label>
-                <input 
-                  type="text" 
-                  id="name" 
-                  name="name" 
-                  value={formData.name} 
-                  onChange={handleChange} 
-                  required 
-                  placeholder="e.g. John Doe"
-                />
+          <form className="contact-form reveal-on-scroll" onSubmit={handleSubmit}>
+            <div className="form-progress" aria-hidden="true">
+              <span className="form-progress-bar" style={{ "--p": requiredDone / 3 } as CSSProperties} />
+            </div>
+            <p className="form-progress-text" aria-live="polite">
+              {requiredDone === 3 ? "Ready to send" : `${requiredDone} of 3 required fields filled`}
+            </p>
+
+            <fieldset className="form-step" style={{ "--i": 0 } as CSSProperties}>
+              <legend>
+                <span className="step-badge">01</span> About you
+              </legend>
+              <div className="form-group-row">
+                <div className="form-input-box">
+                  <label htmlFor="name">Your Name</label>
+                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required placeholder="e.g. John Doe" />
+                </div>
+                <div className="form-input-box">
+                  <label htmlFor="email">Email Address</label>
+                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required placeholder="e.g. john@company.com" />
+                </div>
               </div>
               <div className="form-input-box">
-                <label htmlFor="email">Email Address</label>
-                <input 
-                  type="email" 
-                  id="email" 
-                  name="email" 
-                  value={formData.email} 
-                  onChange={handleChange} 
-                  required 
-                  placeholder="e.g. john@company.com"
-                />
+                <label htmlFor="company">Business or app name (optional)</label>
+                <input type="text" id="company" name="company" value={formData.company} onChange={handleChange} placeholder="e.g. Acme Bakery" />
               </div>
-            </div>
+            </fieldset>
 
-            <div className="form-input-box">
-              <label htmlFor="company">Business or app name (optional)</label>
-              <input 
-                type="text" 
-                id="company" 
-                name="company" 
-                value={formData.company} 
-                onChange={handleChange} 
-                placeholder="e.g. Acme Bakery"
-              />
-            </div>
-
-            <div className="form-group-row">
+            <fieldset className="form-step" style={{ "--i": 1 } as CSSProperties}>
+              <legend>
+                <span className="step-badge">02</span> Your app
+              </legend>
+              <div className="form-group-row">
+                <div className="form-input-box">
+                  <label htmlFor="stage">Where is your app today?</label>
+                  <select id="stage" name="stage" value={formData.stage} onChange={handleChange}>
+                    <option value="">Choose one</option>
+                    <option value="Idea">Just an idea</option>
+                    <option value="Prototype">Designs or a prototype</option>
+                    <option value="MVP">Built, not launched yet</option>
+                    <option value="Production">Live in the app stores</option>
+                    <option value="Scaling">Live and growing fast</option>
+                  </select>
+                </div>
+                <div className="form-input-box">
+                  <label htmlFor="budget">Rough budget (US dollars)</label>
+                  <select id="budget" name="budget" value={formData.budget} onChange={handleChange}>
+                    <option value="Not sure yet">Not sure yet</option>
+                    <option value="<$1K">Under $1,000</option>
+                    <option value="$1K - $5K">$1,000 - $5,000</option>
+                    <option value="$5K - $10K">$5,000 - $10,000</option>
+                    <option value="$10K - $25K">$10,000 - $25,000</option>
+                    <option value="$25K+">$25,000 or more</option>
+                  </select>
+                </div>
+              </div>
               <div className="form-input-box">
-                <label htmlFor="stage">Where is your app today?</label>
-                <select id="stage" name="stage" value={formData.stage} onChange={handleChange}>
-                  <option value="">Choose one</option>
-                  <option value="Idea">Just an idea</option>
-                  <option value="Prototype">Designs or a prototype</option>
-                  <option value="MVP">Built, not launched yet</option>
-                  <option value="Production">Live in the app stores</option>
-                  <option value="Scaling">Live and growing fast</option>
+                <label htmlFor="timeline">When do you need it?</label>
+                <select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange}>
+                  <option value="">Not sure yet</option>
+                  <option value="ASAP">As soon as possible</option>
+                  <option value="<1 month">Within a month</option>
+                  <option value="1 - 3 months">1 to 3 months</option>
+                  <option value="3+ months">3 months or longer</option>
                 </select>
               </div>
+            </fieldset>
+
+            <fieldset className="form-step" style={{ "--i": 2 } as CSSProperties}>
+              <legend>
+                <span className="step-badge">03</span> What you need
+              </legend>
+              <div className="form-checkbox-group">
+                <span className="group-label" id="needs-label">
+                  What do you need help with?
+                </span>
+                <div className="checkboxes-grid" role="group" aria-labelledby="needs-label">
+                  {needOptions.map((need) => {
+                    const isChecked = needs.includes(need);
+                    return (
+                      <button
+                        key={need}
+                        type="button"
+                        aria-pressed={isChecked}
+                        className={`custom-checkbox-btn ${isChecked ? "checked" : ""}`}
+                        onClick={() => toggleNeed(need)}
+                      >
+                        <span className="checkbox-box" aria-hidden="true">
+                          <svg viewBox="0 0 16 16" width="12" height="12">
+                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <span>{need}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <div className="form-input-box">
-                <label htmlFor="budget">Rough budget (US dollars)</label>
-                <select id="budget" name="budget" value={formData.budget} onChange={handleChange}>
-                  <option value="Not sure yet">Not sure yet</option>
-                  <option value="<$1K">Under $1,000</option>
-                  <option value="$1K - $5K">$1,000 - $5,000</option>
-                  <option value="$5K - $10K">$5,000 - $10,000</option>
-                  <option value="$10K - $25K">$10,000 - $25,000</option>
-                  <option value="$25K+">$25,000 or more</option>
-                </select>
+                <label htmlFor="description">Tell me about your app</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  rows={5}
+                  value={formData.description}
+                  onChange={handleChange}
+                  required
+                  placeholder="What does your app do, what's going wrong or what do you want added, and by when?"
+                ></textarea>
               </div>
-            </div>
+            </fieldset>
 
-            <div className="form-input-box">
-              <label htmlFor="timeline">When do you need it?</label>
-              <select id="timeline" name="timeline" value={formData.timeline} onChange={handleChange}>
-                <option value="">Not sure yet</option>
-                <option value="ASAP">As soon as possible</option>
-                <option value="<1 month">Within a month</option>
-                <option value="1 - 3 months">1 to 3 months</option>
-                <option value="3+ months">3 months or longer</option>
-              </select>
-            </div>
-
-            {/* Needs Checklist */}
-            <div className="form-checkbox-group">
-              <label>What do you need help with?</label>
-              <div className="checkboxes-grid">
-                {[
-                  "Fix crashes or bugs",
-                  "Check my app's code",
-                  "Make my app faster",
-                  "Add payments",
-                  "Add new features",
-                  "Build a new app",
-                  "App design",
-                  "Publish to the app stores",
-                  "AI features"
-                ].map((need) => {
-                  const isChecked = needs.includes(need);
-                  return (
-                    <button 
-                      key={need}
-                      type="button"
-                      className={`custom-checkbox-btn ${isChecked ? "checked" : ""}`}
-                      onClick={() => toggleNeed(need)}
-                    >
-                      <span className="checkbox-box">
-                        {isChecked && <span className="inner-checked"></span>}
-                      </span>
-                      <span>{need}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="form-input-box">
-              <label htmlFor="description">Tell me about your app</label>
-              <textarea 
-                id="description" 
-                name="description" 
-                rows={4}
-                value={formData.description} 
-                onChange={handleChange} 
-                required 
-                placeholder="What does your app do, what's going wrong or what do you want added, and by when?"
-              ></textarea>
-            </div>
-
-            <button type="submit" className="btn btn-primary btn-full m-t-20" disabled={loading}>
-              {loading ? "Sending..." : "Send message"}
+            <button type="submit" className="btn btn-primary btn-full submit-btn" disabled={loading}>
+              {loading ? (
+                <>
+                  <span className="spinner" aria-hidden="true" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  Send message
+                  <ArrowRight size={16} />
+                </>
+              )}
             </button>
-            <p className="submit-note text-center m-t-10">Typical response within 24 hours.</p>
+            <p className="submit-note">Typical response within 24 hours.</p>
           </form>
 
-          {/* Info/Sidebar */}
-          <div className="contact-info-sidebar">
-            <div className="won-do-block card-glass">
-              <h3>How I work</h3>
-              <ul className="won-do-list">
-                <li>
-                  <span className="bullet">&#10003;</span>
-                  <span>Small one-off fixes and long-term work are both welcome.</span>
-                </li>
-                <li>
-                  <span className="bullet">&#10003;</span>
-                  <span>You get a fixed price before any work starts.</span>
-                </li>
-                <li>
-                  <span className="bullet">&#10003;</span>
-                  <span>I explain things in plain words, not jargon.</span>
-                </li>
-                <li>
-                  <span className="bullet">&#10003;</span>
-                  <span>I don&apos;t promise deadlines I can&apos;t meet.</span>
-                </li>
+          <aside className="contact-side">
+            <div className="side-card status-card reveal-on-scroll">
+              <span className="status-pill">
+                <span className="status-dot" aria-hidden="true" />
+                {availability.text}
+              </span>
+              <p className="status-promise">{availability.promise}</p>
+              <a href={bookingHref} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                Book a free call
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+
+            <div className="side-card reveal-on-scroll">
+              <h2 className="side-title">How I work</h2>
+              <ul className="promise-list">
+                {promises.map((p, i) => (
+                  <li key={p} style={{ "--i": i } as CSSProperties}>
+                    <span className="promise-tick" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="12" height="12">
+                        <path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                    <span>{p}</span>
+                  </li>
+                ))}
               </ul>
             </div>
 
-            <div className="direct-channels-block card-glass m-t-20">
-              <h3>Direct Channels</h3>
-              <div className="direct-channels-list">
-                <a href="mailto:ashwanicena5@gmail.com" className="channel-link">
-                  <Mail size={16} />
-                  <span>ashwanicena5@gmail.com</span>
-                </a>
-                <a href="https://linkedin.com/in/ashwanisng" target="_blank" rel="noopener noreferrer" className="channel-link">
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                  <span>linkedin.com/in/ashwanisng</span>
-                </a>
-                <a href="https://github.com/ashwanisng" target="_blank" rel="noopener noreferrer" className="channel-link">
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                  <span>github.com/ashwanisng</span>
-                </a>
-                <a href="https://wa.me/919999848986" target="_blank" rel="noopener noreferrer" className="channel-link">
-                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                  <span>WhatsApp</span>
-                </a>
-                <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="channel-link">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42s-3.38-2.88-3.38-6.42 1.51-6.42 3.38-6.42 3.38 2.88 3.38 6.42zm3.04 0c0 3.24-.31 5.86-.7 5.86s-.7-2.62-.7-5.86.31-5.86.7-5.86.7 2.62.7 5.86z"/></svg>
-                  <span>medium.com/@ashwanisng</span>
-                </a>
-              </div>
+            <div className="side-card reveal-on-scroll">
+              <h2 className="side-title">Direct channels</h2>
+              <ul className="channel-list">
+                {channels.map((c) => (
+                  <li key={c.label}>
+                    <a
+                      href={c.href}
+                      className="channel-link"
+                      target={c.external ? "_blank" : undefined}
+                      rel={c.external ? "noopener noreferrer" : undefined}
+                    >
+                      <span className="channel-icon">{c.icon}</span>
+                      <span className="channel-text">
+                        <span className="channel-label">{c.label}</span>
+                        <span className="channel-value">{c.value}</span>
+                      </span>
+                      <ArrowUpRight size={16} className="channel-arrow" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
+          </aside>
         </div>
       </section>
 
       <style jsx>{`
-        .contact-page-wrapper {
+        .contact-page {
           padding-bottom: 80px;
         }
-
-        /* Hero */
-        .contact-hero {
-          padding: 80px 0 40px;
-          border-bottom: 1px solid var(--border-color);
+        .contact-page :global(.intro-link) {
+          color: var(--accent-text);
+          text-decoration: underline;
+          text-decoration-color: var(--accent-line);
+          text-underline-offset: 3px;
         }
-        .contact-hero h1 {
-          font-size: 48px;
-          margin-bottom: 16px;
-        }
-        .contact-hero .subtitle {
-          font-size: 18px;
-          color: var(--text-secondary);
-          max-width: 720px;
-        }
-
-        /* Layout Grid */
-        .contact-layout-section {
-          padding: 60px 0;
+        .contact-main {
+          padding-top: 24px;
         }
         .contact-grid {
           display: grid;
-          grid-template-columns: 1.2fr 0.8fr;
-          gap: 60px;
+          grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+          gap: 32px;
           align-items: start;
         }
 
         /* Form */
         .contact-form {
+          position: relative;
           padding: 40px;
+          border: 1px solid var(--border-color);
+          border-radius: 28px;
+          background:
+            radial-gradient(520px 260px at 100% 0%, rgba(var(--accent-rgb), 0.07), transparent 70%),
+            var(--bg-secondary);
+          overflow: hidden;
+        }
+        .form-progress {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 3px;
+          background: rgba(var(--fg-rgb), 0.06);
+        }
+        .form-progress-bar {
+          display: block;
+          height: 100%;
+          background: var(--accent);
+          transform-origin: left;
+          transform: scaleX(var(--p));
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .form-progress-text {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 28px;
+        }
+        .form-step {
+          border: none;
+          padding: 0;
+          margin: 0 0 32px;
+          min-width: 0;
+          opacity: 0;
+          transform: translateY(12px);
+          transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i) * 120ms + 150ms);
+        }
+        .contact-form.in-view .form-step {
+          opacity: 1;
+          transform: none;
+        }
+        .form-step legend {
           display: flex;
-          flex-direction: column;
-          gap: 20px;
+          align-items: center;
+          gap: 12px;
+          font-size: 20px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          color: var(--text-primary);
+          margin-bottom: 20px;
+          padding: 0;
+        }
+        .step-badge {
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          font-weight: 500;
+          color: var(--accent-text);
+          border: 1px solid var(--accent-line);
+          background: rgba(var(--accent-rgb), 0.06);
         }
         .form-group-row {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 20px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
         }
         .form-input-box {
           display: flex;
           flex-direction: column;
           gap: 8px;
+          margin-bottom: 16px;
         }
-        .form-input-box label {
-          font-family: var(--font-headings);
-          font-size: 12px;
-          font-weight: 600;
+        .form-input-box label,
+        .group-label {
+          font-family: var(--font-mono);
+          font-size: 11px;
           text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: var(--text-secondary);
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
         }
-        .form-input-box input, 
-        .form-input-box select, 
+        .form-input-box input,
+        .form-input-box select,
         .form-input-box textarea {
-          background: rgba(var(--fg-rgb), 0.02);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
-          padding: 12px 16px;
-          color: var(--text-primary);
-          font-family: var(--font-body);
-          font-size: 14px;
-          transition: var(--transition-fast);
           width: 100%;
+          padding: 14px 16px;
+          font: inherit;
+          font-size: 15px;
+          color: var(--text-primary);
+          background: var(--bg-primary);
+          border: 1px solid var(--border-color);
+          border-radius: 12px;
+          transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .form-input-box input:focus, 
-        .form-input-box select:focus, 
+        .form-input-box textarea {
+          resize: vertical;
+          min-height: 130px;
+          line-height: 1.55;
+        }
+        .form-input-box input::placeholder,
+        .form-input-box textarea::placeholder {
+          color: var(--text-muted);
+        }
+        .form-input-box input:hover,
+        .form-input-box select:hover,
+        .form-input-box textarea:hover {
+          border-color: var(--border-hover);
+        }
+        .form-input-box input:focus,
+        .form-input-box select:focus,
         .form-input-box textarea:focus {
-          border-color: var(--accent-blue);
-          background: rgba(var(--fg-rgb), 0.04);
-          box-shadow: 0 0 0 3px var(--accent-blue-glow);
           outline: none;
+          border-color: var(--accent);
+          box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.12);
         }
-        .form-checkbox-group label {
-          font-family: var(--font-headings);
-          font-size: 12px;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-          color: var(--text-secondary);
-          margin-bottom: 12px;
-          display: block;
+        .form-checkbox-group {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          margin-bottom: 16px;
         }
         .checkboxes-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 10px;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
         }
         .custom-checkbox-btn {
-          background: rgba(var(--fg-rgb), 0.02);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
-          padding: 10px 16px;
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 12px;
-          cursor: pointer;
+          gap: 8px;
+          padding: 9px 14px 9px 10px;
+          border-radius: 999px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-primary);
           color: var(--text-secondary);
-          transition: var(--transition-fast);
-          text-align: left;
+          font: inherit;
+          font-size: 14px;
+          cursor: pointer;
+          transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
         }
         .custom-checkbox-btn:hover {
           border-color: var(--border-hover);
-          background: rgba(var(--fg-rgb), 0.04);
+          color: var(--text-primary);
+        }
+        .custom-checkbox-btn:active {
+          transform: scale(0.97);
+        }
+        .custom-checkbox-btn:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
         }
         .custom-checkbox-btn.checked {
-          border-color: var(--accent-blue-border);
-          background: var(--accent-blue-glow);
+          border-color: var(--accent-line);
+          background: rgba(var(--accent-rgb), 0.1);
           color: var(--text-primary);
         }
         .checkbox-box {
-          width: 14px;
-          height: 14px;
-          border: 1px solid var(--text-muted);
-          border-radius: 3px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          flex-shrink: 0;
+          display: grid;
+          place-items: center;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          border: 1px solid var(--border-hover);
+          color: transparent;
+          transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .checkbox-box svg {
+          transform: scale(0.4);
+          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .custom-checkbox-btn.checked .checkbox-box {
-          border-color: var(--accent-blue-light);
+          background: var(--accent);
+          border-color: var(--accent);
+          color: var(--accent-ink);
         }
-        .inner-checked {
-          width: 8px;
-          height: 8px;
-          background-color: var(--accent-blue-light);
-          border-radius: 1px;
+        .custom-checkbox-btn.checked .checkbox-box svg {
+          transform: scale(1);
+        }
+        .contact-form :global(.submit-btn) {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          width: 100%;
+          margin-top: 4px;
+        }
+        .spinner {
+          width: 14px;
+          height: 14px;
+          border-radius: 50%;
+          border: 2px solid currentColor;
+          border-right-color: transparent;
+          animation: spin 0.8s linear infinite;
+        }
+        .submit-note {
+          text-align: center;
+          margin-top: 12px;
+          font-size: 13px;
+          color: var(--text-muted);
         }
 
-        /* Sidebar info */
-        .won-do-block {
-          padding: 30px;
-        }
-        .won-do-block h3 {
-          font-size: 16px;
-          color: var(--text-primary);
-          margin-bottom: 20px;
-          border-bottom: 1px solid var(--border-color);
-          padding-bottom: 10px;
-        }
-        .won-do-list {
-          list-style: none;
+        /* Side */
+        .contact-side {
           display: flex;
           flex-direction: column;
           gap: 16px;
+          position: sticky;
+          top: 96px;
         }
-        .won-do-list li {
-          display: flex;
-          gap: 12px;
-          font-size: 13px;
-          color: var(--text-secondary);
-          line-height: 1.5;
+        .side-card {
+          padding: 28px;
+          border: 1px solid var(--border-color);
+          border-radius: 22px;
+          background: var(--bg-secondary);
         }
-        .contact-hero .subtitle a {
-          color: var(--accent-text);
-          text-decoration: underline;
-          text-underline-offset: 3px;
-        }
-        .bullet {
-          color: var(--accent-text);
-          font-weight: 700;
-          font-size: 16px;
-          line-height: 1;
-        }
-        
-        .direct-channels-block {
-          padding: 30px;
-        }
-        .direct-channels-block h3 {
-          font-size: 16px;
-          color: var(--text-primary);
-          margin-bottom: 20px;
-          border-bottom: 1px solid var(--border-color);
-          padding-bottom: 10px;
-        }
-        .direct-channels-list {
+        .status-card {
           display: flex;
           flex-direction: column;
+          align-items: flex-start;
           gap: 14px;
+          background:
+            radial-gradient(320px 160px at 0% 0%, rgba(var(--accent-rgb), 0.1), transparent 70%),
+            var(--bg-secondary);
+        }
+        .status-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--accent-text);
+        }
+        .status-dot {
+          position: relative;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--accent);
+        }
+        .status-dot::after {
+          content: "";
+          position: absolute;
+          inset: -4px;
+          border-radius: 50%;
+          border: 1px solid var(--accent);
+          animation: ping 2s ease-out infinite;
+        }
+        .status-promise {
+          font-size: 20px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          color: var(--text-primary);
+        }
+        .side-title {
+          font-size: 17px;
+          font-weight: 600;
+          letter-spacing: -0.01em;
+          margin-bottom: 16px;
+        }
+        .promise-list,
+        .channel-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+        }
+        .promise-list li {
+          display: grid;
+          grid-template-columns: 22px minmax(0, 1fr);
+          gap: 10px;
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--text-secondary);
+          padding: 8px 0;
+          opacity: 0;
+          transform: translateX(-8px);
+          transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i) * 90ms + 200ms);
+        }
+        .side-card.in-view .promise-list li {
+          opacity: 1;
+          transform: none;
+        }
+        .promise-tick {
+          display: grid;
+          place-items: center;
+          width: 20px;
+          height: 20px;
+          margin-top: 1px;
+          border-radius: 50%;
+          background: var(--accent);
+          color: var(--accent-ink);
+        }
+        .channel-list li + li {
+          border-top: 1px solid var(--border-color);
         }
         .channel-link {
-          display: flex;
+          display: grid;
+          grid-template-columns: 36px minmax(0, 1fr) 16px;
           align-items: center;
           gap: 12px;
-          font-size: 13px;
+          padding: 12px 0;
+          text-decoration: none;
+          color: inherit;
+        }
+        .channel-icon {
+          display: grid;
+          place-items: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
+          border: 1px solid var(--border-color);
           color: var(--text-secondary);
+          transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
-        .channel-link:hover {
-          color: var(--accent-blue-light);
+        .channel-text {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+          min-width: 0;
         }
-        .submit-note {
-          font-size: 12px;
+        .channel-label {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
           color: var(--text-muted);
-          margin-top: 10px;
+        }
+        .channel-value {
+          font-size: 14px;
+          color: var(--text-primary);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .channel-link :global(.channel-arrow) {
+          color: var(--text-muted);
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+        }
+        .channel-link:hover .channel-icon {
+          color: var(--accent-ink);
+          background: var(--accent);
+          border-color: var(--accent);
+        }
+        .channel-link:hover :global(.channel-arrow) {
+          color: var(--accent-text);
+          transform: translate(2px, -2px);
+        }
+        .channel-link:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
+          border-radius: 10px;
         }
 
+        @keyframes ping {
+          0% {
+            transform: scale(0.6);
+            opacity: 0.9;
+          }
+          100% {
+            transform: scale(1.8);
+            opacity: 0;
+          }
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .form-step,
+          .promise-list li {
+            opacity: 1;
+            transform: none;
+            transition: none;
+          }
+          .status-dot::after,
+          .spinner {
+            animation: none;
+          }
+          .form-progress-bar,
+          .checkbox-box svg {
+            transition: none;
+          }
+        }
         @media (max-width: 1024px) {
           .contact-grid {
             grid-template-columns: 1fr;
-            gap: 40px;
+          }
+          .contact-side {
+            position: static;
           }
         }
         @media (max-width: 768px) {
-          .contact-hero h1 {
-            font-size: 32px;
+          .contact-form {
+            padding: 28px 20px;
           }
           .form-group-row {
             grid-template-columns: 1fr;
-            gap: 20px;
-          }
-          .checkboxes-grid {
-            grid-template-columns: 1fr;
+            gap: 0;
           }
         }
       `}</style>

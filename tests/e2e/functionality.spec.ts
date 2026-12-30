@@ -350,3 +350,14 @@ test("blog: a topic shows only its articles", async ({ page }) => {
   await page.getByRole("button", { name: /^All/ }).click();
   await expect(page.locator(".post-row")).toHaveCount(4);
 });
+
+test("contact: the progress line counts the required fields", async ({ page }) => {
+  await page.goto("/contact");
+  const text = page.locator(".form-progress-text");
+  await expect(text).toContainText("0 of 3");
+  await page.fill("#name", "E2E Test");
+  await page.fill("#email", "e2e@example.com");
+  await expect(text).toContainText("2 of 3");
+  await page.fill("#description", "Checking the progress line.");
+  await expect(text).toContainText("Ready to send");
+});
