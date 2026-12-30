@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import ClientBlogPage from "./client-page";
+import { getMediumPosts } from "../../lib/medium";
 
 export const metadata: Metadata = {
   title: { absolute: "Blog: Flutter and App Tips | Ashwani Singh" },
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
-  return <ClientBlogPage />;
+export default async function BlogPage() {
+  // Latest Medium posts, cached the same way as on the home page; the section hides if the feed is empty
+  const medium = await getMediumPosts("ashwanisng");
+  return <ClientBlogPage mediumPosts={medium.slice(0, 3)} />;
 }

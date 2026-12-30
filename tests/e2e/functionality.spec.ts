@@ -338,3 +338,15 @@ test("about page shows the profile card and the full timeline", async ({ page })
   await expect(page.locator(".timeline-item")).toHaveCount(8);
   await expect(page.locator(".timeline-item").last()).toContainText("B.Tech");
 });
+
+test("blog: a topic shows only its articles", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.locator(".featured h2")).toBeVisible();
+  const chip = page.getByRole("button", { name: /^Mobile Architecture/ });
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".post-row")).toHaveCount(1);
+  await expect(page.locator(".post-row h3")).toContainText("Flutter");
+  await page.getByRole("button", { name: /^All/ }).click();
+  await expect(page.locator(".post-row")).toHaveCount(4);
+});

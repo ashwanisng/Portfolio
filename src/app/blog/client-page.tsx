@@ -1,562 +1,550 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Clock, Calendar } from "lucide-react";
+import { useState, type CSSProperties } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { posts } from "../../content/posts";
+import type { MediumPost } from "../../lib/medium";
+import PageIntro from "../../components/PageIntro";
+import StatStrip from "../../components/StatStrip";
+import ClosingCta from "../../components/ClosingCta";
+import SplitWords from "../../components/SplitWords";
+import CountUp from "../../components/CountUp";
+import MediumCards from "../../components/MediumCards";
 
-export default function ClientBlogPage() {
-  const featuredPost = posts[0];
-  const regularPosts = posts.slice(1);
+type Props = { mediumPosts: MediumPost[] };
+
+const share = (slug: string, title: string) => ({
+  linkedin: `https://linkedin.com/sharing/share-offsite/?url=https://ashwanisng.com/blog/${slug}`,
+  x: `https://twitter.com/intent/tweet?url=https://ashwanisng.com/blog/${slug}&text=${encodeURIComponent(title)}`
+});
+
+const minutes = (readTime: string) => Number(readTime.match(/\d+/)?.[0] ?? 0);
+
+export default function ClientBlogPage({ mediumPosts }: Props) {
+  const categories = Array.from(new Set(posts.map((p) => p.category)));
+  const [topic, setTopic] = useState("all");
+  const featured = posts[0];
+  const shown = (topic === "all" ? posts.slice(1) : posts.filter((p) => p.category === topic));
+  const totalMinutes = posts.reduce((sum, p) => sum + minutes(p.readTime), 0);
+  const featuredShare = featured ? share(featured.slug, featured.title) : null;
 
   return (
-    <div className="blog-page-wrapper">
-      <section className="blog-hero">
-        <div className="container">
-          <span className="section-tag">THOUGHT LEADERSHIP</span>
-          <h1>Product Engineering Articles</h1>
-          <p className="subtitle">
-            Founder-centric guides and technical reviews covering mobile development, clean architecture, and AI product execution.
-          </p>
-          <div className="medium-badge-wrapper m-t-20">
-            <a 
-              href="https://medium.com/@ashwanisng" 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="medium-badge-btn"
-            >
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
-                <path d="M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zm7.42 0c0 3.54-1.51 6.42-3.38 6.42s-3.38-2.88-3.38-6.42 1.51-6.42 3.38-6.42 3.38 2.88 3.38 6.42zm3.04 0c0 3.24-.31 5.86-.7 5.86s-.7-2.62-.7-5.86.31-5.86.7-5.86.7 2.62.7 5.86z"/>
-              </svg>
-              <span>Read my tech reviews on Medium</span>
-            </a>
-          </div>
-        </div>
-      </section>
+    <div className="blog-page">
+      <PageIntro
+        tag="Blog"
+        title={
+          <>
+            <SplitWords text="Notes on building apps," /> <em><SplitWords text="for founders and developers." start={4} /></em>
+          </>
+        }
+        lede="Founder-centric guides and technical reviews covering mobile development, clean architecture, and AI product execution."
+        actions={
+          <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+            Read my tech reviews on Medium
+            <ArrowUpRight size={16} />
+          </a>
+        }
+      >
+        <StatStrip
+          stats={[
+            { value: posts.length, label: "Articles" },
+            { value: categories.length, label: "Topics" },
+            { value: totalMinutes, suffix: " min", label: "Of reading" },
+          ]}
+        />
+      </PageIntro>
 
-      <section className="blog-posts-section">
-        <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
-          
-          {/* Featured Article Banner */}
-          {featuredPost && (
-            <article className="blog-post-card featured-banner-card card-glass m-b-40">
-              <div className="blog-card-grid featured-grid">
-                <div className="blog-illustration-box featured-illus-box">
-                  <div className="blog-illus strategy">
-                    <div className="bar" style={{ height: "40%" }}></div>
-                    <div className="bar" style={{ height: "70%" }}></div>
-                    <div className="bar" style={{ height: "95%" }}></div>
-                  </div>
+      {/* Featured post */}
+      {featured && featuredShare && (
+        <section className="block">
+          <div className="container">
+            <article className="featured reveal-on-scroll">
+              <span className="featured-light" aria-hidden="true" />
+              <div className="featured-art" aria-hidden="true">
+                <span className="featured-bar" style={{ "--h": "38%", "--i": 0 } as CSSProperties} />
+                <span className="featured-bar" style={{ "--h": "64%", "--i": 1 } as CSSProperties} />
+                <span className="featured-bar" style={{ "--h": "92%", "--i": 2 } as CSSProperties} />
+              </div>
+              <div className="featured-body">
+                <div className="post-meta">
+                  <span className="featured-badge">Featured</span>
+                  <span className="post-cat">{featured.category}</span>
+                  <span className="post-dot" aria-hidden="true" />
+                  <span>{featured.date}</span>
+                  <span className="post-dot" aria-hidden="true" />
+                  <span>{featured.readTime}</span>
                 </div>
-
-                <div className="blog-content-box">
-                  <div className="post-header-meta">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <span className="featured-badge font-headings">FEATURED POST</span>
-                      <span className="post-category">{featuredPost.category}</span>
-                    </div>
-                    <div className="post-meta-details font-headings">
-                      <Calendar size={12} />
-                      <span>{featuredPost.date}</span>
-                      <span className="meta-dot">&bull;</span>
-                      <Clock size={12} />
-                      <span>{featuredPost.readTime}</span>
-                    </div>
-                  </div>
-                  
-                  <h2>
-                    <Link href={`/blog/${featuredPost.slug}`} className="post-title-link">
-                      {featuredPost.title}
-                    </Link>
-                  </h2>
-                  <p className="featured-excerpt">{featuredPost.excerpt}</p>
-
-                  <div className="post-author-line">
-                    <span className="author-lbl">By</span>
-                    <strong className="author-name">Ashwani Kumar Singh</strong>
-                    <span className="meta-dot">&bull;</span>
-                    <span className="last-updated">Updated July 2026</span>
-                  </div>
-
-                  <div className="post-footer m-t-20">
-                    <Link href={`/blog/${featuredPost.slug}`} className="read-more-link">
-                      <span>Read Article</span>
-                      <ArrowRight size={14} />
-                    </Link>
-
-                    <div className="blog-share-row">
-                      <span className="share-lbl">Share:</span>
-                      <a
-                        href={`https://linkedin.com/sharing/share-offsite/?url=https://ashwanisng.com/blog/${featuredPost.slug}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="share-link-btn"
-                        aria-label="Share on LinkedIn"
-                      >
-                        LinkedIn
-                      </a>
-                      <span className="share-divider">/</span>
-                      <a
-                        href={`https://twitter.com/intent/tweet?url=https://ashwanisng.com/blog/${featuredPost.slug}&text=${encodeURIComponent(featuredPost.title)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="share-link-btn"
-                        aria-label="Share on Twitter"
-                      >
-                        X
-                      </a>
-                    </div>
-                  </div>
+                <h2 className="featured-title">
+                  <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
+                </h2>
+                <p className="featured-excerpt">{featured.excerpt}</p>
+                <div className="featured-foot">
+                  <Link href={`/blog/${featured.slug}`} className="btn btn-primary btn-sm">
+                    Read article
+                    <ArrowRight size={14} />
+                  </Link>
+                  <span className="post-share">
+                    Share:
+                    <a href={featuredShare.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                      LinkedIn
+                    </a>
+                    <a href={featuredShare.x} target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter">
+                      X
+                    </a>
+                  </span>
                 </div>
               </div>
             </article>
-          )}
-
-          {/* Regular Posts Grid */}
-          <div className="posts-grid">
-            {regularPosts.map((post) => (
-              <article key={post.slug} className="blog-post-card card-glass">
-                <div className="blog-card-grid">
-                  <div className="blog-illustration-box">
-                    {post.category.includes("Strategy") && (
-                      <div className="blog-illus strategy">
-                        <div className="bar" style={{ height: "40%" }}></div>
-                        <div className="bar" style={{ height: "70%" }}></div>
-                        <div className="bar" style={{ height: "95%" }}></div>
-                      </div>
-                    )}
-                    {post.category.includes("Architecture") && (
-                      <div className="blog-illus architecture">
-                        <div className="node master"></div>
-                        <div className="node sub"></div>
-                        <div className="node sub2"></div>
-                        <div className="line"></div>
-                        <div className="line second"></div>
-                      </div>
-                    )}
-                    {post.category.includes("Management") && (
-                      <div className="blog-illus management">
-                        <div className="chk done">✓</div>
-                        <div className="chk done">✓</div>
-                        <div className="chk"></div>
-                      </div>
-                    )}
-                    {post.category.includes("Retrospective") && (
-                      <div className="blog-illus retrospective">
-                        <div className="retro-circle"></div>
-                        <div className="retro-arrow"></div>
-                      </div>
-                    )}
-                    {post.category.includes("UX") && (
-                      <div className="blog-illus ux">
-                        <div className="wireframe-mock"></div>
-                        <div className="cursor-illus"></div>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="blog-content-box">
-                    <div className="post-header-meta">
-                      <span className="post-category">{post.category}</span>
-                      <div className="post-meta-details font-headings">
-                        <Calendar size={12} />
-                        <span>{post.date}</span>
-                        <span className="meta-dot">&bull;</span>
-                        <Clock size={12} />
-                        <span>{post.readTime}</span>
-                      </div>
-                    </div>
-                    
-                    <h3>
-                      <Link href={`/blog/${post.slug}`} className="post-title-link">
-                        {post.title}
-                      </Link>
-                    </h3>
-                    <p>{post.excerpt}</p>
-
-                    <div className="post-author-line">
-                      <span className="author-lbl">By</span>
-                      <strong className="author-name">Ashwani Kumar Singh</strong>
-                      <span className="meta-dot">&bull;</span>
-                      <span className="last-updated">Updated July 2026</span>
-                    </div>
-
-                    <div className="post-footer m-t-20">
-                      <Link href={`/blog/${post.slug}`} className="read-more-link">
-                        <span>Read Article</span>
-                        <ArrowRight size={14} />
-                      </Link>
-
-                      <div className="blog-share-row">
-                        <span className="share-lbl">Share:</span>
-                        <a
-                          href={`https://linkedin.com/sharing/share-offsite/?url=https://ashwanisng.com/blog/${post.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="share-link-btn"
-                          aria-label="Share on LinkedIn"
-                        >
-                          LinkedIn
-                        </a>
-                        <span className="share-divider">/</span>
-                        <a
-                          href={`https://twitter.com/intent/tweet?url=https://ashwanisng.com/blog/${post.slug}&text=${encodeURIComponent(post.title)}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="share-link-btn"
-                          aria-label="Share on Twitter"
-                        >
-                          X
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
           </div>
+        </section>
+      )}
+
+      {/* All posts */}
+      <section className="block">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">All articles</span>
+              <h2 className="section-title">
+                <SplitWords text="Read by" /> <em><SplitWords text="topic." start={2} /></em>
+              </h2>
+            </div>
+            <div className="topic-chips" role="group" aria-label="Filter articles by topic">
+              <button type="button" aria-pressed={topic === "all"} className={`topic-chip ${topic === "all" ? "on" : ""}`} onClick={() => setTopic("all")}>
+                All
+                <span className="topic-count">
+                  <CountUp end={posts.length} duration={900} />
+                </span>
+              </button>
+              {categories.map((c) => (
+                <button key={c} type="button" aria-pressed={topic === c} className={`topic-chip ${topic === c ? "on" : ""}`} onClick={() => setTopic(c)}>
+                  {c}
+                  <span className="topic-count">
+                    <CountUp end={posts.filter((p) => p.category === c).length} duration={900} />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <ol className="post-list" key={topic}>
+            {shown.map((post, i) => {
+              const links = share(post.slug, post.title);
+              const number = posts.indexOf(post) + 1;
+              return (
+                <li key={post.slug} className="post-row" style={{ "--i": i } as CSSProperties}>
+                  <span className="post-num">{String(number).padStart(2, "0")}</span>
+                  <div className="post-main">
+                    <div className="post-meta">
+                      <span className="post-cat">{post.category}</span>
+                      <span className="post-dot" aria-hidden="true" />
+                      <span>{post.date}</span>
+                      <span className="post-dot" aria-hidden="true" />
+                      <span>{post.readTime}</span>
+                    </div>
+                    <h3 className="post-title">
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    </h3>
+                    <p className="post-excerpt">{post.excerpt}</p>
+                    <span className="post-share">
+                      Share:
+                      <a href={links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn">
+                        LinkedIn
+                      </a>
+                      <a href={links.x} target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter">
+                        X
+                      </a>
+                    </span>
+                  </div>
+                  <span className="post-arrow" aria-hidden="true">
+                    <ArrowUpRight size={20} />
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </section>
 
+      {/* Medium */}
+      {mediumPosts.length > 0 && (
+        <section className="block">
+          <div className="container">
+            <div className="section-head reveal-on-scroll">
+              <div>
+                <span className="section-tag">On Medium</span>
+                <h2 className="section-title">
+                  <SplitWords text="Latest tech" /> <em><SplitWords text="reviews." start={2} /></em>
+                </h2>
+              </div>
+              <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                All posts on Medium
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+            <MediumCards posts={mediumPosts} />
+          </div>
+        </section>
+      )}
+
+      <ClosingCta
+        title={
+          <>
+            <SplitWords text="Want this thinking" /> <em><SplitWords text="on your app?" start={3} /></em>
+          </>
+        }
+        lede="Tell me what you're building or what's going wrong. I reply within 24 hours with how I'd approach it."
+      />
+
       <style jsx>{`
-        .blog-page-wrapper {
-          padding-bottom: 80px;
+        .blog-page {
+          padding-bottom: 40px;
         }
-
-        /* Hero */
-        .blog-hero {
-          padding: 80px 0 40px;
-          border-bottom: 1px solid var(--border-color);
+        .block {
+          padding: 112px 0 0;
         }
-        .blog-hero h1 {
-          font-size: 48px;
-          margin-bottom: 16px;
-        }
-        .blog-hero .subtitle {
-          font-size: 18px;
-          color: var(--text-secondary);
-          max-width: 600px;
-        }
-
-        /* Posts Grid */
-        .blog-posts-section {
-          padding: 60px 0;
-        }
-        .posts-grid {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 24px;
-          max-width: 800px;
-          margin: 0 auto;
-        }
-        .blog-post-card {
-          padding: 36px;
-        }
-        .blog-post-card:hover {
-          border-color: var(--accent-blue-border);
-          transform: translateY(-2px);
-        }
-        .post-header-meta {
+        .section-head {
           display: flex;
           justify-content: space-between;
-          align-items: center;
-          margin-bottom: 16px;
+          align-items: flex-end;
+          gap: 32px;
+          margin-bottom: 40px;
           flex-wrap: wrap;
-          gap: 10px;
         }
-        .post-category {
-          font-family: var(--font-headings);
-          font-size: 11px;
-          font-weight: 600;
-          letter-spacing: 0.05em;
-          text-transform: uppercase;
-          color: var(--accent-blue-light);
+        .section-head .section-title {
+          margin-bottom: 0;
         }
-        .post-meta-details {
+
+        /* Shared meta */
+        .post-meta {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
-          gap: 6px;
+          gap: 10px;
+          font-family: var(--font-mono);
           font-size: 12px;
           color: var(--text-muted);
+          margin-bottom: 14px;
         }
-        .meta-dot {
+        .post-cat {
+          color: var(--accent-text);
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+        }
+        .post-dot {
+          width: 3px;
+          height: 3px;
+          border-radius: 50%;
+          background: var(--text-muted);
+        }
+        .post-share {
+          display: inline-flex;
+          align-items: center;
+          gap: 12px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
           color: var(--text-muted);
         }
-        .blog-post-card h3 {
-          font-size: 22px;
-          margin-bottom: 12px;
+        .post-share {
+          position: relative;
+          z-index: 2;
         }
-        .post-title-link:hover {
-          color: var(--accent-blue-light);
-        }
-        .blog-post-card p {
-          font-size: 14.5px;
+        .post-share a {
+          position: relative;
+          z-index: 2;
           color: var(--text-secondary);
-          line-height: 1.6;
+          text-decoration: none;
+          transition: color 0.2s ease;
         }
-        .read-more-link {
+        .post-share a:hover {
+          color: var(--accent-text);
+        }
+
+        /* Featured */
+        .featured {
+          --mx: 50%;
+          position: relative;
+          display: grid;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          gap: 48px;
+          align-items: center;
+          padding: 40px;
+          border: 1px solid var(--border-color);
+          border-radius: 28px;
+          background: var(--bg-secondary);
+          overflow: hidden;
+          transition: border-color 0.3s ease;
+        }
+        .featured:hover {
+          border-color: var(--accent-line);
+        }
+        .featured-light {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(520px 300px at 0% 100%, rgba(var(--accent-rgb), 0.1), transparent 70%),
+            radial-gradient(rgba(var(--fg-rgb), 0.06) 1px, transparent 1px) 0 0 / 18px 18px;
+        }
+        .featured-art {
+          position: relative;
+          display: flex;
+          align-items: flex-end;
+          justify-content: center;
+          gap: 18px;
+          height: 280px;
+          padding: 32px;
+          border-radius: 20px;
+          border: 1px solid var(--border-color);
+          background: var(--bg-primary);
+        }
+        .featured-bar {
+          width: 22%;
+          height: var(--h);
+          border-radius: 10px 10px 4px 4px;
+          background: linear-gradient(180deg, var(--accent), rgba(var(--accent-rgb), 0.35));
+          transform-origin: bottom;
+          transform: scaleY(0);
+          transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i) * 140ms + 200ms);
+        }
+        .featured.in-view .featured-bar {
+          transform: scaleY(1);
+        }
+        .featured:hover .featured-bar {
+          filter: brightness(1.08);
+        }
+        .featured-body {
+          position: relative;
+        }
+        .featured-badge {
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: var(--accent);
+          color: var(--accent-ink);
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          font-size: 10px;
+        }
+        .featured-title {
+          font-size: 40px;
+          font-weight: 600;
+          line-height: 1.08;
+          letter-spacing: -0.045em;
+          margin-bottom: 16px;
+        }
+        .featured-title :global(a),
+        .post-title :global(a) {
+          color: var(--text-primary);
+          text-decoration: none;
+          background-image: linear-gradient(var(--accent), var(--accent));
+          background-size: 0% 2px;
+          background-repeat: no-repeat;
+          background-position: 0 100%;
+          transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .featured-title :global(a:hover),
+        .post-row:hover .post-title :global(a),
+        .post-title :global(a:focus-visible) {
+          background-size: 100% 2px;
+        }
+        .featured-excerpt {
+          font-size: 17px;
+          line-height: 1.6;
+          color: var(--text-secondary);
+          margin-bottom: 28px;
+        }
+        .featured-foot {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+
+        /* Topic chips */
+        .topic-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          max-width: 760px;
+        }
+        .topic-chip {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          font-size: 13px;
-          font-weight: 600;
-          color: var(--accent-blue-light);
-        }
-        .read-more-link:hover {
-          color: var(--text-primary);
-        }
-
-        /* Blog Card Grid Layout */
-        .blog-card-grid {
-          display: grid;
-          grid-template-columns: 140px 1fr;
-          gap: 30px;
-          align-items: start;
-        }
-        .blog-illustration-box {
-          width: 140px;
-          height: 140px;
-          border-radius: 8px;
+          padding: 8px 14px;
+          border-radius: 999px;
           border: 1px solid var(--border-color);
-          background: rgba(var(--fg-rgb), 0.005);
-          overflow: hidden;
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-
-        /* Featured Banner Card specific overrides */
-        .featured-banner-card {
-          border-color: rgba(var(--accent-rgb), 0.25) !important;
-          box-shadow: 0 20px 40px -15px rgba(var(--accent-rgb), 0.05), var(--blue-glow-shadow);
-        }
-        .featured-banner-card:hover {
-          border-color: rgba(var(--accent-rgb), 0.45) !important;
-        }
-        .featured-grid {
-          grid-template-columns: 200px 1fr;
-        }
-        .featured-illus-box {
-          width: 200px;
-          height: 200px;
-        }
-        .featured-badge {
-          font-family: var(--font-headings);
-          font-size: 8px;
-          font-weight: 700;
-          color: var(--text-primary);
-          background: var(--accent-blue);
-          border: 1px solid var(--accent-blue-border);
-          padding: 2px 6px;
-          border-radius: 4px;
-          letter-spacing: 0.05em;
-        }
-        .featured-excerpt {
-          font-size: 16px !important;
-          line-height: 1.6;
+          background: none;
           color: var(--text-secondary);
+          font: inherit;
+          font-size: 14px;
+          cursor: pointer;
+          transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
         }
-        
-        /* Category Illustrations */
-        .blog-illus {
-          width: 100%;
-          height: 100%;
-          position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+        .topic-chip:hover {
+          color: var(--text-primary);
+          border-color: var(--border-hover);
         }
-        
-        .blog-illus.strategy {
-          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
-          display: flex;
-          align-items: flex-end;
-          gap: 6px;
-          padding: 24px;
+        .topic-chip.on {
+          color: var(--text-primary);
+          border-color: var(--accent-line);
+          background: rgba(var(--accent-rgb), 0.08);
         }
-        .blog-illus.strategy .bar {
-          flex: 1;
-          background: linear-gradient(180deg, var(--accent-blue-light), var(--accent-blue));
-          border-radius: 2px 2px 0 0;
+        .topic-chip:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
         }
-        
-        .blog-illus.architecture {
-          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
-        }
-        .blog-illus.architecture .node {
-          position: absolute;
-          border-radius: 50%;
-          border: 1.5px solid var(--accent-purple);
-          background: var(--bg-secondary);
-        }
-        .blog-illus.architecture .node.master {
-          width: 20px;
+        .topic-count {
+          display: inline-grid;
+          place-items: center;
+          min-width: 20px;
           height: 20px;
-          top: 30px;
-          left: calc(50% - 10px);
-          border-color: var(--text-primary);
+          padding: 0 6px;
+          border-radius: 999px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          background: rgba(var(--fg-rgb), 0.08);
         }
-        .blog-illus.architecture .node.sub {
-          width: 14px;
-          height: 14px;
-          bottom: 40px;
-          left: 30px;
+        .topic-chip.on .topic-count {
+          background: var(--accent);
+          color: var(--accent-ink);
         }
-        .blog-illus.architecture .node.sub2 {
-          width: 14px;
-          height: 14px;
-          bottom: 40px;
-          right: 30px;
+
+        /* Post list */
+        .post-list {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          border-top: 1px solid var(--border-color);
         }
-        .blog-illus.architecture .line {
+        .post-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: 56px minmax(0, 1fr) 40px;
+          gap: 24px;
+          align-items: start;
+          padding: 32px 8px;
+          border-bottom: 1px solid var(--border-color);
+          animation: row-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: calc(var(--i) * 70ms);
+        }
+        .post-row::before {
+          content: "";
           position: absolute;
-          width: 2px;
-          height: 35px;
-          background: var(--border-color);
-          top: 48px;
-          left: 45px;
-          transform: rotate(35deg);
-          z-index: 1;
+          inset: 0;
+          background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.06), transparent 70%);
+          opacity: 0;
+          transition: opacity 0.3s ease;
+          pointer-events: none;
         }
-        .blog-illus.architecture .line.second {
-          left: 92px;
-          transform: rotate(-35deg);
+        .post-row:hover::before {
+          opacity: 1;
         }
-        
-        .blog-illus.management {
-          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(0, 0, 0, 0) 100%);
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          padding: 20px;
-        }
-        .blog-illus.management .chk {
-          width: 100%;
-          height: 18px;
-          border-radius: 4px;
-          border: 1px solid var(--border-color);
-          background: rgba(var(--fg-rgb), 0.01);
-          font-size: 10px;
-          display: flex;
-          align-items: center;
-          padding-left: 6px;
+        .post-num {
+          font-family: var(--font-mono);
+          font-size: 13px;
           color: var(--text-muted);
+          padding-top: 4px;
+          transition: color 0.2s ease;
         }
-        .blog-illus.management .chk.done {
-          border-color: rgba(var(--accent-rgb), 0.3);
-          background: rgba(var(--accent-rgb), 0.05);
+        .post-row:hover .post-num {
           color: var(--accent-text);
         }
-        
-        .blog-illus.retrospective {
-          background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
+        .post-title {
+          font-size: 26px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          line-height: 1.2;
+          margin-bottom: 10px;
         }
-        .blog-illus.retrospective .retro-circle {
+        /* The whole row opens the post; share links sit above this */
+        .post-title :global(a)::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+        }
+        .post-excerpt {
+          font-size: 16px;
+          line-height: 1.6;
+          color: var(--text-secondary);
+          max-width: 720px;
+          margin-bottom: 14px;
+        }
+        .post-arrow {
+          display: grid;
+          place-items: center;
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          border: 2px dashed rgba(245, 158, 11, 0.3);
-        }
-        
-        .blog-illus.ux {
-          background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(0, 0, 0, 0) 100%);
-          padding: 20px;
-        }
-        .blog-illus.ux .wireframe-mock {
-          width: 100%;
-          height: 100%;
           border: 1px solid var(--border-color);
-          border-radius: 6px;
-          background: rgba(var(--fg-rgb), 0.01);
-          position: relative;
-        }
-        
-        /* Author line */
-        .post-author-line {
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          font-size: 12px;
           color: var(--text-muted);
-          margin-top: 14px;
-          border-top: 1px solid var(--border-color);
-          padding-top: 14px;
+          transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
-        .author-name {
-          color: var(--text-secondary);
-        }
-        
-        /* Share row */
-        .blog-share-row {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 11px;
-        }
-        .share-lbl {
-          color: var(--text-muted);
-          text-transform: uppercase;
-          font-weight: 600;
-          letter-spacing: 0.05em;
-        }
-        .share-link-btn {
-          color: var(--text-secondary);
-        }
-        .share-link-btn:hover {
-          color: var(--accent-blue-light);
-        }
-        .share-divider {
-          color: var(--text-muted);
+        .post-row:hover .post-arrow {
+          transform: rotate(45deg);
+          color: var(--accent-ink);
+          background: var(--accent);
+          border-color: var(--accent);
         }
 
-        .medium-badge-wrapper {
-          display: flex;
-          justify-content: center;
+        @keyframes row-in {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
         }
-        .medium-badge-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          font-size: 12px;
-          font-weight: 600;
-          font-family: var(--font-headings);
-          padding: 8px 16px;
-          border-radius: 20px;
-          color: var(--text-secondary);
-          border: 1px solid var(--border-color);
-          background: rgba(var(--fg-rgb), 0.02);
-          transition: all 0.25s ease;
-          text-decoration: none;
+        @media (prefers-reduced-motion: reduce) {
+          .post-row {
+            animation: none;
+          }
+          .featured-bar {
+            transform: scaleY(1);
+            transition: none;
+          }
+          .post-row:hover .post-arrow {
+            transform: none;
+          }
         }
-        .medium-badge-btn:hover {
-          color: var(--text-primary);
-          border-color: var(--accent-blue-border);
-          background: rgba(var(--accent-rgb), 0.05);
-          box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.15);
-          transform: translateY(-1px);
-        }
-
-        @media (max-width: 768px) {
-          .blog-card-grid {
+        @media (max-width: 1024px) {
+          .featured {
             grid-template-columns: 1fr;
-            gap: 20px;
+            gap: 32px;
           }
-          .featured-grid {
-            grid-template-columns: 1fr !important;
+          .featured-art {
+            height: 200px;
           }
-          .blog-illustration-box {
-            width: 100%;
-            height: 120px;
+        }
+        @media (max-width: 768px) {
+          .block {
+            padding-top: 80px;
           }
-          .featured-illus-box {
-            width: 100% !important;
-            height: 140px !important;
-          }
-          .blog-post-card {
+          .featured {
             padding: 24px;
           }
-          .blog-hero h1 {
-            font-size: 32px;
+          .featured-title {
+            font-size: 30px;
+          }
+          .post-row {
+            grid-template-columns: 1fr;
+            gap: 8px;
+            padding: 24px 4px;
+          }
+          .post-arrow {
+            display: none;
+          }
+          .post-title {
+            font-size: 22px;
           }
         }
       `}</style>
