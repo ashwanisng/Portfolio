@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import Link from "next/link";
 import { logFirebaseEvent } from "../../lib/firebase";
 import PageIntro from "../../components/PageIntro";
 import StatStrip from "../../components/StatStrip";
 import ClosingCta from "../../components/ClosingCta";
 import SplitWords from "../../components/SplitWords";
+import CountUp from "../../components/CountUp";
+import ResultValue from "../../components/ResultValue";
 import { 
   Cpu, 
   Activity, 
@@ -20,7 +22,6 @@ import {
   Smartphone,
   ExternalLink,
   Layers,
-  Award,
   Play
 } from "lucide-react";
 
@@ -320,7 +321,7 @@ shared/
             { value: 5, suffix: "+", label: "Apps shipped" },
             { value: 100000, suffix: "+", label: "Users reached" },
             { value: 99.5, suffix: "%", decimals: 1, label: "Crash-free rate" },
-            { value: 4.8, suffix: "★", decimals: 1, label: "Hudle on Google Play" },
+            { value: 4.8, suffix: "★", decimals: 1, label: "Hudle on Google Play", stars: true },
           ]}
         />
       </PageIntro>
@@ -342,7 +343,7 @@ shared/
                 className={`filter-chip ${activeFilter === f.key ? "active" : ""}`}
               >
                 {f.label}
-                <span className="filter-count">{countFor(f.key)}</span>
+                <span className="filter-count"><CountUp end={countFor(f.key)} duration={900} /></span>
               </button>
             ))}
           </div>
@@ -368,6 +369,7 @@ shared/
                       onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
                       onKeyDown={(e) => onProjectKey(e, idx)}
                       className={`proj-row ${isActive ? "active" : ""}`}
+                      style={{ "--i": idx } as CSSProperties}
                     >
                       <span className="proj-num">{String(idx + 1).padStart(2, "0")}</span>
                       <span className="proj-txt">
@@ -750,12 +752,9 @@ shared/
 
                     <div className="impact-grid m-t-20">
                       {activeProject.outcomes.map((o, oIdx) => (
-                        <div key={oIdx} className="impact-badge-card">
-                          <Award size={20} className="impact-icon" />
-                          <div className="impact-text-side">
-                            <span className="impact-num">{o}</span>
-                            <span className="impact-lbl">{("outcomeLabel" in activeProject && activeProject.outcomeLabel) || "After launch"}</span>
-                          </div>
+                        <div key={o} className="impact-badge-card" style={{ "--i": oIdx } as CSSProperties}>
+                          <span className="impact-lbl">{("outcomeLabel" in activeProject && activeProject.outcomeLabel) || "After launch"}</span>
+                          <ResultValue text={o} />
                         </div>
                       ))}
                     </div>
@@ -800,8 +799,8 @@ shared/
                 <h3>{cat.title}</h3>
                 <p className="radar-desc">{cat.desc}</p>
                 <div className="radar-skills-list">
-                  {cat.skills.map((skill) => (
-                    <span key={skill} className="radar-tag">{skill}</span>
+                  {cat.skills.map((skill, sIdx) => (
+                    <span key={skill} className="radar-tag" style={{ "--i": idx * 2 + sIdx } as CSSProperties}>{skill}</span>
                   ))}
                 </div>
               </div>
@@ -1269,28 +1268,30 @@ shared/
           gap: 16px;
         }
         .impact-badge-card {
-          padding: 22px;
+          position: relative;
+          padding: 22px 22px 24px;
           display: flex;
-          align-items: flex-start;
-          gap: 14px;
+          flex-direction: column;
+          gap: 18px;
           border: 1px solid var(--border-color);
           background: var(--bg-primary);
           border-radius: 16px;
+          overflow: hidden;
+          animation: impact-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: calc(var(--i) * 110ms);
         }
-        .impact-badge-card :global(.impact-icon) {
-          color: var(--accent-text);
-          flex-shrink: 0;
-        }
-        .impact-text-side {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-        }
-        .impact-num {
-          font-size: 17px;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-          color: var(--text-primary);
+        .impact-badge-card::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          height: 2px;
+          width: 100%;
+          background: var(--accent);
+          transform: scaleX(0);
+          transform-origin: left;
+          animation: impact-line 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          animation-delay: calc(var(--i) * 110ms + 200ms);
         }
         .impact-lbl {
           font-family: var(--font-mono);
@@ -1387,9 +1388,61 @@ shared/
           color: var(--text-primary);
         }
 
+        /* Motion: rows, results and tool tags come in one after another */
+        .workstation-grid.in-view .proj-row {
+          animation: row-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: calc(var(--i) * 60ms);
+        }
+        .radar-tag {
+          opacity: 0;
+          transform: translateY(6px);
+          transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, color 0.2s ease;
+          transition-delay: calc(var(--i) * 50ms + 250ms);
+        }
+        .radar-card.in-view .radar-tag {
+          opacity: 1;
+          transform: none;
+        }
+        .radar-card:hover .radar-tag {
+          transition-delay: 0s;
+        }
+        @keyframes row-in {
+          from {
+            opacity: 0;
+            transform: translateX(-14px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes impact-in {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes impact-line {
+          to {
+            transform: scaleX(0.35);
+          }
+        }
+
         @media (prefers-reduced-motion: reduce) {
-          .console-body {
+          .console-body,
+          .impact-badge-card,
+          .impact-badge-card::after,
+          .workstation-grid.in-view .proj-row {
             animation: none;
+          }
+          .radar-tag {
+            opacity: 1;
+            transform: none;
+            transition: none;
           }
           .proj-row.active .proj-title,
           .spec-split-card:hover,
