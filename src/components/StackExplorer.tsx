@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { StackGroup } from "../content/stack";
 import { ARC_R, C, CORE_R, OUTER_R, RINGS, arcPath, layoutRadar, polar, wedgePath } from "../lib/radar";
 
@@ -29,6 +29,27 @@ export default function StackExplorer({ groups }: Props) {
     if (!next) return;
     setGroupId(id);
     setToolName(firstTool ?? next.tools[0].name);
+  };
+
+  // With a mouse, pointing at an area (a tab or a slice of the radar) is enough to show it.
+  // A short pause before switching keeps the panel from flickering while the cursor passes
+  // over other areas on its way somewhere. Touch and keyboard still switch on tap and focus.
+  const hoverTimer = useRef<number | undefined>(undefined);
+  const groupIdRef = useRef(groupId);
+  groupIdRef.current = groupId;
+  const previewGroup = (id: string | null, delay = 90) => {
+    window.clearTimeout(hoverTimer.current);
+    if (!id || id === groupIdRef.current) return;
+    hoverTimer.current = window.setTimeout(() => {
+      if (id !== groupIdRef.current) selectGroup(id);
+    }, delay);
+  };
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  const pointTool = (gid: string, name: string) => {
+    window.clearTimeout(hoverTimer.current);
+    if (gid === groupIdRef.current) setToolName(name);
+    else selectGroup(gid, name);
   };
 
   const activeDot = sectors.find((s) => s.group.id === group.id)?.dots.find((d) => d.tool.name === tool.name);
@@ -71,14 +92,31 @@ export default function StackExplorer({ groups }: Props) {
       beam.style.opacity = inside && dist > CORE_R ? "1" : "0";
     }
     const over = inside && dist > CORE_R ? sectors.find((s) => deg >= s.from && deg < s.to)?.group.id ?? null : null;
-    if (over !== hoverId) setHoverId(over);
+    if (over !== hoverId) {
+      setHoverId(over);
+      previewGroup(over, 140);
+    }
   };
 
   const onPointerLeave = () => {
     cardRef.current?.style.setProperty("--tilt-x", "0deg");
     cardRef.current?.style.setProperty("--tilt-y", "0deg");
     if (beamRef.current) beamRef.current.style.opacity = "0";
+    window.clearTimeout(hoverTimer.current);
     setHoverId(null);
+  };
+
+  // Arrow keys move between the area tabs, as in any tab list.
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const i = groups.findIndex((g) => g.id === group.id);
+    let next = -1;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % groups.length;
+    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + groups.length) % groups.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = groups.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    document.getElementById(`stack-tab-${groups[next].id}`)?.focus();
   };
 
   const onDotKey = (e: KeyboardEvent<SVGGElement>, gid: string, name: string) => {
@@ -183,7 +221,7 @@ export default function StackExplorer({ groups }: Props) {
                   tabIndex={isGroup ? 0 : -1}
                   aria-label={`${d.tool.name}, used in ${d.tool.usedIn.length} of ${projectCount} projects`}
                   aria-pressed={isTool}
-                  onMouseEnter={() => isGroup && setToolName(d.tool.name)}
+                  onMouseEnter={() => pointTool(s.group.id, d.tool.name)}
                   onFocus={() => isGroup && setToolName(d.tool.name)}
                   onKeyDown={(e) => onDotKey(e, s.group.id, d.tool.name)}
                   onClick={() => selectGroup(s.group.id, d.tool.name)}
@@ -232,7 +270,12 @@ export default function StackExplorer({ groups }: Props) {
               aria-selected={g.id === group.id}
               aria-controls="stack-panel"
               className={`stack-tab ${g.id === group.id ? "active" : ""}`}
-              onClick={() => selectGroup(g.id)}
+              onClick={() => g.id !== group.id && selectGroup(g.id)}
+              onPointerEnter={(e) => e.pointerType === "mouse" && previewGroup(g.id)}
+              onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
+              onFocus={() => g.id !== group.id && selectGroup(g.id)}
+              tabIndex={g.id === group.id ? 0 : -1}
+              onKeyDown={onTabKey}
             >
               <span className="stack-tab-dot" aria-hidden="true" />
               <span className="stack-tab-name">{g.label}</span>
