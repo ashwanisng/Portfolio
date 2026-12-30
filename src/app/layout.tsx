@@ -38,11 +38,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Ashwani Singh | Freelance Flutter Developer",
+    default: "Ashwani Singh | Flutter Developer Who Ships AI Features",
     template: "%s | Ashwani Singh",
   },
   description:
-    "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
+    "Senior Flutter developer in India. I build and fix iPhone and Android apps, add AI features like drafted replies and summaries, and set up payments.",
   metadataBase: new URL(BASE_URL),
   manifest: "/manifest.json",
   keywords: [
@@ -55,6 +55,8 @@ export const metadata: Metadata = {
     "freelance Flutter developer",
     "mobile product engineer",
     "AI mobile app developer",
+    "Flutter AI integration",
+    "LLM features in mobile apps",
   ],
   authors: [{ name: "Ashwani Kumar Singh", url: BASE_URL }],
   creator: "Ashwani Kumar Singh",
@@ -67,9 +69,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Ashwani Singh | Freelance Flutter Developer",
+    title: "Ashwani Singh | Flutter Developer Who Ships AI Features",
     description:
-      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
+      "Senior Flutter developer in India. I build and fix iPhone and Android apps, add AI features like drafted replies and summaries, and set up payments.",
     url: BASE_URL,
     siteName: "Ashwani Singh",
     locale: "en_US",
@@ -85,9 +87,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Singh | Freelance Flutter Developer",
+    title: "Ashwani Singh | Flutter Developer Who Ships AI Features",
     description:
-      "Senior Flutter developer from India. I fix app crashes and bugs, add payments, speed up slow apps and build new iPhone and Android apps, at fixed prices.",
+      "Senior Flutter developer in India. I build and fix iPhone and Android apps, add AI features like drafted replies and summaries, and set up payments.",
     images: ["/og-image.png"],
     creator: "@ashwanisng",
   },
@@ -131,6 +133,9 @@ export default function RootLayout({
       "Mobile App Development",
       "Cross-Platform Development",
       "AI Integration",
+      "LLM APIs",
+      "Claude API",
+      "Gemini API",
     ],
     worksFor: {
       "@type": "Organization",

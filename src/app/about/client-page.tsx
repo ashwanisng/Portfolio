@@ -72,10 +72,10 @@ export default function ClientAboutPage() {
             <span className="section-tag">MY STORY</span>
             <h1>Who I am & What drives me</h1>
             <p className="large-lead">
-              I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, and the servers behind them.
+              I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, the servers behind them, and the <strong className="text-white">AI features</strong> inside them.
             </p>
             <p>
-              I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last five years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong>, integrated complex AI capabilities, and streamlined release cycles.
+              I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last five years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong> and streamlined release cycles. On my own time I build AI products: <Link href="/projects/closepitch" className="text-white">ClosePitch</Link>, a sales assistant that drafts follow-ups and gives feedback on sales calls with Claude and Gemini, and <a href="https://pub.dev/packages/flutter_doctor_ai" target="_blank" rel="noopener noreferrer" className="text-white">flutter_doctor_ai</a>, an open-source tool that finds problems in Flutter code and asks an AI model for the fix.
             </p>
             <p>
               Startups enjoy working with me because I communicate clearly, work independently, and prioritize <strong className="text-white">modular, maintainable architectures</strong> over quick hacks. I believe that performance is a feature, and code should be documented and tested.
