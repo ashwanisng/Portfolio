@@ -282,6 +282,16 @@ test.describe("projects page", () => {
     await expect(items.nth(1)).toHaveAttribute("aria-selected", "true");
     await expect(items.nth(1)).toBeFocused();
   });
+
+  test("results count up to the real figures", async ({ page }) => {
+    await page.goto("/projects");
+    await page.locator(".proj-row", { hasText: "Hudle" }).click();
+    await page.getByRole("button", { name: "Results" }).click();
+    const cards = page.locator(".impact-badge-card");
+    await expect(cards).toHaveCount(3);
+    await expect(cards.first()).toContainText("+30%");
+    await expect(cards.nth(1)).toContainText("40%");
+  });
 });
 
 test("booking bar slides up after the hero with call, WhatsApp and email", async ({ page }) => {
