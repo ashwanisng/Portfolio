@@ -247,9 +247,14 @@ test.describe("projects page", () => {
   });
 });
 
-test("WhatsApp quick-chat button is labelled and points to WhatsApp", async ({ page }) => {
+test("booking bar slides up after the hero with call, WhatsApp and email", async ({ page }) => {
   await page.goto("/");
-  const chat = page.getByRole("link", { name: "Chat on WhatsApp" });
+  const bar = page.getByRole("complementary", { name: "Get in touch" });
+  await expect(bar).not.toHaveClass(/shown/);
+  await page.mouse.wheel(0, 1400);
+  await expect(bar).toHaveClass(/shown/);
+  await expect(bar.getByRole("link", { name: /Book a free call/ })).toHaveAttribute("href", /calendly\.com/);
+  const chat = bar.getByRole("link", { name: "Chat on WhatsApp" });
   await expect(chat).toBeVisible();
   await expect(chat).toHaveAttribute("href", /wa\.me|whatsapp\.com/);
   await expect(chat).toHaveAttribute("target", "_blank");
