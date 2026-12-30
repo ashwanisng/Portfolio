@@ -555,7 +555,7 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
               </h2>
             </div>
             <p className="section-aside">
-              No made-up skill scores. Pick a tool to see the projects where I used it.
+              No made-up skill scores: the closer a tool sits to the core, the more of my projects used it. Pick one to see where.
             </p>
           </div>
           <div className="reveal-on-scroll">

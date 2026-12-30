@@ -1,6 +1,7 @@
 // The tools behind the work, grouped by what they're for.
 // `usedIn` names only projects where the case studies or career history mention the tool.
-export type StackTool = { name: string; usedIn: string[] };
+// `short` is an optional shorter name for tight spots like the radar.
+export type StackTool = { name: string; short?: string; usedIn: string[] };
 export type StackGroup = { id: string; label: string; blurb: string; tools: StackTool[] };
 
 export const stack: StackGroup[] = [
@@ -22,7 +23,7 @@ export const stack: StackGroup[] = [
     blurb: "Structure that keeps a growing app fast to change and easy to test.",
     tools: [
       { name: "BLoC & Cubit", usedIn: ["Right Hands", "Hudle", "SOCTR"] },
-      { name: "Clean Architecture", usedIn: ["Right Hands", "SOCTR", "Squareboat"] },
+      { name: "Clean Architecture", short: "Clean Arch.", usedIn: ["Right Hands", "SOCTR", "Squareboat"] },
       { name: "Isolates", usedIn: ["SOCTR"] },
       { name: "GetX", usedIn: ["Squareboat"] }
     ]
