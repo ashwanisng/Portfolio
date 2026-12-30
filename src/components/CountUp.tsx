@@ -28,7 +28,8 @@ export default function CountUp({ end, suffix = "", duration = 1600 }: CountUpPr
         observer.disconnect();
         const start = performance.now();
         const tick = (now: number) => {
-          const progress = Math.min((now - start) / duration, 1);
+          // The first frame's timestamp can be a little before start, which would count below zero.
+          const progress = Math.min(Math.max((now - start) / duration, 0), 1);
           const eased = 1 - Math.pow(1 - progress, 3);
           el.textContent = `${format(Math.round(end * eased))}${suffix}`;
           if (progress < 1) frame = requestAnimationFrame(tick);
