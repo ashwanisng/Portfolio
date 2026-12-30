@@ -342,7 +342,7 @@ export default function GitHubActivity({ activity }: Props) {
           100% {
             opacity: 0;
             left: 100%;
-            transform: translateX(0);
+            transform: translateX(-100%);
           }
         }
         .gh-legend {
