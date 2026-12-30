@@ -65,6 +65,10 @@ export default function PageIntro({ tag, title, lede, actions, children }: Props
           color: var(--text-secondary);
           max-width: 620px;
         }
+        .page-intro-lede :global(strong) {
+          color: var(--text-primary);
+          font-weight: 600;
+        }
         .page-intro-actions {
           display: flex;
           flex-wrap: wrap;

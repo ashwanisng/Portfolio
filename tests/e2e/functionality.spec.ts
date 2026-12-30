@@ -330,3 +330,11 @@ test.describe("services page", () => {
     await expect(q).toHaveAttribute("aria-expanded", "false");
   });
 });
+
+test("about page shows the profile card and the full timeline", async ({ page }) => {
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Who I am");
+  await expect(page.getByRole("complementary", { name: "Profile" })).toContainText("Ashwani Kumar Singh");
+  await expect(page.locator(".timeline-item")).toHaveCount(8);
+  await expect(page.locator(".timeline-item").last()).toContainText("B.Tech");
+});

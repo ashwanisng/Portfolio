@@ -58,7 +58,20 @@ export default function ClientServicesPage() {
   const panelRef = useRef<HTMLDivElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
 
+  const railRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
+
+  // On phones the services are a row you swipe; keep the picked one in view
+  useEffect(() => {
+    const rail = railRef.current;
+    const row = tabRefs.current[activeIdx];
+    if (!rail || !row || rail.scrollWidth <= rail.clientWidth) return;
+    // The rail is positioned, so offsetLeft is measured from its own left edge
+    const left = row.offsetLeft - 16;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    rail.scrollTo({ left: Math.max(left, 0), behavior: smooth ? "smooth" : "auto" });
+  }, [activeIdx]);
 
   const checkupPrice = availability.checkupPriceIndia
     ? `${availability.checkupPriceIntl} (${availability.checkupPriceIndia} in India)`
@@ -303,7 +316,7 @@ export default function ClientServicesPage() {
     }
   ];
 
-  const slug = (text: string) => text.toLowerCase().replace(/ /g, "-");
+  const slug = (text: string) => encodeURIComponent(text.toLowerCase().replace(/ /g, "-"));
 
   const bookingHref = availability.bookingUrl || "/contact";
   const bookingLabel = availability.bookingUrl ? "Book a free call" : "Tell me about your app";
@@ -364,7 +377,7 @@ export default function ClientServicesPage() {
           </div>
 
           <div className="svc-board">
-            <div className="svc-rail" role="tablist" aria-label="Services" aria-orientation="vertical">
+            <div ref={railRef} className="svc-rail" role="tablist" aria-label="Services" aria-orientation="vertical">
               {serviceOfferings.map((service, idx) => {
                 const on = activeIdx === idx;
                 return (
@@ -1406,7 +1419,8 @@ export default function ClientServicesPage() {
             grid-template-columns: 1fr;
           }
           .svc-rail {
-            position: static;
+            position: relative;
+            top: 0;
             flex-direction: row;
             overflow-x: auto;
             gap: 10px;
