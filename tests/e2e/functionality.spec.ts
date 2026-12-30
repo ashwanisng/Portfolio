@@ -80,6 +80,24 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".stack-used")).toContainText("flutter_doctor_ai");
   });
 
+  test("services: picking a service shows it in the panel", async ({ page }) => {
+    await page.goto("/");
+    const tab = page.getByRole("tab", { name: /Payments & checkout/ });
+    await tab.click();
+    await expect(tab).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#svc-panel h3")).toHaveText("Payments & checkout");
+    await tab.press("ArrowDown");
+    await expect(page.locator("#svc-panel h3")).toHaveText("Live data & trading screens");
+  });
+
+  test("clients: a region filter dims the other clients", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: /^US/ }).click();
+    await expect(page.locator(".client-cell.dim")).toHaveCount(7);
+    await page.getByRole("button", { name: /^All clients/ }).click();
+    await expect(page.locator(".client-cell.dim")).toHaveCount(0);
+  });
+
   test("Medium posts show as cards that open on medium.com", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator(".medium-card");

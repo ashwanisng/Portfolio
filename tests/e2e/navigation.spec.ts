@@ -135,9 +135,9 @@ test.describe("homepage CTAs", () => {
   test("client tiles and work rows link to the right places", async ({ page }) => {
     const expected: Record<string, RegExp> = {
       "HDFC Securities": /^\/experience$/,
-      "Right Hands": /apps\.apple\.com\/.*id1641289996/,
+      "Right Hands": /^\/projects$/,
       SOCTR: /apps\.apple\.com\/.*id6479616881/,
-      Hudle: /apps\.apple\.com\/.*id1398246473/,
+      Hudle: /play\.google\.com\/.*com\.hudle\.consumer\.app/,
       "Mr. Milkman by Ever.Ag": /^\/projects$/,
       Squareboat: /^\/experience$/,
       goSTOPS: /apps\.apple\.com\/.*id1538056051/,

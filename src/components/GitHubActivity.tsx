@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { GitHubActivity as Activity } from "../lib/github";
 
 type Props = { activity: Activity };
@@ -29,10 +29,71 @@ function streaks(days: Activity["days"]) {
   return { longest, current };
 }
 
+// Watches one element and reports once it is well inside the screen, so an animation starts
+// where people can see it rather than while it is still below the fold.
+function useOnScreen<T extends Element>(threshold = 0.35) {
+  const ref = useRef<T>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOn(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setOn(true);
+          observer.disconnect();
+        }
+      },
+      { threshold }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+  return [ref, on] as const;
+}
+
+// Counts from 0 to the real number once `run` turns true. Until then, and for crawlers or
+// people who turn motion off, it shows the real number.
+function Ticker({ value, run, delay = 0 }: { value: number; run: boolean; delay?: number }) {
+  const [shown, setShown] = useState(value);
+  const started = useRef(false);
+  useEffect(() => {
+    if (!run || started.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    started.current = true;
+    let frame = 0;
+    let begin = 0;
+    const duration = 1400;
+    setShown(0);
+    const tick = (now: number) => {
+      if (!begin) begin = now + delay;
+      const p = Math.min(Math.max((now - begin) / duration, 0), 1);
+      setShown(Math.round(value * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [run, value, delay]);
+  return (
+    <>
+      <span aria-hidden="true">{shown.toLocaleString("en-US")}</span>
+      <span className="sr-only">{value.toLocaleString("en-US")}</span>
+    </>
+  );
+}
+
 // A year of public GitHub activity, read on the server once a day.
-// The grid fills in column by column when the section scrolls into view.
+// The numbers count up, the grid fills in week by week and the month bars grow, each
+// when it is on screen.
 export default function GitHubActivity({ activity }: Props) {
   const { days } = activity;
+  const [statsRef, statsOn] = useOnScreen<HTMLDListElement>(0.5);
+  const [graphRef, graphOn] = useOnScreen<HTMLDivElement>(0.35);
+  const [barsRef, barsOn] = useOnScreen<HTMLDivElement>(0.4);
 
   // Pad the first week so every column starts on Sunday, like GitHub's own graph
   const firstDow = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
@@ -50,24 +111,26 @@ export default function GitHubActivity({ activity }: Props) {
   const activeDays = days.filter((d) => d.count > 0 || d.level > 0).length;
 
   const stats = [
-    { value: activity.total.toLocaleString("en-US"), label: "contributions in the last year" },
-    { value: activeDays.toLocaleString("en-US"), label: "days with commits" },
-    { value: `${longest}`, label: longest === 1 ? "day longest streak" : "days longest streak" },
-    ...(activity.publicRepos !== undefined ? [{ value: `${activity.publicRepos}`, label: "public repositories" }] : [])
+    { value: activity.total, label: "contributions in the last year" },
+    { value: activeDays, label: "days with commits" },
+    { value: longest, label: longest === 1 ? "day longest streak" : "days longest streak" },
+    ...(activity.publicRepos !== undefined ? [{ value: activity.publicRepos, label: "public repositories" }] : [])
   ];
 
   return (
     <div className="gh">
-      <dl className="gh-stats">
-        {stats.map((s) => (
-          <div key={s.label}>
+      <dl ref={statsRef} className={`gh-stats ${statsOn ? "on" : ""}`}>
+        {stats.map((s, i) => (
+          <div key={s.label} style={{ "--i": i } as CSSProperties}>
             <dt>{s.label}</dt>
-            <dd>{s.value}</dd>
+            <dd>
+              <Ticker value={s.value} run={statsOn} delay={i * 120} />
+            </dd>
           </div>
         ))}
       </dl>
 
-      <div className="gh-graph-card">
+      <div ref={graphRef} className={`gh-graph-card ${graphOn ? "on" : ""}`}>
         <div className="gh-graph-head">
           <span className="gh-live">
             <span className="live-dot" />
@@ -78,6 +141,7 @@ export default function GitHubActivity({ activity }: Props) {
 
         <div className="gh-graph-scroll" tabIndex={0} aria-label="Contribution graph for the last year">
           <div className="gh-graph" style={{ "--weeks": weeks } as CSSProperties} role="img" aria-label={`${activity.total} contributions in the last year`}>
+            <span className="gh-sweep" aria-hidden="true" />
             {cells.map((d, i) =>
               d ? (
                 <span
@@ -103,7 +167,7 @@ export default function GitHubActivity({ activity }: Props) {
       </div>
 
       {hasCounts && (
-        <div className="gh-months">
+        <div ref={barsRef} className={`gh-months ${barsOn ? "on" : ""}`}>
           <div className="gh-months-head">
             <span>Contributions by month</span>
             <span>
@@ -115,6 +179,9 @@ export default function GitHubActivity({ activity }: Props) {
               <li key={key} title={`${n} contributions`}>
                 <span className="gh-bar-track">
                   <span className="gh-bar" style={{ "--h": n / peak, "--i": i } as CSSProperties} />
+                  <span className="gh-bar-value" style={{ "--h": n / peak, "--i": i } as CSSProperties}>
+                    {n > 0 ? n : ""}
+                  </span>
                 </span>
                 <span className="gh-bar-label">{MONTHS[Number(key.slice(5, 7)) - 1]}</span>
               </li>
@@ -144,11 +211,30 @@ export default function GitHubActivity({ activity }: Props) {
           background: var(--border-color);
         }
         .gh-stats div {
+          position: relative;
           display: flex;
           flex-direction: column-reverse;
           gap: 4px;
           padding: 20px 22px;
           background: var(--bg-secondary);
+          overflow: hidden;
+        }
+        /* A thin accent line runs under each number as it counts */
+        .gh-stats div::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          height: 2px;
+          width: 100%;
+          background: linear-gradient(90deg, var(--accent), transparent);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i, 0) * 120ms);
+        }
+        .gh-stats.on div::after {
+          transform: scaleX(1);
         }
         .gh-stats dd {
           font-size: 30px;
@@ -195,6 +281,7 @@ export default function GitHubActivity({ activity }: Props) {
           padding-bottom: 6px;
         }
         .gh-graph {
+          position: relative;
           display: grid;
           grid-template-rows: repeat(7, 1fr);
           grid-auto-flow: column;
@@ -216,13 +303,47 @@ export default function GitHubActivity({ activity }: Props) {
         .gh-cell.l4 { background: var(--accent); }
         .gh-graph .gh-cell {
           opacity: 0;
-          transform: scale(0.4);
-          transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-          transition-delay: calc(var(--col, 0) * 14ms);
+          transform: scale(0.3);
+          transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+          transition-delay: calc(var(--col, 0) * 22ms);
         }
-        :global(.in-view) .gh-graph .gh-cell {
+        .gh-graph-card.on .gh-graph .gh-cell {
           opacity: 1;
           transform: none;
+        }
+        /* A bright band sweeps across the year as the weeks fill in */
+        .gh-sweep {
+          position: absolute;
+          top: -4px;
+          bottom: -4px;
+          left: 0;
+          width: 56px;
+          pointer-events: none;
+          background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.35), transparent);
+          opacity: 0;
+          transform: translateX(-60px);
+          z-index: 1;
+        }
+        .gh-graph-card.on .gh-sweep {
+          animation: ghSweep 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes ghSweep {
+          0% {
+            opacity: 0;
+            left: 0;
+            transform: translateX(-60px);
+          }
+          10% {
+            opacity: 1;
+          }
+          90% {
+            opacity: 1;
+          }
+          100% {
+            opacity: 0;
+            left: 100%;
+            transform: translateX(0);
+          }
         }
         .gh-legend {
           display: flex;
@@ -256,10 +377,30 @@ export default function GitHubActivity({ activity }: Props) {
           gap: 8px;
         }
         .gh-bar-track {
+          position: relative;
           display: flex;
           align-items: flex-end;
           width: 100%;
           height: 96px;
+        }
+        .gh-bar-value {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: calc(var(--h, 0) * 100% + 4px);
+          text-align: center;
+          font-family: var(--font-mono);
+          font-size: 10px;
+          color: var(--text-muted);
+          opacity: 0;
+          transition: opacity 0.4s ease;
+          transition-delay: calc(var(--i) * 45ms + 0.9s);
+        }
+        .gh-bars li:hover .gh-bar-value {
+          color: var(--accent-text);
+        }
+        .gh-months.on .gh-bar-value {
+          opacity: 1;
         }
         .gh-bar {
           width: 100%;
@@ -272,8 +413,33 @@ export default function GitHubActivity({ activity }: Props) {
           transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
           transition-delay: calc(var(--i) * 45ms + 0.3s);
         }
-        :global(.in-view) .gh-bar {
+        .gh-months.on .gh-bar {
           transform: scaleY(1);
+        }
+        .gh-bars li:hover .gh-bar {
+          filter: brightness(1.15);
+        }
+        .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border: 0;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .gh-graph .gh-cell,
+          .gh-bar,
+          .gh-bar-value,
+          .gh-stats div::after {
+            transition: none;
+          }
+          .gh-sweep {
+            display: none;
+          }
         }
         .gh-bar-label {
           font-family: var(--font-mono);

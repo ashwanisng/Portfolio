@@ -16,6 +16,8 @@ import ExperienceTimeline from "../components/ExperienceTimeline";
 import StackExplorer from "../components/StackExplorer";
 import GitHubActivity from "../components/GitHubActivity";
 import MediumCards from "../components/MediumCards";
+import ClientWall from "../components/ClientWall";
+import ServiceExplorer from "../components/ServiceExplorer";
 import type { GitHubActivity as GitHubActivityData } from "../lib/github";
 import type { MediumPost } from "../lib/medium";
 
@@ -161,8 +163,7 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
     {
       title: "AI features in your app",
       desc: "Features your users will notice, like drafted replies, summaries and scores, built into your Flutter app. The AI runs through your server so your keys never ship in the app, each answer is checked before the app shows it, and a backup AI model takes over if the main one fails.",
-      meta: "Fixed price after a free call",
-      wide: true
+      meta: "Fixed price after a free call"
     },
     {
       title: "App check-up & crash fixes",
@@ -386,39 +387,8 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
             </p>
           </div>
 
-          <div className="client-wall reveal-on-scroll">
-            {clients.map((client) => {
-              const logo = client.useLogo ? logos[client.slug] : undefined;
-              const logoBg = "logoBg" in client ? client.logoBg : undefined;
-              const body = (
-                <>
-                  <span
-                    className={`client-mark ${logo ? "has-logo" : ""}`}
-                    style={logo && logoBg ? { background: logoBg } : undefined}
-                  >
-                    {logo ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={logo} alt="" />
-                    ) : (
-                      client.initials
-                    )}
-                  </span>
-                  <span className="client-name">{client.name}</span>
-                  <span className="client-work">{client.work}</span>
-                  <span className="client-meta">{client.meta}</span>
-                  <ArrowUpRight size={16} className="client-arrow" />
-                </>
-              );
-              return isExternal(client.href) ? (
-                <a key={client.slug} href={client.href} target="_blank" rel="noopener noreferrer" className="client-cell">
-                  {body}
-                </a>
-              ) : (
-                <Link key={client.slug} href={client.href} className="client-cell">
-                  {body}
-                </Link>
-              );
-            })}
+          <div className="reveal-on-scroll">
+            <ClientWall clients={clients} logos={logos} />
           </div>
         </div>
       </section>
@@ -518,26 +488,9 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
             </Link>
           </div>
 
-          <div className="offer-grid reveal-on-scroll">
-            {offerings.map((o, idx) => (
-              <div key={o.title} className={`offer-cell ${o.wide ? "offer-cell-wide" : ""}`}>
-                <span className="offer-num">{String(idx + 1).padStart(2, "0")}</span>
-                <h3>{o.title}</h3>
-                <p>{o.desc}</p>
-                <span className="offer-meta">{o.meta}</span>
-              </div>
-            ))}
+          <div className="reveal-on-scroll">
+            <ServiceExplorer offerings={offerings} steps={processSteps} bookingHref={bookingHref} bookingLabel={bookingLabel} />
           </div>
-
-          <ol className="process reveal-on-scroll">
-            {processSteps.map((p, idx) => (
-              <li key={p.title} className="process-step">
-                <span className="process-num">Step {idx + 1}</span>
-                <h4>{p.title}</h4>
-                <p>{p.desc}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -1001,91 +954,6 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
         .clients {
           padding: 112px 0 40px;
         }
-        .client-wall {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          border-top: 1px solid var(--border-color);
-          border-left: 1px solid var(--border-color);
-        }
-        .client-wall :global(.client-cell) {
-          position: relative;
-          display: grid;
-          grid-template-columns: auto 1fr;
-          grid-template-rows: auto auto auto;
-          column-gap: 16px;
-          align-items: center;
-          padding: 28px;
-          border-right: 1px solid var(--border-color);
-          border-bottom: 1px solid var(--border-color);
-          color: inherit;
-          transition: background var(--transition-normal);
-        }
-        .client-wall :global(.client-cell:hover) {
-          background: var(--bg-secondary);
-        }
-        .client-mark {
-          grid-row: 1 / span 3;
-          width: 44px;
-          height: 44px;
-          border-radius: 11px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: var(--font-mono);
-          font-size: 13px;
-          font-weight: 500;
-          color: var(--text-secondary);
-          border: 1px solid var(--border-hover);
-          background: var(--bg-tertiary);
-          overflow: hidden;
-        }
-        /* Logos are often wide wordmarks, so the plate grows sideways */
-        .client-mark.has-logo {
-          width: auto;
-          min-width: 44px;
-          max-width: 128px;
-          background: #fff;
-          border-color: transparent;
-          padding: 7px 10px;
-        }
-        .client-mark img {
-          display: block;
-          height: 100%;
-          width: auto;
-          max-width: 100%;
-          object-fit: contain;
-        }
-        .client-name {
-          font-size: 17px;
-          font-weight: 600;
-          letter-spacing: -0.02em;
-          color: var(--text-primary);
-        }
-        .client-work {
-          font-size: 14px;
-          color: var(--text-secondary);
-        }
-        .client-meta {
-          font-family: var(--font-mono);
-          font-size: 11px;
-          color: var(--text-muted);
-          margin-top: 4px;
-        }
-        .client-wall :global(.client-arrow) {
-          position: absolute;
-          top: 20px;
-          right: 20px;
-          color: var(--text-muted);
-          opacity: 0;
-          transform: translate(-4px, 4px);
-          transition: all var(--transition-normal);
-        }
-        .client-wall :global(.client-cell:hover .client-arrow) {
-          opacity: 1;
-          color: var(--accent-text);
-          transform: translate(0, 0);
-        }
-
         /* Work */
         .work {
           padding: 112px 0 40px;
@@ -1335,97 +1203,9 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
           border-color: var(--accent-line);
         }
 
-        /* Offerings + process */
+        /* Offerings */
         .offer {
           padding: 112px 0 40px;
-        }
-        .offer-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          border: 1px solid var(--border-color);
-          border-radius: 16px;
-          overflow: hidden;
-        }
-        .offer-cell {
-          display: flex;
-          flex-direction: column;
-          padding: 36px 32px;
-          border-left: 1px solid var(--border-color);
-          background: var(--bg-secondary);
-        }
-        /* The first cell spans the full row, so pairs start on the even cells. */
-        .offer-cell-wide {
-          grid-column: 1 / -1;
-          border-left: none;
-        }
-        .offer-cell:nth-child(even) {
-          border-left: none;
-        }
-        .offer-cell:nth-child(n + 2) {
-          border-top: 1px solid var(--border-color);
-        }
-        .offer-num {
-          font-family: var(--font-mono);
-          font-size: 12px;
-          color: var(--accent-text);
-          margin-bottom: 40px;
-        }
-        .offer-cell h3 {
-          font-size: 22px;
-          letter-spacing: -0.03em;
-          margin-bottom: 12px;
-        }
-        .offer-cell p {
-          font-size: 15px;
-          line-height: 1.65;
-          color: var(--text-secondary);
-          margin-bottom: 28px;
-        }
-        .offer-meta {
-          margin-top: auto;
-          font-family: var(--font-mono);
-          font-size: 12px;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.06em;
-        }
-        .process {
-          list-style: none;
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 24px;
-          margin-top: 64px;
-        }
-        .process-step {
-          padding-top: 20px;
-          border-top: 1px solid var(--border-hover);
-          position: relative;
-        }
-        .process-step::before {
-          content: "";
-          position: absolute;
-          top: -4px;
-          left: 0;
-          width: 7px;
-          height: 7px;
-          background: var(--accent);
-        }
-        .process-num {
-          font-family: var(--font-mono);
-          font-size: 11px;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
-        }
-        .process-step h4 {
-          font-size: 17px;
-          margin: 8px 0 6px;
-          letter-spacing: -0.02em;
-        }
-        .process-step p {
-          font-size: 14px;
-          color: var(--text-secondary);
-          line-height: 1.55;
         }
 
         /* Quotes */
@@ -1695,31 +1475,12 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
           .hero-title {
             font-size: 60px;
           }
-          .client-wall {
-            grid-template-columns: repeat(2, 1fr);
-          }
           .work-row {
             grid-template-columns: 56px 1fr;
           }
           .work-side {
             grid-column: 2;
             padding-top: 0;
-          }
-          .offer-grid {
-            grid-template-columns: 1fr;
-          }
-          .offer-cell,
-          .offer-cell:nth-child(odd),
-          .offer-cell:nth-child(even) {
-            border-left: none;
-            border-top: 1px solid var(--border-color);
-          }
-          .offer-cell:first-child {
-            border-top: none;
-          }
-          .process {
-            grid-template-columns: repeat(2, 1fr);
-            row-gap: 36px;
           }
           .faq-grid {
             grid-template-columns: 1fr;
@@ -1770,33 +1531,6 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
           .closing {
             padding-top: 80px;
           }
-          .client-wall {
-            grid-template-columns: repeat(2, 1fr);
-          }
-          .client-wall :global(.client-cell) {
-            grid-template-columns: 1fr;
-            align-content: start;
-            padding: 20px 16px;
-          }
-          .client-mark {
-            grid-row: auto;
-            width: 38px;
-            height: 38px;
-            margin-bottom: 14px;
-          }
-          .client-mark.has-logo {
-            justify-self: start;
-            max-width: 100%;
-          }
-          .client-name {
-            font-size: 15px;
-          }
-          .client-work {
-            font-size: 13px;
-          }
-          .client-wall :global(.client-arrow) {
-            display: none;
-          }
           .work-row {
             grid-template-columns: 1fr;
             gap: 14px;
@@ -1810,9 +1544,6 @@ export default function ClientHomePage({ logos, photo, doctorStats, github, medi
           }
           .work-title {
             font-size: 28px;
-          }
-          .process {
-            grid-template-columns: 1fr;
           }
           .closing-panel {
             padding: 44px 24px;
