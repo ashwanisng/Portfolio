@@ -342,7 +342,7 @@ export default function GitHubActivity({ activity }: Props) {
           100% {
             opacity: 0;
             left: 100%;
-            transform: translateX(0);
+            transform: translateX(-100%);
           }
         }
         .gh-legend {
@@ -419,7 +419,7 @@ export default function GitHubActivity({ activity }: Props) {
         .gh-bars li:hover .gh-bar {
           filter: brightness(1.15);
         }
-        .sr-only {
+        :global(.sr-only) {
           position: absolute;
           width: 1px;
           height: 1px;
