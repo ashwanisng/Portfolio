@@ -225,13 +225,13 @@ export default function ClientAboutPage() {
           font-weight: 700;
           margin-bottom: 24px;
           line-height: 1.2;
-          background: linear-gradient(to right, #ffffff, #94a3b8);
+          background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
         .large-lead {
           font-size: 18px;
-          color: #f1f5f9;
+          color: var(--text-primary);
           margin-bottom: 24px;
           line-height: 1.6;
         }
@@ -254,15 +254,15 @@ export default function ClientAboutPage() {
           margin-top: 48px;
         }
         .principle-card {
-          background: rgba(255, 255, 255, 0.01);
-          border: 1px solid rgba(255, 255, 255, 0.03);
+          background: rgba(var(--fg-rgb), 0.01);
+          border: 1px solid rgba(var(--fg-rgb), 0.03);
           border-radius: 12px;
           padding: 20px;
           transition: var(--transition-fast);
         }
         .principle-card:hover {
-          background: rgba(255, 255, 255, 0.03);
-          border-color: rgba(255, 255, 255, 0.07);
+          background: rgba(var(--fg-rgb), 0.03);
+          border-color: rgba(var(--fg-rgb), 0.07);
           transform: translateY(-2px);
         }
         .principle-card .p-icon {
@@ -299,7 +299,7 @@ export default function ClientAboutPage() {
           position: absolute;
           width: 260px;
           height: 260px;
-          background: radial-gradient(circle, rgba(198, 242, 94, 0.15) 0%, rgba(198, 242, 94, 0.04) 60%, rgba(0,0,0,0) 80%);
+          background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, rgba(var(--accent-rgb), 0.04) 60%, rgba(0,0,0,0) 80%);
           filter: blur(30px);
         }
         .profile-badge-card {
@@ -308,9 +308,9 @@ export default function ClientAboutPage() {
           padding: 36px 24px;
           text-align: center;
           z-index: 2;
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           backdrop-filter: blur(12px);
-          border: 1px solid rgba(255, 255, 255, 0.05);
+          border: 1px solid rgba(var(--fg-rgb), 0.05);
           box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
           border-radius: 16px;
         }
@@ -318,8 +318,8 @@ export default function ClientAboutPage() {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(16, 185, 129, 0.06);
-          border: 1px solid rgba(16, 185, 129, 0.15);
+          background: rgba(var(--accent-rgb), 0.06);
+          border: 1px solid rgba(var(--accent-rgb), 0.15);
           padding: 6px 14px;
           border-radius: 20px;
           margin-bottom: 24px;
@@ -333,13 +333,13 @@ export default function ClientAboutPage() {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #10b981;
-          box-shadow: 0 0 8px #10b981;
+          background: var(--accent);
+          box-shadow: 0 0 8px var(--accent);
         }
         .status-text {
           font-size: 10px;
           font-weight: 700;
-          color: #10b981;
+          color: var(--accent-text);
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
@@ -348,7 +348,7 @@ export default function ClientAboutPage() {
           width: 72px;
           height: 72px;
           border-radius: 50%;
-          background: linear-gradient(135deg, #c6f25e, #c6f25e);
+          background: var(--accent);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -357,8 +357,8 @@ export default function ClientAboutPage() {
           font-size: 24px;
           color: var(--text-primary);
           margin: 0 auto 16px;
-          border: 2px solid rgba(255, 255, 255, 0.1);
-          box-shadow: 0 0 20px rgba(198, 242, 94, 0.3);
+          border: 2px solid rgba(var(--fg-rgb), 0.1);
+          box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
         }
         .profile-badge-card h3 {
           font-size: 18px;
@@ -438,7 +438,7 @@ export default function ClientAboutPage() {
           background: linear-gradient(to bottom, 
             var(--accent-blue) 0%, 
             var(--accent-purple) 50%, 
-            rgba(255, 255, 255, 0.05) 100%
+            rgba(var(--fg-rgb), 0.05) 100%
           );
         }
         .timeline-node {
@@ -462,18 +462,18 @@ export default function ClientAboutPage() {
           width: 36px;
           height: 36px;
           border-radius: 50%;
-          background: #0b0f19;
+          background: var(--bg-tertiary);
           border: 2px solid var(--accent-blue-border);
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 0 15px rgba(198, 242, 94, 0.2);
+          box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
           transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
         .timeline-node:hover .marker-icon-wrapper {
           transform: scale(1.15);
           border-color: var(--accent-blue);
-          box-shadow: 0 0 20px rgba(198, 242, 94, 0.4);
+          box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.4);
         }
         .timeline-body-wrapper {
           position: relative;
@@ -481,8 +481,8 @@ export default function ClientAboutPage() {
         .timeline-card {
           padding: 28px 32px;
           border-radius: 16px;
-          background: rgba(255, 255, 255, 0.01);
-          border: 1px solid rgba(255, 255, 255, 0.03);
+          background: rgba(var(--fg-rgb), 0.01);
+          border: 1px solid rgba(var(--fg-rgb), 0.03);
           transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
                       border-color 0.3s ease, 
                       background-color 0.3s ease,
@@ -490,8 +490,8 @@ export default function ClientAboutPage() {
         }
         .timeline-card:hover {
           transform: translateX(8px);
-          background: rgba(255, 255, 255, 0.02);
-          border-color: rgba(198, 242, 94, 0.15);
+          background: rgba(var(--fg-rgb), 0.02);
+          border-color: rgba(var(--accent-rgb), 0.15);
           box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
         }
         .timeline-card-header {
@@ -505,8 +505,8 @@ export default function ClientAboutPage() {
           font-size: 11px;
           font-weight: 700;
           color: var(--accent-blue-light);
-          background: rgba(198, 242, 94, 0.08);
-          border: 1px solid rgba(198, 242, 94, 0.15);
+          background: rgba(var(--accent-rgb), 0.08);
+          border: 1px solid rgba(var(--accent-rgb), 0.15);
           padding: 4px 10px;
           border-radius: 12px;
           text-transform: uppercase;

@@ -104,3 +104,41 @@ for (const route of ROUTES) {
     });
   });
 }
+
+// The light theme is opt-in from the header switch and remembered in localStorage.
+test.describe("light theme", () => {
+  test("the header switch turns it on, it survives a reload, and text stays readable", async ({ page }) => {
+    await page.setViewportSize(DESKTOP);
+    await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme", "light");
+
+    await page.getByRole("button", { name: "Switch to light theme" }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await revealAll(page);
+
+    const s = await page.evaluate(() => ({
+      bg: getComputedStyle(document.body).backgroundColor,
+      btn: Array.from(document.querySelectorAll<HTMLElement>(".btn-primary")).map((el) => {
+        const c = getComputedStyle(el);
+        return { bg: c.backgroundColor, color: c.color };
+      }),
+      text: Array.from(document.querySelectorAll<HTMLElement>("main p, main li, main h1, main h2, main h3"))
+        .filter((el) => el.textContent?.trim() && getComputedStyle(el).visibility !== "hidden")
+        .map((el) => ({ text: el.textContent!.trim().slice(0, 40), color: getComputedStyle(el).color })),
+    }));
+
+    expect(s.bg).toBe("rgb(250, 250, 248)");
+    for (const b of s.btn) {
+      expect(b.bg).toBe(ACCENT);
+      expect(contrastRatio(b.color, b.bg)).toBeGreaterThanOrEqual(4.5);
+    }
+    const failing = s.text.filter((t) => contrastRatio(t.color, "rgb(255, 255, 255)") < 4.5).map((t) => `"${t.text}" (${t.color})`);
+    expect(failing.slice(0, 10), "text below 4.5:1 contrast on white").toEqual([]);
+
+    await page.getByRole("button", { name: "Switch to dark theme" }).click();
+    await expect(page.locator("html")).not.toHaveAttribute("data-theme", "light");
+  });
+});

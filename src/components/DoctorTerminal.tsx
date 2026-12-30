@@ -88,7 +88,16 @@ export default function DoctorTerminal() {
       </pre>
 
       <style jsx>{`
+        /* A terminal stays dark in both themes, so it pins the dark palette for itself. */
         .terminal {
+          --text-primary: #ededef;
+          --text-secondary: #a1a1aa;
+          --text-muted: #83838c;
+          --bg-tertiary: #17171b;
+          --border-color: rgba(255, 255, 255, 0.08);
+          --border-hover: rgba(255, 255, 255, 0.16);
+          --accent-text: #c6f25e;
+          --fg-rgb: 255, 255, 255;
           background: #0c0c0e;
           border: 1px solid var(--border-hover);
           border-radius: 14px;
@@ -107,7 +116,7 @@ export default function DoctorTerminal() {
           width: 10px;
           height: 10px;
           border-radius: 50%;
-          background: rgba(255, 255, 255, 0.14);
+          background: rgba(var(--fg-rgb), 0.14);
         }
         .terminal-title {
           margin-left: 10px;
@@ -133,11 +142,11 @@ export default function DoctorTerminal() {
           overflow-x: auto;
           white-space: pre;
         }
-        .line.cmd { color: var(--accent); }
+        .line.cmd { color: var(--accent-text); }
         .line.head { color: var(--text-primary); font-weight: 500; }
         .line.muted { color: var(--text-muted); }
         .line.warn { color: #fbbf24; }
-        .line.good { color: var(--accent); font-weight: 500; }
+        .line.good { color: var(--accent-text); font-weight: 500; }
 
         @media (max-width: 480px) {
           .terminal-body {

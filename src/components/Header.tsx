@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import availability from "../config/availability.json";
+import ThemeToggle from "./ThemeToggle";
 
 const BOOKING_URL = availability.bookingUrl || "/contact";
 const BOOKING_EXTERNAL = Boolean(availability.bookingUrl);
@@ -60,6 +61,7 @@ export default function Header() {
           </nav>
 
           <div className="header-nav-actions">
+            <ThemeToggle />
             <a
               href={BOOKING_URL}
               target={BOOKING_EXTERNAL ? "_blank" : undefined}
@@ -147,7 +149,7 @@ export default function Header() {
           left: 0;
           width: 100%;
           height: var(--header-height);
-          background: rgba(9, 9, 11, 0.72);
+          background: rgba(var(--bg-rgb), 0.72);
           backdrop-filter: blur(16px);
           border-bottom: 1px solid var(--border-color);
           z-index: 100;
@@ -155,7 +157,7 @@ export default function Header() {
         }
         .header-nav.scrolled {
           height: 64px;
-          background: rgba(9, 9, 11, 0.9);
+          background: rgba(var(--bg-rgb), 0.9);
           box-shadow: none;
         }
         .header-nav-container {
@@ -242,7 +244,7 @@ export default function Header() {
           right: -100%;
           width: 100%;
           height: 100vh;
-          background: rgba(9, 9, 11, 0.97);
+          background: rgba(var(--bg-rgb), 0.97);
           backdrop-filter: blur(20px);
           z-index: 1000;
           transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -255,7 +257,7 @@ export default function Header() {
           position: absolute;
           width: 300px;
           height: 300px;
-          background: radial-gradient(circle, rgba(198, 242, 94, 0.05) 0%, transparent 70%);
+          background: radial-gradient(circle, rgba(var(--accent-rgb), 0.05) 0%, transparent 70%);
           bottom: -50px;
           left: -50px;
           filter: blur(40px);
@@ -287,7 +289,7 @@ export default function Header() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
         }
         .mobile-drawer-nav {
@@ -361,7 +363,7 @@ export default function Header() {
           align-items: center;
           gap: 8px;
           font-size: 11px;
-          color: #10b981;
+          color: var(--accent-text);
           text-transform: uppercase;
           font-weight: 700;
           letter-spacing: 0.05em;
@@ -370,8 +372,8 @@ export default function Header() {
           width: 6px;
           height: 6px;
           border-radius: 50%;
-          background: #10b981;
-          box-shadow: 0 0 8px #10b981;
+          background: var(--accent);
+          box-shadow: 0 0 8px var(--accent);
         }
         .drawer-socials {
           display: flex;

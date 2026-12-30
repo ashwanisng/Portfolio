@@ -10,6 +10,9 @@ import FirebaseAnalyticsProvider from "../components/FirebaseAnalyticsProvider";
 
 const BASE_URL = "https://ashwanisng.com";
 
+// Dark is the default. A visitor's choice from the header switch is kept in localStorage.
+const THEME_SCRIPT = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;
+
 // Load Google Fonts
 const geist = Geist({
   variable: "--font-geist",
@@ -146,9 +149,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      // The theme script below sets data-theme before React loads, so React must not flag it.
+      suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <head>
+        {/* Applies a saved light theme before the first paint, so the page never flashes dark first. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}

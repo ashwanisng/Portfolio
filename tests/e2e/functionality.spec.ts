@@ -44,6 +44,17 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".ticker-tag")).toHaveText(/example/i);
   });
 
+  test("home shows the three latest blog posts", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".writing-card")).toHaveCount(3);
+    await expect(page.locator(".writing-card").first()).toHaveAttribute("href", /^\/blog\//);
+  });
+
+  test("hero shows the time in India", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(".hero-status-muted")).toContainText(/\d{1,2}:\d{2} (AM|PM) IST/);
+  });
+
   test("project cards show one result line each, except HDFC Securities", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".work-row .work-result")).toHaveCount(4);

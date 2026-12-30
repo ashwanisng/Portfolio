@@ -589,7 +589,7 @@ export default function ClientServicesPage() {
           border: 1px solid var(--border-color);
         }
         .cc-sidebar {
-          background: rgba(255, 255, 255, 0.01);
+          background: rgba(var(--fg-rgb), 0.01);
           border-right: 1px solid var(--border-color);
           padding: 24px;
           display: flex;
@@ -625,7 +625,7 @@ export default function ClientServicesPage() {
         }
         .cc-selector-btn:hover {
           color: var(--text-primary);
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
         }
         .selector-icon {
           font-size: 10px;
@@ -635,34 +635,34 @@ export default function ClientServicesPage() {
 
         /* Selector states */
         .cc-selector-btn.active.theme-blue {
-          background: rgba(198, 242, 94, 0.06);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.06);
+          color: var(--accent-text);
         }
-        .cc-selector-btn.active.theme-blue .selector-icon { color: #c6f25e; }
+        .cc-selector-btn.active.theme-blue .selector-icon { color: var(--accent-text); }
 
         .cc-selector-btn.active.theme-emerald {
-          background: rgba(198, 242, 94, 0.06);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.06);
+          color: var(--accent-text);
         }
-        .cc-selector-btn.active.theme-emerald .selector-icon { color: #c6f25e; }
+        .cc-selector-btn.active.theme-emerald .selector-icon { color: var(--accent-text); }
 
         .cc-selector-btn.active.theme-purple {
-          background: rgba(198, 242, 94, 0.06);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.06);
+          color: var(--accent-text);
         }
-        .cc-selector-btn.active.theme-purple .selector-icon { color: #c6f25e; }
+        .cc-selector-btn.active.theme-purple .selector-icon { color: var(--accent-text); }
 
         .cc-selector-btn.active.theme-red {
-          background: rgba(198, 242, 94, 0.06);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.06);
+          color: var(--accent-text);
         }
-        .cc-selector-btn.active.theme-red .selector-icon { color: #c6f25e; }
+        .cc-selector-btn.active.theme-red .selector-icon { color: var(--accent-text); }
 
         .cc-selector-btn.active.theme-green {
-          background: rgba(198, 242, 94, 0.06);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.06);
+          color: var(--accent-text);
         }
-        .cc-selector-btn.active.theme-green .selector-icon { color: #c6f25e; }
+        .cc-selector-btn.active.theme-green .selector-icon { color: var(--accent-text); }
 
         /* CC Spec Board */
         .cc-spec-board {
@@ -673,11 +673,11 @@ export default function ClientServicesPage() {
           background: rgba(var(--cc-accent-rgb), 0.005);
           transition: background 0.4s ease;
         }
-        .cc-spec-board.theme-blue { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-emerald { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-purple { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-red { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-green { --cc-accent: #c6f25e; --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-blue { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-emerald { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-purple { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-red { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
+        .cc-spec-board.theme-green { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
 
         .cc-spec-header {
           border-bottom: 1px solid var(--border-color);
@@ -914,7 +914,7 @@ export default function ClientServicesPage() {
           flex-direction: column;
         }
         .macos-titlebar {
-          background: rgba(255, 255, 255, 0.015);
+          background: rgba(var(--fg-rgb), 0.015);
           border-bottom: 1px solid var(--border-color);
           padding: 10px 16px;
           display: flex;
@@ -932,7 +932,7 @@ export default function ClientServicesPage() {
         }
         .dot.red { background: #ef4444; }
         .dot.yellow { background: #f59e0b; }
-        .dot.green { background: #10b981; }
+        .dot.green { background: var(--accent); }
         .macos-title {
           font-size: 10px;
           color: var(--text-muted);
@@ -1003,7 +1003,7 @@ export default function ClientServicesPage() {
         }
         .faq-answer-row {
           padding: 0 24px 20px;
-          border-top: 1px dashed rgba(255, 255, 255, 0.05);
+          border-top: 1px dashed rgba(var(--fg-rgb), 0.05);
           margin-top: -4px;
         }
         .faq-answer-row p {
@@ -1034,8 +1034,8 @@ export default function ClientServicesPage() {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: #10b981;
-          box-shadow: 0 0 10px #10b981;
+          background: var(--accent);
+          box-shadow: 0 0 10px var(--accent);
           animation: blink 2s infinite;
         }
         @keyframes blink {

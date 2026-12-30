@@ -190,7 +190,7 @@ export default function HeroTicket() {
         }
         .lead-score-num {
           font-size: 22px;
-          color: var(--accent);
+          color: var(--accent-text);
           letter-spacing: -0.03em;
           line-height: 1;
         }
@@ -215,7 +215,7 @@ export default function HeroTicket() {
         }
         .draft-channel.active {
           border-color: var(--accent-line, var(--accent));
-          color: var(--accent);
+          color: var(--accent-text);
         }
         .draft {
           display: grid;
@@ -258,7 +258,7 @@ export default function HeroTicket() {
           left: -48px;
           bottom: 0;
           width: 230px;
-          background: rgba(23, 23, 27, 0.92);
+          background: rgba(var(--surface-rgb), 0.92);
           backdrop-filter: blur(10px);
           border: 1px solid var(--border-hover);
           border-radius: 14px;
@@ -292,7 +292,7 @@ export default function HeroTicket() {
         .ticker-change {
           font-size: 12px;
         }
-        .ticker-change.up { color: var(--accent); }
+        .ticker-change.up { color: var(--accent-text); }
         .ticker-change.down { color: var(--accent-red); }
         .ticker-spark {
           display: block;

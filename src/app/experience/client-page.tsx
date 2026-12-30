@@ -260,7 +260,7 @@ export default function ClientExperiencePage() {
         }
         .tech-tag-meta {
           font-size: 11px;
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           padding: 2px 8px;
           border-radius: 4px;

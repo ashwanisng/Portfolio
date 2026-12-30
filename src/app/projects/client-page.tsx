@@ -576,8 +576,8 @@ shared/
                               <svg className="chart-sparkline" viewBox="0 0 100 30">
                                 <defs>
                                   <linearGradient id="chart-glow" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.2"/>
-                                    <stop offset="100%" stopColor="#10b981" stopOpacity="0"/>
+                                    <stop offset="0%" stopColor="#c6f25e" stopOpacity="0.2"/>
+                                    <stop offset="100%" stopColor="#c6f25e" stopOpacity="0"/>
                                   </linearGradient>
                                 </defs>
                                 <path className="chart-area" d="M0,25 Q15,10 30,20 T60,5 T80,15 T100,2 L100,30 L0,30 Z" fill="url(#chart-glow)" />
@@ -786,7 +786,7 @@ shared/
         .projects-page-wrapper {
           padding-bottom: 80px;
           position: relative;
-          background: #07090e;
+          background: var(--bg-primary);
         }
 
         /* Mesh Grid Backdrop */
@@ -797,10 +797,10 @@ shared/
           width: 100%;
           height: 100%;
           background-image: 
-            radial-gradient(circle at 20% 10%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
-            radial-gradient(circle at 80% 60%, rgba(198, 242, 94, 0.03) 0%, transparent 40%),
-            linear-gradient(rgba(255, 255, 255, 0.003) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255, 255, 255, 0.003) 1px, transparent 1px);
+            radial-gradient(circle at 20% 10%, rgba(var(--accent-rgb), 0.03) 0%, transparent 40%),
+            radial-gradient(circle at 80% 60%, rgba(var(--accent-rgb), 0.03) 0%, transparent 40%),
+            linear-gradient(rgba(var(--fg-rgb), 0.003) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(var(--fg-rgb), 0.003) 1px, transparent 1px);
           background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
           pointer-events: none;
           z-index: 1;
@@ -816,7 +816,7 @@ shared/
         .projects-hero h1 {
           font-size: 54px;
           margin-bottom: 16px;
-          background: linear-gradient(135deg, #fff 30%, #c6f25e 100%);
+          background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-text) 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -838,9 +838,9 @@ shared/
           display: flex;
           flex-direction: column;
           gap: 6px;
-          border: 1px solid rgba(255, 255, 255, 0.03);
+          border: 1px solid rgba(var(--fg-rgb), 0.03);
           border-radius: 12px;
-          background: rgba(255, 255, 255, 0.01);
+          background: rgba(var(--fg-rgb), 0.01);
         }
         .stat-num {
           font-family: var(--font-headings);
@@ -855,10 +855,10 @@ shared/
           letter-spacing: 0.05em;
         }
         .stat-card.font-emerald .stat-num {
-          color: #10b981;
+          color: var(--accent-text);
         }
         .stat-card.font-purple .stat-num {
-          color: #c6f25e;
+          color: var(--accent-text);
         }
 
         /* Console Section */
@@ -893,7 +893,7 @@ shared/
         }
         .filter-btn:hover {
           color: var(--text-primary);
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
         }
         .filter-btn.active {
           color: var(--text-primary);
@@ -933,15 +933,15 @@ shared/
           display: flex;
           align-items: center;
           justify-content: space-between;
-          border: 1px solid rgba(255, 255, 255, 0.03);
-          background: rgba(255, 255, 255, 0.005);
+          border: 1px solid rgba(var(--fg-rgb), 0.03);
+          background: rgba(var(--fg-rgb), 0.005);
           border-radius: 12px;
           cursor: pointer;
           transition: all 0.3s ease;
         }
         .sidebar-project-btn:hover {
-          background: rgba(255, 255, 255, 0.02);
-          border-color: rgba(255, 255, 255, 0.1);
+          background: rgba(var(--fg-rgb), 0.02);
+          border-color: rgba(var(--fg-rgb), 0.1);
         }
         .btn-left {
           display: flex;
@@ -980,30 +980,30 @@ shared/
 
         /* Color Theme Active Sidebar Buttons */
         .sidebar-project-btn.active.theme-blue {
-          background: rgba(198, 242, 94, 0.08);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.08);
+          border-color: rgba(var(--accent-rgb), 0.3);
         }
-        .sidebar-project-btn.active.theme-blue .folder-icon { color: #c6f25e; }
+        .sidebar-project-btn.active.theme-blue .folder-icon { color: var(--accent-text); }
         .sidebar-project-btn.active.theme-emerald {
-          background: rgba(198, 242, 94, 0.08);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.08);
+          border-color: rgba(var(--accent-rgb), 0.3);
         }
-        .sidebar-project-btn.active.theme-emerald .folder-icon { color: #c6f25e; }
+        .sidebar-project-btn.active.theme-emerald .folder-icon { color: var(--accent-text); }
         .sidebar-project-btn.active.theme-green {
-          background: rgba(198, 242, 94, 0.08);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.08);
+          border-color: rgba(var(--accent-rgb), 0.3);
         }
-        .sidebar-project-btn.active.theme-green .folder-icon { color: #c6f25e; }
+        .sidebar-project-btn.active.theme-green .folder-icon { color: var(--accent-text); }
         .sidebar-project-btn.active.theme-purple {
-          background: rgba(198, 242, 94, 0.08);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.08);
+          border-color: rgba(var(--accent-rgb), 0.3);
         }
-        .sidebar-project-btn.active.theme-purple .folder-icon { color: #c6f25e; }
+        .sidebar-project-btn.active.theme-purple .folder-icon { color: var(--accent-text); }
         .sidebar-project-btn.active.theme-red {
-          background: rgba(198, 242, 94, 0.08);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.08);
+          border-color: rgba(var(--accent-rgb), 0.3);
         }
-        .sidebar-project-btn.active.theme-red .folder-icon { color: #c6f25e; }
+        .sidebar-project-btn.active.theme-red .folder-icon { color: var(--accent-text); }
 
         /* Main Console Panel */
         .workstation-console {
@@ -1016,23 +1016,23 @@ shared/
 
         /* Color configurations map dynamically */
         .workstation-console.theme-blue {
-          --console-accent: #c6f25e;
+          --console-accent: var(--accent);
           --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-emerald {
-          --console-accent: #c6f25e;
+          --console-accent: var(--accent);
           --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-green {
-          --console-accent: #c6f25e;
+          --console-accent: var(--accent);
           --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-purple {
-          --console-accent: #c6f25e;
+          --console-accent: var(--accent);
           --console-accent-rgb: 198, 242, 94;
         }
         .workstation-console.theme-red {
-          --console-accent: #c6f25e;
+          --console-accent: var(--accent);
           --console-accent-rgb: 198, 242, 94;
         }
 
@@ -1043,7 +1043,7 @@ shared/
           align-items: flex-start;
           padding: 32px;
           border-bottom: 1px solid var(--border-color);
-          background: rgba(255, 255, 255, 0.005);
+          background: rgba(var(--fg-rgb), 0.005);
         }
         .console-badge {
           font-family: var(--font-headings);
@@ -1081,7 +1081,7 @@ shared/
           align-items: center;
           gap: 6px;
           font-size: 11px;
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           padding: 6px 12px;
           border-radius: 6px;
@@ -1109,7 +1109,7 @@ shared/
         }
         .store-link-btn:hover {
           background: var(--console-accent);
-          color: #000;
+          color: var(--accent-ink);
           border-color: var(--console-accent);
           box-shadow: 0 0 15px rgba(var(--console-accent-rgb), 0.3);
         }
@@ -1169,8 +1169,8 @@ shared/
         .spec-split-card {
           padding: 24px;
           border-radius: 12px;
-          background: rgba(255, 255, 255, 0.008);
-          border: 1px solid rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.008);
+          border: 1px solid rgba(var(--fg-rgb), 0.02);
         }
         .store-review-label {
           font-size: 12px;
@@ -1270,7 +1270,7 @@ shared/
           gap: 10px;
           padding: 12px 20px;
           border-bottom: 1px solid var(--border-color);
-          background: rgba(255,255,255,0.01);
+          background: rgba(var(--fg-rgb), 0.01);
         }
         .dir-tree-header span {
           font-family: var(--font-headings);
@@ -1331,7 +1331,7 @@ shared/
         }
         .tech-badge-capsule {
           font-size: 12px;
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           padding: 6px 12px;
           border-radius: 6px;
@@ -1374,7 +1374,7 @@ shared/
           font-family: var(--font-headings);
           font-size: 12px;
           font-weight: 700;
-          color: var(--accent-blue);
+          color: var(--accent-text);
           margin-bottom: 12px;
         }
         .radar-card h3 {
@@ -1395,7 +1395,7 @@ shared/
         }
         .radar-tag {
           font-size: 11px;
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           padding: 4px 8px;
           border-radius: 6px;
@@ -1405,14 +1405,14 @@ shared/
         /* Custom Mockup Animations and Graphics */
         /* Hudle Visual */
         .hudle-visual {
-          background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .hudle-phone-frame {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(34, 197, 94, 0.2);
+          border: 1px solid rgba(var(--accent-rgb), 0.2);
           border-radius: 12px;
-          background: #0f131a;
+          background: var(--bg-tertiary);
           padding: 14px;
           display: flex;
           flex-direction: column;
@@ -1420,8 +1420,8 @@ shared/
           justify-content: space-between;
         }
         .hudle-card-active {
-          background: rgba(34, 197, 94, 0.05);
-          border: 1px solid rgba(34, 197, 94, 0.15);
+          background: rgba(var(--accent-rgb), 0.05);
+          border: 1px solid rgba(var(--accent-rgb), 0.15);
           border-radius: 8px;
           padding: 10px 14px;
           display: flex;
@@ -1435,8 +1435,8 @@ shared/
         }
         .hudle-status-pill {
           font-size: 7px;
-          background: rgba(34, 197, 94, 0.2);
-          color: #22c55e;
+          background: rgba(var(--accent-rgb), 0.2);
+          color: var(--accent-text);
           padding: 2px 6px;
           border-radius: 20px;
           font-weight: 700;
@@ -1455,7 +1455,7 @@ shared/
         }
         .hudle-time {
           font-size: 11px;
-          color: #22c55e;
+          color: var(--accent-text);
         }
         .hudle-grid-slots-preview {
           display: grid;
@@ -1470,24 +1470,24 @@ shared/
           border: 1px solid var(--border-color);
         }
         .hudle-mini-slot.booked {
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           color: var(--text-muted);
           text-decoration: line-through;
         }
         .hudle-mini-slot.selected {
-          background: rgba(34, 197, 94, 0.15);
-          border-color: #22c55e;
+          background: rgba(var(--accent-rgb), 0.15);
+          border-color: var(--accent);
           color: var(--text-primary);
           font-weight: 600;
         }
         .hudle-mini-slot.available {
-          background: rgba(255,255,255,0.05);
+          background: rgba(var(--fg-rgb), 0.05);
           color: var(--text-secondary);
         }
         .hudle-action-btn {
           width: 100%;
-          background: #22c55e;
-          color: #000;
+          background: var(--accent);
+          color: var(--accent-ink);
           border: none;
           font-family: var(--font-headings);
           font-size: 11px;
@@ -1499,14 +1499,14 @@ shared/
 
         /* Milkman Visual */
         .milkman-visual {
-          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .milkman-dashboard {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(198, 242, 94, 0.2);
+          border: 1px solid rgba(var(--accent-rgb), 0.2);
           border-radius: 12px;
-          background: #0f131a;
+          background: var(--bg-tertiary);
           padding: 14px;
           display: flex;
           flex-direction: column;
@@ -1520,8 +1520,8 @@ shared/
         }
         .milkman-badge {
           font-size: 7px;
-          background: rgba(198, 242, 94, 0.2);
-          color: #c6f25e;
+          background: rgba(var(--accent-rgb), 0.2);
+          color: var(--accent-text);
           padding: 2px 6px;
           border-radius: 20px;
           font-weight: 700;
@@ -1547,12 +1547,12 @@ shared/
           font-size: 9px;
           padding: 6px;
           border-radius: 6px;
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
         }
         .cal-day.active {
-          background: rgba(198, 242, 94, 0.05);
-          border-color: rgba(198, 242, 94, 0.2);
+          background: rgba(var(--accent-rgb), 0.05);
+          border-color: rgba(var(--accent-rgb), 0.2);
         }
         .cal-day.active.paused {
           border-color: rgba(249, 115, 22, 0.3);
@@ -1577,14 +1577,14 @@ shared/
         .milkman-progress {
           width: 100%;
           height: 6px;
-          background: rgba(255,255,255,0.05);
+          background: rgba(var(--fg-rgb), 0.05);
           border-radius: 3px;
           overflow: hidden;
         }
         .progress-bar-fill {
           height: 100%;
           width: 75%;
-          background: linear-gradient(90deg, #c6f25e, #c6f25e);
+          background: var(--accent);
         }
         .telemetry-labels {
           display: flex;
@@ -1604,7 +1604,7 @@ shared/
           height: 90%;
           border: 1px solid rgba(239, 68, 68, 0.2);
           border-radius: 12px;
-          background: #0f131a;
+          background: var(--bg-tertiary);
           padding: 14px;
           display: flex;
           flex-direction: column;
@@ -1615,7 +1615,7 @@ shared/
           display: flex;
           justify-content: space-between;
           align-items: center;
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           border-radius: 8px;
           padding: 10px 12px;
@@ -1652,9 +1652,9 @@ shared/
           border: 1px solid var(--border-color);
         }
         .chk-step.done {
-          background: rgba(16, 185, 129, 0.05);
-          border-color: rgba(16, 185, 129, 0.2);
-          color: #10b981;
+          background: rgba(var(--accent-rgb), 0.05);
+          border-color: rgba(var(--accent-rgb), 0.2);
+          color: var(--accent-text);
         }
         .chk-step.active {
           background: rgba(239, 68, 68, 0.08);
@@ -1667,9 +1667,9 @@ shared/
           align-items: center;
           gap: 6px;
           font-size: 9px;
-          color: #10b981;
-          background: rgba(16, 185, 129, 0.04);
-          border: 1px solid rgba(16, 185, 129, 0.15);
+          color: var(--accent-text);
+          background: rgba(var(--accent-rgb), 0.04);
+          border: 1px solid rgba(var(--accent-rgb), 0.15);
           padding: 6px;
           border-radius: 6px;
           justify-content: center;
@@ -1680,14 +1680,14 @@ shared/
 
         /* RightHand Visual */
         .righthand-visual {
-          background: linear-gradient(135deg, rgba(198, 242, 94, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .righthand-interface {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(198, 242, 94, 0.2);
+          border: 1px solid rgba(var(--accent-rgb), 0.2);
           border-radius: 12px;
-          background: #0f131a;
+          background: var(--bg-tertiary);
           padding: 14px;
           display: flex;
           flex-direction: column;
@@ -1698,7 +1698,7 @@ shared/
           display: flex;
           align-items: center;
           gap: 8px;
-          background: rgba(255,255,255,0.03);
+          background: rgba(var(--fg-rgb), 0.03);
           border: 1px solid var(--border-color);
           padding: 6px 10px;
           border-radius: 8px;
@@ -1719,7 +1719,7 @@ shared/
           font-size: 9px;
           padding: 8px;
           border-radius: 8px;
-          background: rgba(255, 255, 255, 0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           display: flex;
           flex-direction: column;
@@ -1728,8 +1728,8 @@ shared/
           color: var(--text-secondary);
         }
         .service-item.active {
-          background: rgba(198, 242, 94, 0.1);
-          border-color: rgba(198, 242, 94, 0.3);
+          background: rgba(var(--accent-rgb), 0.1);
+          border-color: rgba(var(--accent-rgb), 0.3);
           color: var(--text-primary);
           font-weight: 600;
         }
@@ -1747,7 +1747,7 @@ shared/
           color: var(--text-muted);
         }
         .rh-flow-step.done {
-          color: #c6f25e;
+          color: var(--accent-text);
         }
         .rh-flow-step.active {
           color: var(--text-primary);
@@ -1756,14 +1756,14 @@ shared/
 
         /* SOCTR Visual */
         .soctr-visual {
-          background: linear-gradient(135deg, rgba(16, 185, 129, 0.05) 0%, rgba(0, 0, 0, 0) 100%);
+          background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.05) 0%, rgba(0, 0, 0, 0) 100%);
         }
         .soctr-interface {
           width: 85%;
           height: 90%;
-          border: 1px solid rgba(16, 185, 129, 0.2);
+          border: 1px solid rgba(var(--accent-rgb), 0.2);
           border-radius: 12px;
-          background: #0f131a;
+          background: var(--bg-tertiary);
           padding: 14px;
           display: flex;
           flex-direction: column;
@@ -1792,12 +1792,12 @@ shared/
         }
         .ticker-change {
           font-size: 9px;
-          color: #10b981;
+          color: var(--accent-text);
           font-weight: 700;
         }
         .soctr-chart-mock {
           height: 60px;
-          border-bottom: 1px dashed rgba(255,255,255,0.05);
+          border-bottom: 1px dashed rgba(var(--fg-rgb), 0.05);
           position: relative;
           display: flex;
           align-items: flex-end;
@@ -1808,7 +1808,7 @@ shared/
           height: 100%;
         }
         .chart-line {
-          stroke: #10b981;
+          stroke: var(--accent);
           stroke-width: 1.5;
           fill: none;
         }
@@ -1816,9 +1816,9 @@ shared/
           position: absolute;
           width: 6px;
           height: 6px;
-          background: #10b981;
+          background: var(--accent);
           border-radius: 50%;
-          box-shadow: 0 0 10px #10b981;
+          box-shadow: 0 0 10px var(--accent);
           top: 10px;
           right: 38px;
         }
@@ -1830,9 +1830,9 @@ shared/
         }
         .soctr-btn {
           flex: 1;
-          background: #10b981;
+          background: var(--accent);
           border: none;
-          color: #000;
+          color: var(--accent-ink);
           font-family: var(--font-headings);
           font-size: 10px;
           font-weight: 700;
@@ -1843,7 +1843,7 @@ shared/
         .qty-picker {
           font-size: 10px;
           color: var(--text-secondary);
-          background: rgba(255,255,255,0.02);
+          background: rgba(var(--fg-rgb), 0.02);
           border: 1px solid var(--border-color);
           padding: 4px 8px;
           border-radius: 4px;
