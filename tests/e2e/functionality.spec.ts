@@ -44,6 +44,32 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".ticker-tag")).toHaveText(/example/i);
   });
 
+  test("experience timeline lists the roles and lights up as you scroll", async ({ page }) => {
+    await page.goto("/");
+    const items = page.locator(".timeline-item");
+    await expect(items).toHaveCount(6);
+    await expect(items.first()).toContainText("HDFC Securities");
+    await expect(page.locator(".timeline-now")).toHaveCount(1);
+    await items.last().scrollIntoViewIfNeeded();
+    await expect(items.last()).toHaveClass(/reached/, { timeout: 5_000 });
+  });
+
+  test("stack tabs switch areas and show where a tool was used", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: /Payments/ }).click();
+    await expect(page.locator(".stack-tool")).toHaveCount(2);
+    await page.locator(".stack-tool", { hasText: "Stripe" }).hover();
+    await expect(page.locator(".stack-used")).toContainText("Right Hands");
+  });
+
+  test("Medium posts show as cards that open on medium.com", async ({ page }) => {
+    await page.goto("/");
+    const cards = page.locator(".medium-card");
+    await expect(cards.first()).toBeVisible();
+    expect(await cards.count()).toBeGreaterThan(0);
+    await expect(cards.first()).toHaveAttribute("href", /^https:\/\/medium\.com\/@ashwanisng\//);
+  });
+
   test("home shows the three latest blog posts", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator(".writing-card")).toHaveCount(3);

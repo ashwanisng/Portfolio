@@ -10,6 +10,14 @@ import availability from "../config/availability.json";
 import SplitWords from "../components/SplitWords";
 import LocalTime from "../components/LocalTime";
 import { posts } from "../content/posts";
+import { experiences } from "../content/experience";
+import { stack } from "../content/stack";
+import ExperienceTimeline from "../components/ExperienceTimeline";
+import StackExplorer from "../components/StackExplorer";
+import GitHubActivity from "../components/GitHubActivity";
+import MediumCards from "../components/MediumCards";
+import type { GitHubActivity as GitHubActivityData } from "../lib/github";
+import type { MediumPost } from "../lib/medium";
 
 // Live numbers for flutter_doctor_ai, read from pub.dev on the server (see page.tsx).
 export type DoctorStats = {
@@ -26,9 +34,12 @@ type ClientHomePageProps = {
   // Public path of the headshot in public/photo.*, if one has been added
   photo?: string;
   doctorStats?: DoctorStats;
+  // Read on the server; the GitHub section is hidden when GitHub can't be reached
+  github?: GitHubActivityData;
+  mediumPosts: MediumPost[];
 };
 
-export default function ClientHomePage({ logos, photo, doctorStats }: ClientHomePageProps) {
+export default function ClientHomePage({ logos, photo, doctorStats, github, mediumPosts }: ClientHomePageProps) {
   const stats = [
     { end: 5, suffix: "+", label: "Years shipping Flutter" },
     { end: 9, suffix: "", label: "Companies & clients" },
@@ -278,6 +289,10 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
 
   const isExternal = (href: string) => !href.startsWith("/");
 
+  // The home timeline shows the roles that have short highlights (internships stay on /experience)
+  const timeline = experiences.filter((e) => e.highlights);
+  const firstYear = timeline[timeline.length - 1]?.period.match(/\d{4}/)?.[0];
+
   // Posts are listed newest first in src/content/posts.ts
   const latestPosts = posts.slice(0, 3);
 
@@ -465,6 +480,31 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         </div>
       </section>
 
+      {/* Experience */}
+      <section className="experience" id="experience">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Experience</span>
+              <h2 className="section-title">
+                <SplitWords text="Where I've" /> <em><SplitWords text="shipped." start={2} /></em>
+              </h2>
+            </div>
+            <div className="section-side">
+              <p className="section-aside">
+                From product studios to a stockbroker&apos;s trading app: {timeline.length} roles
+                {firstYear ? ` since ${firstYear}` : ""}, each one shipping to real users.
+              </p>
+              <Link href="/experience" className="btn btn-outline btn-sm">
+                Full career history
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+          <ExperienceTimeline items={timeline} />
+        </div>
+      </section>
+
       {/* Offerings */}
       <section className="offer">
         <div className="container">
@@ -501,6 +541,26 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Stack */}
+      <section className="stack-section" id="stack">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Stack</span>
+              <h2 className="section-title">
+                <SplitWords text="The tech behind" /> <em><SplitWords text="the apps." start={3} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">
+              No made-up skill scores. Pick a tool to see the projects where I used it.
+            </p>
+          </div>
+          <div className="reveal-on-scroll">
+            <StackExplorer groups={stack} />
+          </div>
         </div>
       </section>
 
@@ -599,6 +659,49 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
                 ))}
               </div>
             )}
+          </div>
+        </section>
+      )}
+
+      {/* GitHub activity */}
+      {github && (
+        <section className="github-section" id="github">
+          <div className="container">
+            <div className="section-head reveal-on-scroll">
+              <div>
+                <span className="section-tag">GitHub · live</span>
+                <h2 className="section-title">
+                  <SplitWords text="Commits," /> <em><SplitWords text="not claims." start={1} /></em>
+                </h2>
+              </div>
+              <p className="section-aside">
+                A year of public work, read from GitHub every day. Most client code is private, so this is the open part.
+              </p>
+            </div>
+            <div className="reveal-on-scroll">
+              <GitHubActivity activity={github} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Medium */}
+      {mediumPosts.length > 0 && (
+        <section className="medium-section" id="medium">
+          <div className="container">
+            <div className="section-head reveal-on-scroll">
+              <div>
+                <span className="section-tag">On Medium</span>
+                <h2 className="section-title">
+                  <SplitWords text="Written down," /> <em><SplitWords text="in long form." start={2} /></em>
+                </h2>
+              </div>
+              <a href="https://medium.com/@ashwanisng" target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                All posts on Medium
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+            <MediumCards posts={mediumPosts} />
           </div>
         </section>
       )}
@@ -1372,6 +1475,24 @@ export default function ClientHomePage({ logos, photo, doctorStats }: ClientHome
         }
 
         /* FAQ */
+        /* Experience, stack, GitHub and Medium sections */
+        .experience,
+        .stack-section,
+        .github-section,
+        .medium-section {
+          padding: 112px 0 40px;
+        }
+        .section-side {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+          max-width: 380px;
+        }
+        .experience .section-head {
+          margin-bottom: 64px;
+        }
+
         /* Latest writing */
         .writing {
           padding: 112px 0 40px;
