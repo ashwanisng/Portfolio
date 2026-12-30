@@ -1,8 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, BookOpen, Award, Briefcase, GraduationCap } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import availability from "../../config/availability.json";
+import PageIntro from "../../components/PageIntro";
+import StatStrip from "../../components/StatStrip";
+import ClosingCta from "../../components/ClosingCta";
+import SplitWords from "../../components/SplitWords";
+import ExperienceTimeline from "../../components/ExperienceTimeline";
+import type { Experience } from "../../content/experience";
+
+// Line icons for the three things I hold to, in order.
+const PRINCIPLE_ICONS: ReactNode[] = [
+  // Fast, smooth apps: a gauge
+  <path key="fast" d="M4.5 17a8 8 0 1 1 15 0M12 13l4-4M12 13a1.5 1.5 0 1 0 0 .01" />,
+  // Code that lasts: stacked layers
+  <path key="code" d="M12 3 3 7.5 12 12l9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5" />,
+  // Easy to work with: a speech bubble
+  <path key="talk" d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12zM8.5 12h.01M12 12h.01M15.5 12h.01" />
+];
 
 export default function ClientAboutPage() {
   const milestones = [
@@ -64,522 +81,517 @@ export default function ClientAboutPage() {
     }
   ];
 
+  // The same timeline as the home page, fed with this page's fuller list (internship and degree included)
+  const timeline: Experience[] = milestones.map((m) => ({
+    company: m.company,
+    role: m.title.includes(" @ ") ? m.title.split(" @ ")[0] : m.title,
+    period: m.year,
+    location: m.location === m.company ? "" : m.location,
+    tech: "",
+    achievements: [m.description],
+    highlights: [m.description]
+  }));
+  const roles = milestones.filter((m) => m.title.includes(" @ ")).length;
+
+  const principles = [
+    { title: "Fast, smooth apps", desc: "Smooth scrolling and animations, quick loading and less data used." },
+    { title: "Code that lasts", desc: "Tidy, well-organised code that the next developer can pick up easily." },
+    { title: "Easy to work with", desc: "A short video update every week, clear milestones and no surprises." }
+  ];
+
+  const credentials = [
+    { label: "Award", value: "Rising Star, Q2 2023" },
+    { label: "GitHub", value: "1,452+ contributions" },
+    { label: "GeeksforGeeks", value: "Rank 36 of 2,297" }
+  ];
+
+  const facts = [
+    { label: "Currently building", value: "ClosePitch (AI SaaS)" },
+    { label: "Availability", value: "Fixes, new apps, part-time" },
+    { label: "Favorite stack", value: "Flutter + Go + AWS" },
+    { label: "Response time", value: "Within 24 hours" }
+  ];
+
   return (
-    <div className="about-page-wrapper">
-      <section className="about-intro-section">
-        <div className="container intro-grid">
-          <div className="intro-content">
-            <span className="section-tag">MY STORY</span>
-            <h1>Who I am & What drives me</h1>
-            <p className="large-lead">
-              I am a <span className="highlight-text-blue">Senior Flutter Developer</span> based in India. I build and fix iPhone and Android apps with <strong className="text-white">Flutter</strong>, the servers behind them, and the <strong className="text-white">AI features</strong> inside them.
+    <div className="about-page">
+      <PageIntro
+        tag="About"
+        title={
+          <>
+            <SplitWords text="Who I am," /> <em><SplitWords text="and what drives me." start={3} /></em>
+          </>
+        }
+        lede={
+          <>
+            I am a Senior Flutter Developer based in India. I build and fix iPhone and Android apps with{" "}
+            <strong>Flutter</strong>, the servers behind them, and the <strong>AI features</strong> inside them.
+          </>
+        }
+        actions={
+          <>
+            <Link href="/contact" className="btn btn-primary">
+              Tell me about your app
+              <ArrowRight size={16} />
+            </Link>
+            <Link href="/resume" className="btn btn-outline">
+              View resume
+            </Link>
+          </>
+        }
+      >
+        <StatStrip
+          stats={[
+            { value: 5, suffix: "+", label: "Years building apps" },
+            { value: 100000, suffix: "+", label: "Users served" },
+            { value: roles, label: "Roles and clients" },
+            { value: 36, prefix: "#", label: "GFG rank of 2,297" }
+          ]}
+        />
+      </PageIntro>
+
+      {/* Story beside the profile card */}
+      <section className="block">
+        <div className="container story-grid">
+          <div className="story reveal-on-scroll">
+            <span className="section-tag">My story</span>
+            <p className="story-lead">
+              I don&apos;t just write code. I <strong>partner with founders</strong> to turn ideas into successful software
+              products.
             </p>
             <p>
-              I don't just write code. I <strong className="text-white">partner with founders</strong> to turn ideas into successful software products. Over the last five years, I have built production-grade apps that have served <strong className="text-white">over 100K users</strong> and streamlined release cycles. On my own time I build AI products: <Link href="/projects/closepitch" className="text-white">ClosePitch</Link>, a sales assistant that drafts follow-ups and gives feedback on sales calls with Claude and Gemini, and <a href="https://pub.dev/packages/flutter_doctor_ai" target="_blank" rel="noopener noreferrer" className="text-white">flutter_doctor_ai</a>, an open-source tool that finds problems in Flutter code and asks an AI model for the fix.
+              Over the last five years, I have built production-grade apps that have served <strong>over 100K users</strong>{" "}
+              and streamlined release cycles. On my own time I build AI products:{" "}
+              <Link href="/projects/closepitch">ClosePitch</Link>, a sales assistant that drafts follow-ups and gives feedback on
+              sales calls with Claude and Gemini, and{" "}
+              <a href="https://pub.dev/packages/flutter_doctor_ai" target="_blank" rel="noopener noreferrer">
+                flutter_doctor_ai
+              </a>
+              , an open-source tool that finds problems in Flutter code and asks an AI model for the fix.
             </p>
             <p>
-              Startups enjoy working with me because I communicate clearly, work independently, and prioritize <strong className="text-white">modular, maintainable architectures</strong> over quick hacks. I believe that performance is a feature, and code should be documented and tested.
+              Startups enjoy working with me because I communicate clearly, work independently, and prioritize{" "}
+              <strong>modular, maintainable architectures</strong> over quick hacks. I believe that performance is a feature,
+              and code should be documented and tested.
             </p>
-            <div className="about-ctas m-t-20">
-              <Link href="/contact" className="btn btn-primary">
-                Tell me about your app
-                <ArrowRight size={16} />
-              </Link>
-              <Link href="/resume" className="btn btn-outline">
-                View Resume
-              </Link>
-            </div>
-
-            {/* Core Engineering Principles Grid */}
-            <div className="about-principles-grid">
-              <div className="principle-card">
-                <div className="p-icon text-blue">01</div>
-                <h4>Fast, smooth apps</h4>
-                <p>Smooth scrolling and animations, quick loading and less data used.</p>
-              </div>
-              <div className="principle-card">
-                <div className="p-icon text-purple">02</div>
-                <h4>Code that lasts</h4>
-                <p>Tidy, well-organised code that the next developer can pick up easily.</p>
-              </div>
-              <div className="principle-card">
-                <div className="p-icon text-green">03</div>
-                <h4>Easy to work with</h4>
-                <p>A short video update every week, clear milestones and no surprises.</p>
-              </div>
-            </div>
           </div>
 
-          <div className="intro-graphics">
-            <div className="graphic-glow"></div>
-            <div className="profile-badge-card card-glass">
-              {/* Status Badge */}
-              <div className="badge-status-row">
-                <span className="status-indicator">
-                  <span className="status-dot"></span>
-                </span>
-                <span className="status-text">{availability.text}</span>
-              </div>
+          <aside className="profile-card reveal-on-scroll" aria-label="Profile">
+            <span className="profile-light" aria-hidden="true" />
+            <span className="profile-status">
+              <span className="profile-dot" aria-hidden="true" />
+              {availability.text}
+            </span>
+            <span className="profile-avatar" aria-hidden="true">
+              <span className="profile-ring" />
+              AS
+            </span>
+            <h2 className="profile-name">Ashwani Kumar Singh</h2>
+            <span className="profile-role">Senior Flutter Developer</span>
 
-              <div className="initials-avatar">AS</div>
-              <h3>Ashwani Kumar Singh</h3>
-              <span className="profile-subtitle">Senior Flutter Developer</span>
-              
-              <div className="credentials-list-mini">
-                <div className="cred-row">
-                  <Award size={14} className="text-blue" strokeWidth={2.5} />
-                  <span>Rising Star Award Q2 2023</span>
-                </div>
-                <div className="cred-row">
-                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" className="text-blue"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>
-                  <span>1,452+ GitHub Contributions</span>
-                </div>
-                <div className="cred-row">
-                  <BookOpen size={14} className="text-blue" strokeWidth={2.5} />
-                  <span>GFG Rank 36 / 2,297</span>
-                </div>
-              </div>
+            <ul className="profile-creds">
+              {credentials.map((c, i) => (
+                <li key={c.label} style={{ "--i": i } as CSSProperties}>
+                  <span>{c.label}</span>
+                  <strong>{c.value}</strong>
+                </li>
+              ))}
+            </ul>
 
-              <div className="profile-meta-fields">
-                <div className="p-field">
-                  <span className="p-field-lbl">CURRENTLY BUILDING</span>
-                  <span className="p-field-val">ClosePitch (AI SaaS)</span>
+            <dl className="profile-facts">
+              {facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
                 </div>
-                <div className="p-field">
-                  <span className="p-field-lbl">AVAILABILITY</span>
-                  <span className="p-field-val">Fixes, new apps, part-time</span>
-                </div>
-                <div className="p-field">
-                  <span className="p-field-lbl">FAVORITE STACK</span>
-                  <span className="p-field-val">Flutter + Go + AWS</span>
-                </div>
-                <div className="p-field">
-                  <span className="p-field-lbl">RESPONSE TIME</span>
-                  <span className="p-field-val">Within 24 Hours</span>
-                </div>
-              </div>
-            </div>
-          </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </section>
 
-      {/* Timeline Section */}
-      <section className="about-timeline-section">
+      {/* Principles */}
+      <section className="block">
         <div className="container">
-          <div className="section-header">
-            <span className="section-tag">TIMELINE</span>
-            <h2 className="section-title">Professional Milestones</h2>
-            <p className="section-subtitle">
-              A chronological overview of my professional experience and education.
-            </p>
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">How I work</span>
+              <h2 className="section-title">
+                <SplitWords text="What you can" /> <em><SplitWords text="count on." start={3} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">Three things I hold to on every app, whatever its size.</p>
           </div>
-
-          <div className="modern-timeline">
-            <div className="timeline-track"></div>
-            
-            {milestones.map((item, idx) => (
-              <div key={idx} className="timeline-node">
-                <div className="timeline-marker">
-                  <div className="marker-icon-wrapper">
-                    {item.company === "Galgotias University" ? (
-                      <GraduationCap size={16} className="text-purple" />
-                    ) : (
-                      <Briefcase size={16} className="text-blue" strokeWidth={2.5} />
-                    )}
-                  </div>
-                </div>
-                <div className="timeline-body-wrapper">
-                  <div className="timeline-card card-glass">
-                    <div className="timeline-card-header">
-                      <span className="timeline-tag-year">{item.year}</span>
-                      <span className="timeline-tag-loc">{item.location}</span>
-                    </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                </div>
+          <div className="principles">
+            {principles.map((p, i) => (
+              <div key={p.title} className="principle reveal-on-scroll" style={{ "--i": i } as CSSProperties}>
+                <span className="principle-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="principle-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    {PRINCIPLE_ICONS[i]}
+                  </svg>
+                </span>
+                <h3>{p.title}</h3>
+                <p>{p.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Timeline */}
+      <section className="block">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Timeline</span>
+              <h2 className="section-title">
+                <SplitWords text="Where I've" /> <em><SplitWords text="been building." start={2} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">Every role and my degree, newest first.</p>
+          </div>
+          <ExperienceTimeline items={timeline} />
+        </div>
+      </section>
+
+      <ClosingCta
+        title={
+          <>
+            <SplitWords text="Have an app" /> <em><SplitWords text="that needs help?" start={3} /></em>
+          </>
+        }
+        lede="Tell me what you're building or what's going wrong. I reply within 24 hours with how I'd approach it."
+      />
+
       <style jsx>{`
-        .about-page-wrapper {
-          padding-top: 120px;
-          padding-bottom: 80px;
+        .about-page {
+          padding-bottom: 40px;
         }
-        
-        /* Intro */
-        .about-intro-section {
-          padding: 60px 0;
+        .block {
+          padding: 112px 0 0;
         }
-        .intro-grid {
-          display: grid;
-          grid-template-columns: 1.15fr 0.85fr;
-          gap: 60px;
-          align-items: start;
+        .section-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 32px;
+          margin-bottom: 48px;
+          flex-wrap: wrap;
         }
-        .intro-content h1 {
-          font-size: 44px;
-          font-weight: 700;
-          margin-bottom: 24px;
-          line-height: 1.2;
-          background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
+        .section-head .section-title {
+          max-width: 640px;
+          margin-bottom: 0;
         }
-        .large-lead {
-          font-size: 18px;
-          color: var(--text-primary);
-          margin-bottom: 24px;
-          line-height: 1.6;
-        }
-        .intro-content p {
+        .section-aside {
+          max-width: 340px;
           font-size: 15px;
           color: var(--text-secondary);
-          margin-bottom: 16px;
-          line-height: 1.6;
-        }
-        .about-ctas {
-          display: flex;
-          gap: 16px;
         }
 
-        /* Core Engineering Principles Grid */
-        .about-principles-grid {
+        /* Story and profile */
+        .story-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-          margin-top: 48px;
+          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+          gap: 64px;
+          align-items: start;
         }
-        .principle-card {
-          background: rgba(var(--fg-rgb), 0.01);
-          border: 1px solid rgba(var(--fg-rgb), 0.03);
-          border-radius: 12px;
-          padding: 20px;
-          transition: var(--transition-fast);
+        .story p {
+          font-size: 18px;
+          line-height: 1.7;
+          color: var(--text-secondary);
+          margin-bottom: 22px;
         }
-        .principle-card:hover {
-          background: rgba(var(--fg-rgb), 0.03);
-          border-color: rgba(var(--fg-rgb), 0.07);
-          transform: translateY(-2px);
-        }
-        .principle-card .p-icon {
-          font-family: var(--font-headings);
-          font-size: 24px;
-          font-weight: 700;
-          margin-bottom: 12px;
-        }
-        .principle-card h4 {
+        .story .story-lead {
+          font-size: 30px;
+          line-height: 1.3;
+          letter-spacing: -0.03em;
           color: var(--text-primary);
-          font-size: 14px;
-          margin-bottom: 8px;
+          margin: 18px 0 28px;
+        }
+        .story strong {
+          color: var(--text-primary);
           font-weight: 600;
         }
-        .principle-card p {
-          font-size: 12px !important;
-          color: var(--text-secondary) !important;
-          line-height: 1.5 !important;
-          margin: 0 !important;
+        .story :global(a) {
+          color: var(--accent-text);
+          text-decoration: underline;
+          text-decoration-color: var(--accent-line);
+          text-underline-offset: 3px;
+          transition: text-decoration-color 0.2s ease;
+        }
+        .story :global(a:hover) {
+          text-decoration-color: var(--accent);
         }
 
-        /* Profile Badge Card */
-        .intro-graphics {
-          position: relative;
+        .profile-card {
+          --mx: 50%;
+          --my: 0%;
+          position: sticky;
+          top: 104px;
           display: flex;
-          justify-content: flex-end;
-          align-items: start;
-          width: 100%;
-          height: auto;
-          min-height: 480px;
-          padding: 20px 0;
-        }
-        .graphic-glow {
-          position: absolute;
-          width: 260px;
-          height: 260px;
-          background: radial-gradient(circle, rgba(var(--accent-rgb), 0.15) 0%, rgba(var(--accent-rgb), 0.04) 60%, rgba(0,0,0,0) 80%);
-          filter: blur(30px);
-        }
-        .profile-badge-card {
-          width: 100%;
-          max-width: 380px;
-          padding: 36px 24px;
+          flex-direction: column;
+          align-items: center;
           text-align: center;
-          z-index: 2;
-          background: rgba(var(--fg-rgb), 0.02);
-          backdrop-filter: blur(12px);
-          border: 1px solid rgba(var(--fg-rgb), 0.05);
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-          border-radius: 16px;
+          padding: 36px 28px 28px;
+          border: 1px solid var(--border-color);
+          border-radius: 24px;
+          background: var(--bg-secondary);
+          overflow: hidden;
         }
-        .badge-status-row {
+        .profile-light {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(320px 200px at 50% 0%, rgba(var(--accent-rgb), 0.12), transparent 70%),
+            radial-gradient(rgba(var(--fg-rgb), 0.07) 1px, transparent 1px) 0 0 / 18px 18px;
+          mask-image: linear-gradient(180deg, #000 0%, transparent 50%);
+          -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 50%);
+        }
+        .profile-status {
+          position: relative;
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: rgba(var(--accent-rgb), 0.06);
-          border: 1px solid rgba(var(--accent-rgb), 0.15);
-          padding: 6px 14px;
-          border-radius: 20px;
-          margin-bottom: 24px;
-        }
-        .status-indicator {
-          display: inline-flex;
-          width: 8px;
-          height: 8px;
-        }
-        .status-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: var(--accent);
-          box-shadow: 0 0 8px var(--accent);
-        }
-        .status-text {
-          font-size: 10px;
-          font-weight: 700;
+          padding: 6px 12px;
+          border: 1px solid var(--accent-line);
+          border-radius: 999px;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
           color: var(--accent-text);
-          text-transform: uppercase;
-          letter-spacing: 0.05em;
-        }
-
-        .initials-avatar {
-          width: 72px;
-          height: 72px;
-          border-radius: 50%;
-          background: var(--accent);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-family: var(--font-headings);
-          font-weight: 700;
-          font-size: 24px;
-          color: var(--text-primary);
-          margin: 0 auto 16px;
-          border: 2px solid rgba(var(--fg-rgb), 0.1);
-          box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
-        }
-        .profile-badge-card h3 {
-          font-size: 18px;
-          margin-bottom: 6px;
-          font-weight: 600;
-        }
-        .profile-badge-card .profile-subtitle {
-          font-size: 12px;
-          color: var(--text-secondary);
-          display: block;
           margin-bottom: 24px;
         }
-        .credentials-list-mini {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 12px;
-          text-align: center;
-          border-top: 1px solid var(--border-color);
-          padding-top: 20px;
-          margin-bottom: 8px;
+        .profile-dot {
+          position: relative;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent);
         }
-        .cred-row {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 10px;
-          font-size: 13px;
-          color: var(--text-secondary);
+        .profile-dot::after {
+          content: "";
+          position: absolute;
+          inset: -4px;
+          border-radius: 50%;
+          border: 1px solid var(--accent);
+          animation: ping 2s ease-out infinite;
         }
-        .profile-meta-fields {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 16px;
-          text-align: center;
-          border-top: 1px solid var(--border-color);
-          padding-top: 20px;
-        }
-        .p-field {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 4px;
-        }
-        .p-field-lbl {
-          font-size: 10px;
+        .profile-avatar {
+          position: relative;
+          display: grid;
+          place-items: center;
+          width: 96px;
+          height: 96px;
+          border-radius: 50%;
+          font-size: 30px;
           font-weight: 700;
-          letter-spacing: 0.05em;
-          color: var(--text-muted);
-          text-transform: uppercase;
+          letter-spacing: -0.03em;
+          color: var(--accent-ink);
+          background: var(--accent);
+          margin-bottom: 20px;
         }
-        .p-field-val {
+        .profile-ring {
+          position: absolute;
+          inset: -8px;
+          border-radius: 50%;
+          border: 1px dashed var(--accent-line);
+          animation: spin 18s linear infinite;
+        }
+        .profile-name {
+          position: relative;
+          font-size: 22px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          margin-bottom: 4px;
+        }
+        .profile-role {
+          position: relative;
           font-size: 14px;
+          color: var(--text-secondary);
+          margin-bottom: 24px;
+        }
+        .profile-creds {
+          list-style: none;
+          width: 100%;
+          padding: 0;
+          margin: 0 0 8px;
+          border-top: 1px solid var(--border-color);
+        }
+        .profile-creds li {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 12px 0;
+          border-bottom: 1px solid var(--border-color);
+          font-size: 14px;
+          text-align: left;
+          opacity: 0;
+          transform: translateX(-8px);
+          transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i) * 90ms + 250ms);
+        }
+        .profile-card.in-view .profile-creds li {
+          opacity: 1;
+          transform: none;
+        }
+        .profile-creds span {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          padding-top: 2px;
+        }
+        .profile-creds strong {
+          font-weight: 600;
           color: var(--text-primary);
-          font-weight: 500;
-          font-family: var(--font-headings);
+          text-align: right;
+        }
+        .profile-facts {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 18px 16px;
+          margin: 16px 0 0;
+          text-align: left;
+        }
+        .profile-facts dt {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 4px;
+        }
+        .profile-facts dd {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--text-primary);
+          line-height: 1.35;
         }
 
-        /* Timeline */
-        .about-timeline-section {
-          padding: 60px 0 100px;
-          border-top: 1px solid var(--border-color);
+        /* Principles */
+        .principles {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
         }
-        .modern-timeline {
+        .principle {
           position: relative;
-          max-width: 900px;
-          margin: 60px auto 0;
-          padding-left: 70px;
+          padding: 32px 28px;
+          border: 1px solid var(--border-color);
+          border-radius: 22px;
+          background: var(--bg-secondary);
+          overflow: hidden;
+          transition-delay: calc(var(--i) * 90ms);
         }
-        .timeline-track {
+        .principle::after {
+          content: "";
           position: absolute;
-          top: 10px;
-          left: 30px;
-          width: 2px;
-          height: calc(100% - 20px);
-          background: linear-gradient(to bottom, 
-            var(--accent-blue) 0%, 
-            var(--accent-purple) 50%, 
-            rgba(var(--fg-rgb), 0.05) 100%
-          );
+          left: 0;
+          bottom: 0;
+          height: 2px;
+          width: 100%;
+          background: var(--accent);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .timeline-node {
-          position: relative;
-          margin-bottom: 40px;
+        .principle:hover {
+          border-color: var(--accent-line);
         }
-        .timeline-node:last-child {
-          margin-bottom: 0;
+        .principle:hover::after {
+          transform: scaleX(1);
         }
-        .timeline-marker {
+        .principle-num {
           position: absolute;
           top: 24px;
-          left: -70px;
-          width: 60px;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          z-index: 2;
-        }
-        .marker-icon-wrapper {
-          width: 36px;
-          height: 36px;
-          border-radius: 50%;
-          background: var(--bg-tertiary);
-          border: 2px solid var(--accent-blue-border);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          box-shadow: 0 0 15px rgba(var(--accent-rgb), 0.2);
-          transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .timeline-node:hover .marker-icon-wrapper {
-          transform: scale(1.15);
-          border-color: var(--accent-blue);
-          box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.4);
-        }
-        .timeline-body-wrapper {
-          position: relative;
-        }
-        .timeline-card {
-          padding: 28px 32px;
-          border-radius: 16px;
-          background: rgba(var(--fg-rgb), 0.01);
-          border: 1px solid rgba(var(--fg-rgb), 0.03);
-          transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                      border-color 0.3s ease, 
-                      background-color 0.3s ease,
-                      box-shadow 0.3s ease;
-        }
-        .timeline-card:hover {
-          transform: translateX(8px);
-          background: rgba(var(--fg-rgb), 0.02);
-          border-color: rgba(var(--accent-rgb), 0.15);
-          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-        }
-        .timeline-card-header {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          margin-bottom: 14px;
-          flex-wrap: wrap;
-        }
-        .timeline-tag-year {
-          font-size: 11px;
-          font-weight: 700;
-          color: var(--accent-blue-light);
-          background: rgba(var(--accent-rgb), 0.08);
-          border: 1px solid rgba(var(--accent-rgb), 0.15);
-          padding: 4px 10px;
-          border-radius: 12px;
-          text-transform: uppercase;
-          letter-spacing: 0.03em;
-        }
-        .timeline-tag-loc {
+          right: 28px;
+          font-family: var(--font-mono);
           font-size: 12px;
           color: var(--text-muted);
         }
-        .timeline-card h3 {
-          font-size: 20px;
-          font-weight: 600;
-          color: var(--text-primary);
-          margin-bottom: 12px;
-          line-height: 1.3;
+        .principle-icon {
+          display: grid;
+          place-items: center;
+          width: 52px;
+          height: 52px;
+          border-radius: 16px;
+          color: var(--accent-text);
+          background: rgba(var(--accent-rgb), 0.08);
+          margin-bottom: 32px;
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .timeline-card p {
-          font-size: 14px;
-          color: var(--text-secondary);
+        .principle:hover .principle-icon {
+          transform: translateY(-4px) rotate(-6deg);
+        }
+        .principle h3 {
+          font-size: 22px;
+          font-weight: 600;
+          letter-spacing: -0.03em;
+          margin-bottom: 10px;
+        }
+        .principle p {
+          font-size: 15px;
           line-height: 1.6;
-          margin: 0;
+          color: var(--text-secondary);
         }
 
+        @keyframes ping {
+          0% {
+            transform: scale(0.6);
+            opacity: 0.9;
+          }
+          100% {
+            transform: scale(1.8);
+            opacity: 0;
+          }
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .profile-dot::after,
+          .profile-ring {
+            animation: none;
+          }
+          .profile-creds li {
+            opacity: 1;
+            transform: none;
+            transition: none;
+          }
+          .principle:hover .principle-icon {
+            transform: none;
+          }
+        }
         @media (max-width: 1024px) {
-          .intro-grid {
+          .story-grid {
             grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 48px;
           }
-          .intro-graphics {
-            height: auto;
-            min-height: auto;
-            padding: 20px 0;
-            justify-content: center;
+          .profile-card {
+            position: relative;
+            top: 0;
+            max-width: 480px;
           }
-          .about-principles-grid {
-            grid-template-columns: repeat(2, 1fr);
+          .principles {
+            grid-template-columns: 1fr;
           }
         }
         @media (max-width: 768px) {
-          .about-principles-grid {
-            grid-template-columns: 1fr;
+          .block {
+            padding-top: 80px;
           }
-          .modern-timeline {
-            padding-left: 50px;
+          .story .story-lead {
+            font-size: 24px;
           }
-          .timeline-track {
-            left: 20px;
-          }
-          .timeline-marker {
-            left: -50px;
-            width: 40px;
-          }
-          .marker-icon-wrapper {
-            width: 32px;
-            height: 32px;
-          }
-          .timeline-card {
-            padding: 22px 24px;
-          }
-          .timeline-card h3 {
-            font-size: 18px;
-          }
-        }
-        @media (max-width: 600px) {
-          .intro-content h1 {
-            font-size: 32px;
-          }
-          .about-ctas {
-            flex-direction: column;
-            width: 100%;
-          }
-          .about-ctas .btn {
-            width: 100%;
+          .story p {
+            font-size: 16px;
           }
         }
       `}</style>
