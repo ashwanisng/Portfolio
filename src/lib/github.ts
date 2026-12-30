@@ -54,15 +54,51 @@ export function parseContributions(html: string): { total?: number; days: Contri
   return { total, days };
 }
 
+// Exported for tests: reads the JSON from github-contributions-api.jogruber.de, a public mirror of the same calendar.
+export function parseContributionsJson(json: string): { total?: number; days: ContributionDay[] } {
+  try {
+    const data = JSON.parse(json) as {
+      total?: { lastYear?: unknown };
+      contributions?: { date?: unknown; count?: unknown; level?: unknown }[];
+    };
+    const days = (data.contributions ?? [])
+      .filter((d) => typeof d.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d.date as string))
+      .map((d) => ({
+        date: d.date as string,
+        count: typeof d.count === "number" ? d.count : 0,
+        level: typeof d.level === "number" ? Math.max(0, Math.min(4, d.level)) : 0
+      }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+    const total = typeof data.total?.lastYear === "number" ? data.total.lastYear : undefined;
+    return { total, days };
+  } catch {
+    return { days: [] };
+  }
+}
+
+// GitHub's own calendar first; if GitHub refuses the build server or its markup changes, the public mirror.
+async function getCalendar(user: string): Promise<{ total?: number; days: ContributionDay[] } | undefined> {
+  const html = await getText(`https://github.com/users/${user}/contributions`, "text/html");
+  if (html) {
+    const parsed = parseContributions(html);
+    if (parsed.days.length >= 300) return parsed;
+  }
+  const json = await getText(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`, "application/json");
+  if (json) {
+    const parsed = parseContributionsJson(json);
+    if (parsed.days.length >= 300) return parsed;
+  }
+  return undefined; // no full year from either source, so the section stays hidden
+}
+
 export async function getGitHubActivity(user: string): Promise<GitHubActivity | undefined> {
   const [calendar, profile] = await Promise.all([
-    getText(`https://github.com/users/${user}/contributions`, "text/html"),
+    getCalendar(user),
     getText(`https://api.github.com/users/${user}`, "application/vnd.github+json")
   ]);
   if (!calendar) return undefined;
 
-  const { total, days } = parseContributions(calendar);
-  if (days.length < 300) return undefined; // not a full year: GitHub changed its markup, so hide the section
+  const { total, days } = calendar;
 
   let followers: number | undefined;
   let publicRepos: number | undefined;
