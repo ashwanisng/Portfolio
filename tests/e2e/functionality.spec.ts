@@ -306,3 +306,27 @@ test("booking bar slides up after the hero with call, WhatsApp and email", async
   await expect(chat).toHaveAttribute("href", /wa\.me|whatsapp\.com/);
   await expect(chat).toHaveAttribute("target", "_blank");
 });
+
+test.describe("services page", () => {
+  test("pointing at or arrowing to a service shows it in the panel", async ({ page }) => {
+    await page.goto("/services");
+    const payments = page.getByRole("tab", { name: /Payments & checkout/ });
+    await payments.hover();
+    await expect(payments).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator("#service-panel h3")).toHaveText("Payments & checkout");
+    await payments.focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(page.locator("#service-panel h3")).toHaveText("Live data & trading screens");
+  });
+
+  test("a question opens and closes its answer", async ({ page }) => {
+    await page.goto("/services");
+    const q = page.getByRole("button", { name: "Do you sign NDAs?" });
+    await expect(q).toHaveAttribute("aria-expanded", "false");
+    await q.click();
+    await expect(q).toHaveAttribute("aria-expanded", "true");
+    await expect(page.getByText("We can sign an NDA")).toBeVisible();
+    await q.click();
+    await expect(q).toHaveAttribute("aria-expanded", "false");
+  });
+});

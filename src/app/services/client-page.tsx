@@ -1,14 +1,64 @@
 "use client";
 
 import availability from "../../config/availability.json";
-import { useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { logFirebaseEvent } from "../../lib/firebase";
+import PageIntro from "../../components/PageIntro";
+import StatStrip, { type Stat } from "../../components/StatStrip";
+import ClosingCta from "../../components/ClosingCta";
+import SplitWords from "../../components/SplitWords";
+
+// Small line icons drawn here, one per service, in the order the services are listed.
+const SERVICE_ICONS: ReactNode[] = [
+  // AI features: a spark
+  <path key="ai" d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z" />,
+  // Check-up: a pulse line
+  <path key="fix" d="M3 12h4l2-5 4 10 2-5h6" />,
+  // Payments: a card
+  <g key="pay">
+    <rect x="3" y="6" width="18" height="12" rx="2.5" />
+    <path d="M3 10h18M7 14.5h4" />
+  </g>,
+  // Live data: a rising chart
+  <path key="live" d="M4 18l5-6 4 3 7-9M15 6h5v5" />,
+  // Upgrade: two arrows going round
+  <path key="up" d="M20 11a8 8 0 0 0-14.3-4.6L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.6L20 16M20 20v-4h-4" />,
+  // New app: a phone
+  <g key="new">
+    <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
+    <path d="M11 18.5h2" />
+  </g>,
+  // Part-time: two people
+  <g key="team">
+    <circle cx="9" cy="8.5" r="3" />
+    <path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5" />
+    <circle cx="17" cy="9.5" r="2.4" />
+    <path d="M16 14.6c2.4-.2 4 1.1 4.6 3.9" />
+  </g>
+];
+
+// Icons for the four things users notice, in order.
+const IMPROVE_ICONS: ReactNode[] = [
+  // Opens faster: a bolt
+  <path key="open" d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8z" />,
+  // Loads faster: a cloud with an arrow down
+  <path key="load" d="M7 17.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8M12 11v9M9 17l3 3 3-3" />,
+  // Scrolls smoothly: a wave
+  <path key="scroll" d="M2.5 12c2.5-4 4.5-4 7 0s4.5 4 7 0 4.5-4 5 0" />,
+  // Crashes less: a shield with a tick
+  <path key="crash" d="M12 2.8 4.5 5.8v5.4c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10V5.8L12 2.8zM8.8 12l2.2 2.2 4.4-4.6" />
+];
 
 export default function ClientServicesPage() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(hoverTimer.current), []);
 
   const checkupPrice = availability.checkupPriceIndia
     ? `${availability.checkupPriceIntl} (${availability.checkupPriceIndia} in India)`
@@ -174,326 +224,406 @@ export default function ClientServicesPage() {
     });
   };
 
-  return (
-    <div className="services-page-wrapper">
-      
-      {/* Services Title Header */}
-      <section className="services-title-header">
-        <div className="container">
-          <span className="section-tag">SERVICES</span>
-          <h1>Help for your iPhone and Android app</h1>
-          <p className="subtitle">Fix • Improve • Build • Add AI</p>
-        </div>
-      </section>
+  // Pointing at a service with a mouse shows it after a short pause, so sweeping across the
+  // list on the way somewhere else doesn't flick the panel. Taps and keys pick at once.
+  const previewService = (e: PointerEvent<HTMLButtonElement>, idx: number) => {
+    if (e.pointerType !== "mouse") return;
+    window.clearTimeout(hoverTimer.current);
+    hoverTimer.current = window.setTimeout(() => setActiveIdx(idx), 120);
+  };
+  const cancelPreview = () => window.clearTimeout(hoverTimer.current);
 
-      {/* Mission Control Command Center UI */}
-      <section className="command-center-section">
+  const onServiceKey = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const last = serviceOfferings.length - 1;
+    let next = -1;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = idx === last ? 0 : idx + 1;
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = idx === 0 ? last : idx - 1;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = last;
+    if (next < 0) return;
+    e.preventDefault();
+    window.clearTimeout(hoverTimer.current);
+    handleServiceSelect(next);
+    tabRefs.current[next]?.focus();
+  };
+
+  // A soft light follows the pointer across the details panel
+  const onPanelMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = panelRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
+
+  const steps = [
+    { title: "Free call", desc: "We talk about your app, your goals, your deadline and your budget." },
+    { title: "Fixed plan", desc: "You get a written plan with milestones and a fixed price." },
+    { title: "Building", desc: "I do the work and send you a short video and a test version every week." },
+    { title: "Testing", desc: "I test on real iPhones and Android phones and fix what I find." },
+    { title: "Launch", desc: "I publish to the App Store and Google Play for you." },
+    { title: "Support", desc: "I watch for crashes after launch and fix anything urgent." }
+  ];
+
+  const improvements = [
+    { title: "Opens faster", desc: "Lighter images and less work at launch, so the app opens quickly." },
+    { title: "Loads faster", desc: "Data is saved on the phone and sent in smaller pieces, so screens load quickly even on weak internet." },
+    { title: "Scrolls smoothly", desc: "Screens are reworked so scrolling and animations don't stutter or freeze." },
+    { title: "Crashes less", desc: "Crash reports are set up and the causes fixed, so fewer users see the app close on them." }
+  ];
+
+  const plans = [
+    {
+      title: "One-off job",
+      desc: "A check-up, a fix, payments, or a new feature.",
+      specs: [
+        ["Price", checkupPrice ? `Fixed, from ${checkupPrice}` : "Fixed, agreed up front"],
+        ["Timeline", "Agreed before I start"],
+        ["Best for", "A clear problem to solve"]
+      ]
+    },
+    {
+      title: "Part-time developer",
+      desc: "Steady progress on an app that keeps growing.",
+      specs: [
+        ["Deadlines", "Agreed with you up front"],
+        ["Price", "Monthly retainer"],
+        ["Best for", "Teams shipping every week"]
+      ]
+    },
+    {
+      title: "New app",
+      desc: "From idea to the App Store and Google Play.",
+      specs: [
+        ["Timeline", "6 – 10 weeks"],
+        ["Price", "Fixed, agreed up front"],
+        ["Best for", "Founders launching something new"]
+      ]
+    }
+  ];
+
+  const slug = (text: string) => text.toLowerCase().replace(/ /g, "-");
+
+  const bookingHref = availability.bookingUrl || "/contact";
+  const bookingLabel = availability.bookingUrl ? "Book a free call" : "Tell me about your app";
+
+  // The lowest fixed price, read from the same setting the price lines use
+  const priceParts = (availability.checkupPriceIntl || "").match(/^(\D*)([\d,]+)/);
+  const stats: Stat[] = [
+    { value: serviceOfferings.length, label: "Ways I can help" },
+    ...(priceParts ? [{ value: Number(priceParts[2].replace(/,/g, "")), prefix: priceParts[1], label: "Fixed prices from" }] : []),
+    { value: 24, suffix: "h", label: "Reply time" },
+    { value: steps.length, label: "Steps, call to launch" }
+  ];
+
+  return (
+    <div className="services-page">
+      <PageIntro
+        tag="Services"
+        title={
+          <>
+            <SplitWords text="Help for your app," /> <em><SplitWords text="from fixes to AI." start={4} /></em>
+          </>
+        }
+        lede="I fix, improve and build iPhone and Android apps in Flutter, and add AI features your users will actually use. Every job has a fixed price, agreed before I start."
+        actions={
+          <>
+            <a
+              href={bookingHref}
+              target={availability.bookingUrl ? "_blank" : undefined}
+              rel={availability.bookingUrl ? "noopener noreferrer" : undefined}
+              className="btn btn-primary"
+              onClick={() => logFirebaseEvent("click_services_intro_cta", {})}
+            >
+              {bookingLabel}
+              <ArrowRight size={16} />
+            </a>
+            <Link href="/projects" className="btn btn-outline">
+              See my work
+            </Link>
+          </>
+        }
+      >
+        <StatStrip stats={stats} />
+      </PageIntro>
+
+      {/* Services: a list beside one details panel */}
+      <section className="block svc-block">
         <div className="container">
-          <div className="command-center-panel card-glass">
-            
-            {/* Left Panel: Navigation Directory */}
-            <div className="cc-sidebar">
-              <span className="cc-header-lbl font-mono">WHAT I CAN DO</span>
-              <div className="cc-selector-list">
-                {serviceOfferings.map((service, idx) => {
-                  const isActive = activeIdx === idx;
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => handleServiceSelect(idx)}
-                      className={`cc-selector-btn ${isActive ? "active " + service.colorTheme : ""}`}
-                    >
-                      <span className="selector-icon">{isActive ? "▶" : " "}</span>
-                      <span className="selector-text">{service.title}</span>
-                    </button>
-                  );
-                })}
-              </div>
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">What I can do</span>
+              <h2 className="section-title">
+                <SplitWords text="Seven ways" /> <em><SplitWords text="I can help." start={2} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">
+              Point at a service to see what it includes, what it costs and where I&apos;ve done it before.
+            </p>
+          </div>
+
+          <div className="svc-board">
+            <div className="svc-rail" role="tablist" aria-label="Services" aria-orientation="vertical">
+              {serviceOfferings.map((service, idx) => {
+                const on = activeIdx === idx;
+                return (
+                  <button
+                    key={service.title}
+                    ref={(el) => {
+                      tabRefs.current[idx] = el;
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`svc-tab-${idx}`}
+                    aria-selected={on}
+                    aria-controls="service-panel"
+                    tabIndex={on ? 0 : -1}
+                    className={`svc-row ${on ? "on" : ""}`}
+                    onClick={() => {
+                      window.clearTimeout(hoverTimer.current);
+                      handleServiceSelect(idx);
+                    }}
+                    onPointerEnter={(e) => previewService(e, idx)}
+                    onPointerLeave={cancelPreview}
+                    onKeyDown={(e) => onServiceKey(e, idx)}
+                  >
+                    <span className="svc-row-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <span className="svc-row-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        {SERVICE_ICONS[idx % SERVICE_ICONS.length]}
+                      </svg>
+                    </span>
+                    <span className="svc-row-text">
+                      <span className="svc-row-title">{service.title}</span>
+                      <span className="svc-row-meta">{service.timeline}</span>
+                    </span>
+                    <span className="svc-row-chev" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" width="14" height="14">
+                        <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Right Panel: Spec Console */}
-            <div className={`cc-spec-board ${activeService.colorTheme}`}>
-              <div className="cc-spec-header">
-                <span className="cc-header-lbl font-mono">DETAILS</span>
-                <h2>{activeService.title}</h2>
-              </div>
+            <div
+              ref={panelRef}
+              id="service-panel"
+              role="tabpanel"
+              aria-labelledby={`svc-tab-${activeIdx}`}
+              className="svc-console"
+              onPointerMove={onPanelMove}
+            >
+              <span className="svc-light" aria-hidden="true" />
+              <div key={activeIdx} className="svc-console-body">
+                <div className="svc-console-top">
+                  <span className="svc-badge">
+                    Service · {String(activeIdx + 1).padStart(2, "0")} / {String(serviceOfferings.length).padStart(2, "0")}
+                  </span>
+                  <span className="svc-console-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                      {SERVICE_ICONS[activeIdx % SERVICE_ICONS.length]}
+                    </svg>
+                  </span>
+                </div>
 
-              <div className="cc-spec-grid" key={activeIdx}>
-                
-                {/* Meta details column */}
-                <div className="cc-spec-meta-col">
-                  <div className="cc-meta-item">
-                    <span className="cc-meta-lbl font-mono">TIMELINE</span>
-                    <span className="cc-meta-val">{activeService.timeline}</span>
+                <h3 className="svc-console-title">{activeService.title}</h3>
+                <p className="svc-outcome">{activeService.outcome}</p>
+
+                <dl className="svc-facts">
+                  <div>
+                    <dt>Timeline</dt>
+                    <dd>{activeService.timeline}</dd>
                   </div>
-
-                  <div className="cc-meta-item">
-                    <span className="cc-meta-lbl font-mono">PRICE</span>
-                    <span className="cc-meta-val">{activeService.price}</span>
+                  <div>
+                    <dt>Price</dt>
+                    <dd>{activeService.price}</dd>
                   </div>
-
-                  <div className="cc-meta-item">
-                    <span className="cc-meta-lbl font-mono">BEST FOR</span>
-                    <span className="cc-meta-val">{activeService.bestFor}</span>
+                  <div>
+                    <dt>Best for</dt>
+                    <dd>{activeService.bestFor}</dd>
                   </div>
+                </dl>
 
-                  <div className="cc-meta-item">
-                    <span className="cc-meta-lbl font-mono">WHAT YOU GET</span>
-                    <span className="cc-meta-val text-primary">{activeService.outcome}</span>
+                <div className="svc-cols">
+                  <div>
+                    <span className="svc-label">Includes</span>
+                    <ul className="svc-checklist">
+                      {activeService.deliverables.map((item, dIdx) => (
+                        <li key={item} style={{ "--i": dIdx } as CSSProperties}>
+                          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                            <path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
                   {activeService.proof && (
-                    <div className="cc-meta-item cc-proof-item">
-                      <span className="cc-meta-lbl font-mono text-emerald">DONE BEFORE</span>
-                      <span className="cc-meta-val">{activeService.proof}</span>
+                    <div className="svc-proof">
+                      <span className="svc-label">Done before</span>
+                      <p>{activeService.proof}</p>
                     </div>
                   )}
                 </div>
 
-                {/* Deliverables column */}
-                <div className="cc-spec-deliverables-col">
-                  <span className="cc-meta-lbl font-mono">INCLUDES</span>
-                  <ul className="cc-checklist">
-                    {activeService.deliverables.map((item, dIdx) => (
-                      <li key={dIdx}>
-                        <span className="cc-check-icon">✓</span>
-                        <span>{item}</span>
-                      </li>
+                <div className="svc-console-foot">
+                  <Link
+                    href={`/contact?service=${slug(activeService.title)}`}
+                    className="btn btn-primary btn-sm"
+                    onClick={() => logFirebaseEvent("click_service_contact", { service: activeService.title })}
+                  >
+                    Tell me about your app
+                    <ArrowRight size={14} />
+                  </Link>
+                  <span className="svc-dots" aria-hidden="true">
+                    {serviceOfferings.map((s, i) => (
+                      <span key={s.title} className={i === activeIdx ? "on" : ""} />
                     ))}
-                  </ul>
+                  </span>
                 </div>
-
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-              {/* Action Button inside Cockpit */}
-              <div className="cc-spec-footer">
+      {/* How a project runs */}
+      <section className="block">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">How it works</span>
+              <h2 className="section-title">
+                <SplitWords text="From first message" /> <em><SplitWords text="to finished app." start={3} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">Clear steps, so you always know what&apos;s happening and what comes next.</p>
+          </div>
+
+          <div className="steps-wrap reveal-on-scroll">
+            <span className="steps-line" aria-hidden="true" />
+            <ol className="steps">
+            {steps.map((step, i) => (
+              <li key={step.title} className="step" style={{ "--i": i } as CSSProperties}>
+                <span className="step-dot" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </li>
+            ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* What users notice */}
+      <section className="block">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">What I improve</span>
+              <h2 className="section-title">
+                <SplitWords text="Things your users" /> <em><SplitWords text="will notice." start={3} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">A faster, steadier app keeps more of your users and makes more of them pay.</p>
+          </div>
+
+          <div className="improve-grid">
+            {improvements.map((item, i) => (
+              <div key={item.title} className="improve-card reveal-on-scroll" style={{ "--i": i } as CSSProperties}>
+                <span className="improve-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    {IMPROVE_ICONS[i]}
+                  </svg>
+                </span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Ways to work together */}
+      <section className="block">
+        <div className="container">
+          <div className="section-head reveal-on-scroll">
+            <div>
+              <span className="section-tag">Ways to work together</span>
+              <h2 className="section-title">
+                <SplitWords text="Pick what" /> <em><SplitWords text="fits you." start={2} /></em>
+              </h2>
+            </div>
+            <p className="section-aside">Start small with a one-off job, or keep me on your team every month.</p>
+          </div>
+
+          <div className="plans-grid">
+            {plans.map((plan, i) => (
+              <div key={plan.title} className="plan-card reveal-on-scroll" style={{ "--i": i } as CSSProperties}>
+                <span className="plan-num">Option {String(i + 1).padStart(2, "0")}</span>
+                <h3>{plan.title}</h3>
+                <p className="plan-desc">{plan.desc}</p>
+                <dl className="plan-specs">
+                  {plan.specs.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <Link
-                  href={`/contact?service=${activeService.title.toLowerCase().replace(/ /g, "-")}`}
-                  className="cc-action-btn card-glass"
-                  onClick={() => logFirebaseEvent("click_service_contact", { service: activeService.title })}
+                  href={`/contact?service=${slug(plan.title)}`}
+                  className="plan-link"
+                  onClick={() => logFirebaseEvent("click_plan_contact", { plan: plan.title })}
                 >
-                  <span>Tell me about your app</span>
+                  Ask about this
                   <ArrowRight size={14} />
                 </Link>
               </div>
-
-            </div>
-
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Engineering Process Roadmap */}
-      <section className="process-roadmap-section">
-        <div className="container">
-          <div className="section-header text-center m-b-50">
-            <span className="section-tag">HOW IT WORKS</span>
-            <h2 className="section-title">From first message to finished app</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Clear steps, so you always know what&apos;s happening and what comes next.
-            </p>
-          </div>
-
-          <div className="process-flow-row">
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">01</span>
-              <h4>Free call</h4>
-              <p>We talk about your app, your goals, your deadline and your budget.</p>
-            </div>
-            <div className="process-arrow">&rarr;</div>
-            
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">02</span>
-              <h4>Fixed plan</h4>
-              <p>You get a written plan with milestones and a fixed price.</p>
-            </div>
-            <div className="process-arrow">&rarr;</div>
-
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">03</span>
-              <h4>Building</h4>
-              <p>I do the work and send you a short video and a test version every week.</p>
-            </div>
-            <div className="process-arrow">&rarr;</div>
-
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">04</span>
-              <h4>Testing</h4>
-              <p>I test on real iPhones and Android phones and fix what I find.</p>
-            </div>
-            <div className="process-arrow">&rarr;</div>
-
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">05</span>
-              <h4>Launch</h4>
-              <p>I publish to the App Store and Google Play for you.</p>
-            </div>
-            <div className="process-arrow">&rarr;</div>
-
-            <div className="process-step card-glass">
-              <span className="step-num font-mono">06</span>
-              <h4>Support</h4>
-              <p>I watch for crashes after launch and fix anything urgent.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Real Metrics Indicators */}
-      <section className="metrics-dashboard-section">
-        <div className="container">
-          <div className="section-header text-center m-b-50">
-            <span className="section-tag">WHAT I IMPROVE</span>
-            <h2 className="section-title">Things your users will notice</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              A faster, steadier app keeps more of your users and makes more of them pay.
-            </p>
-          </div>
-
-          <div className="metrics-grid">
-            <div className="metric-item-card card-glass">
-              <div className="metric-header">
-                <span className="metric-arrow text-emerald">&darr;</span>
-                <h3>Opens faster</h3>
-              </div>
-              <p>Lighter images and less work at launch, so the app opens quickly.</p>
-            </div>
-
-            <div className="metric-item-card card-glass">
-              <div className="metric-header">
-                <span className="metric-arrow text-emerald">&darr;</span>
-                <h3>Loads faster</h3>
-              </div>
-              <p>Data is saved on the phone and sent in smaller pieces, so screens load quickly even on weak internet.</p>
-            </div>
-
-            <div className="metric-item-card card-glass">
-              <div className="metric-header">
-                <span className="metric-arrow text-blue">&uarr;</span>
-                <h3>Scrolls smoothly</h3>
-              </div>
-              <p>Screens are reworked so scrolling and animations don&apos;t stutter or freeze.</p>
-            </div>
-
-            <div className="metric-item-card card-glass">
-              <div className="metric-header">
-                <span className="metric-arrow text-blue">&uarr;</span>
-                <h3>Crashes less</h3>
-              </div>
-              <p>Crash reports are set up and the causes fixed, so fewer users see the app close on them.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* macOS Window Card Engagement Models */}
-      <section className="engagement-models-section">
-        <div className="container">
-          <div className="section-header text-center m-b-50">
-            <span className="section-tag">WAYS TO WORK TOGETHER</span>
-            <h2 className="section-title">Pick what fits you</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Start small with a one-off job, or keep me on your team every month.
-            </p>
-          </div>
-
-          <div className="macos-grid">
-            
-            {/* macOS Card 1 */}
-            <div className="macos-card card-glass">
-              <div className="macos-titlebar">
-                <div className="macos-dots">
-                  <span className="dot red"></span>
-                  <span className="dot yellow"></span>
-                  <span className="dot green"></span>
-                </div>
-                <span className="macos-title font-mono">Option 1</span>
-              </div>
-              <div className="macos-content">
-                <h3>ONE-OFF JOB</h3>
-                <p className="macos-subtitle-desc">A check-up, a fix, payments, or a new feature.</p>
-                <div className="macos-divider"></div>
-                <ul className="macos-specs">
-                  <li><strong>Price:</strong> {checkupPrice ? `Fixed, from ${checkupPrice}` : "Fixed, agreed up front"}</li>
-                  <li><strong>Timeline:</strong> Agreed before I start</li>
-                  <li><strong>Best for:</strong> A clear problem to solve</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* macOS Card 2 */}
-            <div className="macos-card card-glass">
-              <div className="macos-titlebar">
-                <div className="macos-dots">
-                  <span className="dot red"></span>
-                  <span className="dot yellow"></span>
-                  <span className="dot green"></span>
-                </div>
-                <span className="macos-title font-mono">Option 2</span>
-              </div>
-              <div className="macos-content">
-                <h3>PART-TIME DEVELOPER</h3>
-                <p className="macos-subtitle-desc">Steady progress on an app that keeps growing.</p>
-                <div className="macos-divider"></div>
-                <ul className="macos-specs">
-                  <li><strong>Deadlines:</strong> Agreed with you up front</li>
-                  <li><strong>Price:</strong> Monthly retainer</li>
-                  <li><strong>Best for:</strong> Teams shipping every week</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* macOS Card 3 */}
-            <div className="macos-card card-glass">
-              <div className="macos-titlebar">
-                <div className="macos-dots">
-                  <span className="dot red"></span>
-                  <span className="dot yellow"></span>
-                  <span className="dot green"></span>
-                </div>
-                <span className="macos-title font-mono">Option 3</span>
-              </div>
-              <div className="macos-content">
-                <h3>NEW APP</h3>
-                <p className="macos-subtitle-desc">From idea to the App Store and Google Play.</p>
-                <div className="macos-divider"></div>
-                <ul className="macos-specs">
-                  <li><strong>Timeline:</strong> 6 – 10 weeks</li>
-                  <li><strong>Price:</strong> Fixed, agreed up front</li>
-                  <li><strong>Best for:</strong> Founders launching something new</li>
-                </ul>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Founder FAQ Accordion */}
-      <section className="faq-section">
-        <div className="container">
-          <div className="section-header text-center m-b-50">
+      {/* FAQ */}
+      <section className="block">
+        <div className="container faq-layout">
+          <div className="faq-head reveal-on-scroll">
             <span className="section-tag">FAQ</span>
-            <h2 className="section-title">Common questions</h2>
-            <p className="section-subtitle" style={{ margin: "0 auto" }}>
-              Straight answers to what business owners and teams usually ask me first.
-            </p>
+            <h2 className="section-title">
+              <SplitWords text="Common questions," /> <em><SplitWords text="straight answers." start={2} /></em>
+            </h2>
+            <p className="section-aside">What business owners and teams usually ask me first.</p>
           </div>
 
           <div className="faq-list">
             {faqData.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={idx} className="faq-item card-glass">
-                  <button onClick={() => toggleFaq(idx)} className="faq-question-row">
-                    <h3>{faq.q}</h3>
-                    {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
-                  </button>
-                  {isOpen && (
-                    <div className="faq-answer-row reveal-tab">
+                <div key={faq.q} className={`faq-item ${isOpen ? "open" : ""}`}>
+                  <h3>
+                    <button
+                      type="button"
+                      id={`faq-q-${idx}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-a-${idx}`}
+                      onClick={() => toggleFaq(idx)}
+                      className="faq-q"
+                    >
+                      <span>{faq.q}</span>
+                      <ChevronDown size={18} className="faq-chev" aria-hidden="true" />
+                    </button>
+                  </h3>
+                  <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`} className="faq-a">
+                    <div className="faq-a-inner" aria-hidden={!isOpen}>
                       <p>{faq.a}</p>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
@@ -501,662 +631,895 @@ export default function ClientServicesPage() {
         </div>
       </section>
 
-      {/* Availability Panel Console */}
-      <section className="availability-section">
+      {/* Current status */}
+      <section className="block status-block">
         <div className="container">
-          <div className="availability-panel card-glass">
-            <div className="av-header">
-              <span className="av-dot"></span>
-              <span className="av-title font-mono">CURRENT STATUS</span>
-            </div>
-            <div className="av-grid">
-              <div className="av-item">
-                <span className="av-lbl font-mono">AVAILABILITY</span>
-                <span className="av-val text-emerald">{availability.text}</span>
+          <div className="availability-panel reveal-on-scroll">
+            <span className="av-live">
+              <span className="av-dot" aria-hidden="true" />
+              Current status
+            </span>
+            <dl className="av-grid">
+              <div>
+                <dt>Availability</dt>
+                <dd>{availability.text}</dd>
               </div>
-              <div className="av-item">
-                <span className="av-lbl font-mono">DELIVERY</span>
-                <span className="av-val text-purple">{availability.promise}</span>
+              <div>
+                <dt>Delivery</dt>
+                <dd>{availability.promise}</dd>
               </div>
-              <div className="av-item">
-                <span className="av-lbl font-mono">REPLY TIME</span>
-                <span className="av-val text-blue">Within 24 hours</span>
+              <div>
+                <dt>Reply time</dt>
+                <dd>Within 24 hours</dd>
               </div>
-            </div>
+            </dl>
           </div>
         </div>
       </section>
 
-      {/* Dynamic Sticky/Static Footer CTA */}
-      <section className="footer-cta-section">
-        <div className="container">
-          <div className="footer-cta-card card-glass">
-            <div className="cta-txt-col">
-              <span className="cc-header-lbl font-mono text-purple">NEXT STEP</span>
-              <h2>Tell me about your app.</h2>
-              <p>Send a few lines about what&apos;s going wrong or what you want built. I reply within 24 hours.</p>
-            </div>
-            <a
-              href={availability.bookingUrl || "/contact"}
-              target={availability.bookingUrl ? "_blank" : undefined}
-              rel={availability.bookingUrl ? "noopener noreferrer" : undefined}
-              className="btn btn-primary"
-              onClick={() => logFirebaseEvent("click_final_services_cta", {})}
-            >
-              Book a free call
-              <ArrowRight size={16} />
-            </a>
-          </div>
-        </div>
-      </section>
+      <div
+        onClickCapture={(e) => {
+          if ((e.target as HTMLElement).closest(".btn-primary")) logFirebaseEvent("click_final_services_cta", {});
+        }}
+      >
+        <ClosingCta
+          title={
+            <>
+              <SplitWords text="Tell me about" /> <em><SplitWords text="your app." start={3} /></em>
+            </>
+          }
+          lede="Send a few lines about what's going wrong or what you want built. I reply within 24 hours."
+        />
+      </div>
 
       <style jsx>{`
-        .services-page-wrapper {
-          padding-bottom: 120px;
+        .services-page {
+          padding-bottom: 40px;
         }
-
-        /* Title Header */
-        .services-title-header {
-          padding: 100px 0 40px;
-          border-bottom: 1px solid var(--border-color);
+        .block {
+          padding: 112px 0 0;
         }
-        .services-title-header h1 {
-          font-size: 48px;
-          font-weight: 800;
-          color: var(--text-primary);
-          margin-bottom: 12px;
-          letter-spacing: -0.02em;
-        }
-        .services-title-header .subtitle {
-          font-family: var(--font-headings);
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--text-muted);
-          text-transform: uppercase;
-          letter-spacing: 0.25em;
-        }
-
-        /* Mission Control Command Center */
-        .command-center-section {
-          padding: 60px 0;
-        }
-        .command-center-panel {
-          display: grid;
-          grid-template-columns: 260px 1fr;
-          border-radius: 16px;
-          overflow: hidden;
-          min-height: 540px;
-          border: 1px solid var(--border-color);
-        }
-        .cc-sidebar {
-          background: rgba(var(--fg-rgb), 0.01);
-          border-right: 1px solid var(--border-color);
-          padding: 24px;
+        .section-head {
           display: flex;
-          flex-direction: column;
-          gap: 16px;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 32px;
+          margin-bottom: 48px;
+          flex-wrap: wrap;
         }
-        .cc-header-lbl {
-          font-size: 10px;
-          font-weight: 700;
-          letter-spacing: 0.1em;
-          color: var(--text-muted);
+        .section-head .section-title {
+          max-width: 640px;
+          margin-bottom: 0;
         }
-        .cc-selector-list {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-        .cc-selector-btn {
-          width: 100%;
-          text-align: left;
-          background: transparent;
-          border: none;
+        .section-aside {
+          max-width: 340px;
+          font-size: 15px;
           color: var(--text-secondary);
-          padding: 12px 14px;
-          font-size: 13.5px;
-          font-weight: 600;
-          cursor: pointer;
+        }
+
+        /* Services: list beside a details panel */
+        .svc-board {
+          display: grid;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+          gap: 32px;
+          align-items: start;
+        }
+        .svc-rail {
           display: flex;
+          flex-direction: column;
+          border-top: 1px solid var(--border-color);
+          position: sticky;
+          top: 96px;
+        }
+        .svc-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: 30px 36px minmax(0, 1fr) 16px;
           align-items: center;
-          gap: 8px;
+          gap: 12px;
+          width: 100%;
+          padding: 18px 4px;
+          text-align: left;
+          background: none;
+          border: none;
+          border-bottom: 1px solid var(--border-color);
+          color: inherit;
+          cursor: pointer;
+        }
+        .svc-row::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: -1px;
+          height: 2px;
+          background: var(--accent);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .svc-row.on::before {
+          transform: scaleX(1);
+        }
+        .svc-row:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: -2px;
           border-radius: 8px;
-          transition: all 0.25s ease;
         }
-        .cc-selector-btn:hover {
-          color: var(--text-primary);
-          background: rgba(var(--fg-rgb), 0.02);
-        }
-        .selector-icon {
-          font-size: 10px;
-          color: transparent;
+        .svc-row-num {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-muted);
           transition: color 0.2s ease;
         }
-
-        /* Selector states */
-        .cc-selector-btn.active.theme-blue {
-          background: rgba(var(--accent-rgb), 0.06);
-          color: var(--accent-text);
-        }
-        .cc-selector-btn.active.theme-blue .selector-icon { color: var(--accent-text); }
-
-        .cc-selector-btn.active.theme-emerald {
-          background: rgba(var(--accent-rgb), 0.06);
-          color: var(--accent-text);
-        }
-        .cc-selector-btn.active.theme-emerald .selector-icon { color: var(--accent-text); }
-
-        .cc-selector-btn.active.theme-purple {
-          background: rgba(var(--accent-rgb), 0.06);
-          color: var(--accent-text);
-        }
-        .cc-selector-btn.active.theme-purple .selector-icon { color: var(--accent-text); }
-
-        .cc-selector-btn.active.theme-red {
-          background: rgba(var(--accent-rgb), 0.06);
-          color: var(--accent-text);
-        }
-        .cc-selector-btn.active.theme-red .selector-icon { color: var(--accent-text); }
-
-        .cc-selector-btn.active.theme-green {
-          background: rgba(var(--accent-rgb), 0.06);
-          color: var(--accent-text);
-        }
-        .cc-selector-btn.active.theme-green .selector-icon { color: var(--accent-text); }
-
-        /* CC Spec Board */
-        .cc-spec-board {
-          padding: 40px;
-          display: flex;
-          flex-direction: column;
-          justify-content: space-between;
-          background: rgba(var(--cc-accent-rgb), 0.005);
-          transition: background 0.4s ease;
-        }
-        .cc-spec-board.theme-blue { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-emerald { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-purple { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-red { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
-        .cc-spec-board.theme-green { --cc-accent: var(--accent); --cc-accent-rgb: 198, 242, 94; }
-
-        .cc-spec-header {
-          border-bottom: 1px solid var(--border-color);
-          padding-bottom: 24px;
-          margin-bottom: 24px;
-        }
-        .cc-spec-header h2 {
-          font-size: 28px;
-          font-weight: 700;
-          color: var(--text-primary);
-          margin-top: 6px;
-        }
-
-        .cc-spec-grid {
+        .svc-row-icon {
           display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 40px;
-          align-items: start;
-        }
-        
-        .cc-spec-meta-col {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        .cc-meta-item {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-        .cc-meta-lbl {
-          font-size: 9px;
-          font-weight: 700;
-          color: var(--text-muted);
-          letter-spacing: 0.05em;
-        }
-        .cc-meta-val {
-          font-size: 14.5px;
-          color: var(--text-secondary);
-          line-height: 1.5;
-        }
-        .cc-proof-item {
-          border-top: 1px dashed var(--border-color);
-          padding-top: 16px;
-        }
-
-        /* Checklist */
-        .cc-spec-deliverables-col {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-        }
-        .cc-checklist {
-          list-style: none;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-        .cc-checklist li {
-          display: flex;
-          align-items: start;
-          gap: 12px;
-          font-size: 13.5px;
-          color: var(--text-secondary);
-          line-height: 1.4;
-        }
-        .cc-check-icon {
-          color: var(--cc-accent);
-          font-weight: bold;
-          flex-shrink: 0;
-        }
-
-        .cc-spec-footer {
-          border-top: 1px solid var(--border-color);
-          padding-top: 24px;
-          margin-top: 32px;
-        }
-        .cc-action-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 12px;
-          padding: 14px 28px;
-          border-radius: 8px;
-          font-family: var(--font-headings);
-          font-size: 13px;
-          font-weight: 700;
-          color: var(--text-primary);
-          background: rgba(var(--cc-accent-rgb), 0.08);
-          border: 1px solid rgba(var(--cc-accent-rgb), 0.25);
-          cursor: pointer;
-          transition: all 0.25s ease;
-          text-decoration: none;
-        }
-        .cc-action-btn:hover {
-          background: rgba(var(--cc-accent-rgb), 0.15);
-          border-color: var(--cc-accent);
-          transform: translateY(-1px);
-        }
-
-        /* Process Roadmap */
-        .process-roadmap-section {
-          padding: 80px 0;
-          border-top: 1px solid var(--border-color);
-        }
-        .process-flow-row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 10px;
-          overflow-x: auto;
-          padding-bottom: 20px;
-        }
-        .process-step {
-          flex: 1;
-          min-width: 160px;
-          padding: 24px;
+          place-items: center;
+          width: 36px;
+          height: 36px;
+          border-radius: 10px;
           border: 1px solid var(--border-color);
-          border-radius: 12px;
+          color: var(--text-muted);
+          transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .svc-row-text {
           display: flex;
           flex-direction: column;
-          gap: 8px;
-          position: relative;
+          gap: 3px;
+          min-width: 0;
         }
-        .step-num {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-muted);
-        }
-        .process-step h4 {
-          font-size: 14.5px;
-          font-weight: 600;
-          color: var(--text-primary);
-        }
-        .process-step p {
-          font-size: 12px;
-          color: var(--text-secondary);
-          line-height: 1.4;
-          margin: 0;
-        }
-        .process-arrow {
-          font-family: var(--font-headings);
-          font-size: 18px;
-          color: var(--text-muted);
-          flex-shrink: 0;
-        }
-
-        /* Metrics Section */
-        .metrics-dashboard-section {
-          padding: 80px 0;
-          border-top: 1px solid var(--border-color);
-        }
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 20px;
-        }
-        .metric-item-card {
-          padding: 24px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          border: 1px solid var(--border-color);
-        }
-        .metric-header {
-          display: flex;
-          align-items: center;
-          gap: 10px;
-        }
-        .metric-arrow {
-          font-size: 24px;
-          font-weight: 800;
-        }
-        .metric-item-card h3 {
+        .svc-row-title {
           font-size: 16px;
           font-weight: 600;
+          color: var(--text-secondary);
+          letter-spacing: -0.01em;
+          transition: color 0.2s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .svc-row-meta {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--text-muted);
+        }
+        .svc-row-chev {
+          color: var(--accent-text);
+          opacity: 0;
+          transform: translateX(-6px);
+          transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .svc-row:hover .svc-row-title {
           color: var(--text-primary);
         }
-        .metric-item-card p {
-          font-size: 13px;
-          color: var(--text-secondary);
-          line-height: 1.5;
-          margin: 0;
+        .svc-row.on .svc-row-num {
+          color: var(--accent-text);
+        }
+        .svc-row.on .svc-row-icon {
+          color: var(--accent-ink);
+          background: var(--accent);
+          border-color: var(--accent);
+          transform: rotate(-6deg);
+        }
+        .svc-row.on .svc-row-title {
+          color: var(--text-primary);
+          transform: translateX(4px);
+        }
+        .svc-row.on .svc-row-chev {
+          opacity: 1;
+          transform: none;
         }
 
-        /* Stack Meters */
-        .stack-meters-section {
-          padding: 80px 0;
-          border-top: 1px solid var(--border-color);
+        .svc-console {
+          --mx: 50%;
+          --my: 0%;
+          position: relative;
+          border: 1px solid var(--border-color);
+          border-radius: 24px;
+          background: var(--bg-secondary);
+          overflow: hidden;
+          min-height: 560px;
         }
-        .meters-grid {
+        .svc-light {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+          background:
+            radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--accent-rgb), 0.08), transparent 65%),
+            radial-gradient(rgba(var(--fg-rgb), 0.07) 1px, transparent 1px) 0 0 / 18px 18px;
+          mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+          -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+        }
+        .svc-console-body {
+          position: relative;
+          padding: 40px;
+          animation: svc-panel-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .svc-console-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+        }
+        .svc-badge {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--accent-text);
+        }
+        .svc-console-icon {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 24px;
+          place-items: center;
+          width: 56px;
+          height: 56px;
+          border-radius: 16px;
+          border: 1px solid var(--accent-line);
+          color: var(--accent-text);
+          background: rgba(var(--accent-rgb), 0.06);
+          animation: svc-icon-in 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .ascii-card {
-          padding: 24px;
+        .svc-console-title {
+          font-size: 40px;
+          font-weight: 600;
+          line-height: 1.05;
+          letter-spacing: -0.045em;
+          margin-bottom: 16px;
+        }
+        .svc-outcome {
+          font-size: 18px;
+          line-height: 1.55;
+          color: var(--text-secondary);
+          max-width: 620px;
+          margin-bottom: 28px;
+        }
+        .svc-facts {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          border-top: 1px solid var(--border-color);
+          border-bottom: 1px solid var(--border-color);
+          margin: 0 0 28px;
+        }
+        .svc-facts > div {
+          padding: 18px 18px 18px 0;
+        }
+        .svc-facts > div + div {
+          padding-left: 18px;
+          border-left: 1px solid var(--border-color);
+        }
+        .svc-facts dt,
+        .svc-label {
+          display: block;
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 8px;
+        }
+        .svc-facts dd {
+          margin: 0;
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--text-primary);
+          line-height: 1.4;
+        }
+        .svc-cols {
+          display: grid;
+          grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+          gap: 28px;
+        }
+        .svc-checklist {
+          list-style: none;
+          padding: 0;
+          margin: 0;
           display: flex;
           flex-direction: column;
           gap: 12px;
-          border: 1px solid var(--border-color);
         }
-        .ascii-header {
+        .svc-checklist li {
+          display: grid;
+          grid-template-columns: 22px minmax(0, 1fr);
+          gap: 10px;
+          font-size: 15px;
+          line-height: 1.5;
+          color: var(--text-secondary);
+          animation: svc-item-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation-delay: calc(var(--i) * 70ms + 120ms);
+        }
+        .svc-checklist li :global(svg) {
+          margin-top: 3px;
+          width: 22px;
+          height: 22px;
+          padding: 4px;
+          border-radius: 50%;
+          color: var(--accent-ink);
+          background: var(--accent);
+        }
+        .svc-proof {
+          padding: 22px;
+          border-radius: 16px;
+          border: 1px solid var(--border-color);
+          border-left: 2px solid var(--accent);
+          background: var(--bg-primary);
+          align-self: start;
+        }
+        .svc-proof p {
+          font-size: 15px;
+          line-height: 1.6;
+          color: var(--text-primary);
+          margin: 0;
+        }
+        .svc-console-foot {
           display: flex;
           justify-content: space-between;
-          font-family: var(--font-headings);
-          font-size: 12px;
-          font-weight: 700;
-          color: var(--text-secondary);
-        }
-        .ascii-val {
-          color: var(--text-primary);
-        }
-        .ascii-bar {
-          font-size: 18px;
-          letter-spacing: 0.05em;
-          line-height: 1;
-        }
-
-        /* macOS Window Cards Grid */
-        .engagement-models-section {
-          padding: 80px 0;
+          align-items: center;
+          gap: 16px;
+          margin-top: 32px;
+          padding-top: 24px;
           border-top: 1px solid var(--border-color);
         }
-        .macos-grid {
-          display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
-        }
-        .macos-card {
-          border-radius: 12px;
-          border: 1px solid var(--border-color);
-          overflow: hidden;
-          display: flex;
-          flex-direction: column;
-        }
-        .macos-titlebar {
-          background: rgba(var(--fg-rgb), 0.015);
-          border-bottom: 1px solid var(--border-color);
-          padding: 10px 16px;
-          display: flex;
-          align-items: center;
-          gap: 14px;
-        }
-        .macos-dots {
+        .svc-dots {
           display: flex;
           gap: 6px;
         }
-        .dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
+        .svc-dots span {
+          width: 6px;
+          height: 6px;
+          border-radius: 999px;
+          background: rgba(var(--fg-rgb), 0.18);
+          transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
         }
-        .dot.red { background: #ef4444; }
-        .dot.yellow { background: #f59e0b; }
-        .dot.green { background: var(--accent); }
-        .macos-title {
-          font-size: 10px;
-          color: var(--text-muted);
-        }
-        .macos-content {
-          padding: 24px;
-        }
-        .macos-content h3 {
-          font-size: 16px;
-          font-weight: 700;
-          color: var(--text-primary);
-          margin-bottom: 4px;
-        }
-        .macos-subtitle-desc {
-          font-size: 12px;
-          color: var(--text-muted);
-          margin-bottom: 16px;
-        }
-        .macos-divider {
-          border-bottom: 1px solid var(--border-color);
-          margin-bottom: 16px;
-        }
-        .macos-specs {
-          list-style: none;
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-          font-size: 13px;
-          color: var(--text-secondary);
-        }
-        .macos-specs li strong {
-          color: var(--text-primary);
+        .svc-dots span.on {
+          width: 22px;
+          background: var(--accent);
         }
 
-        /* FAQ Accordion */
-        .faq-section {
-          padding: 80px 0;
-          border-top: 1px solid var(--border-color);
+        /* Steps */
+        .steps-wrap {
+          position: relative;
         }
-        .faq-list {
-          max-width: 720px;
-          margin: 0 auto;
+        .steps {
+          list-style: none;
+          padding: 0;
+          margin: 0;
+          display: grid;
+          grid-template-columns: repeat(6, minmax(0, 1fr));
+          gap: 20px;
+        }
+        .steps-line {
+          position: absolute;
+          top: 22px;
+          left: 22px;
+          right: 22px;
+          height: 1px;
+          background: linear-gradient(90deg, var(--accent), rgba(var(--accent-rgb), 0.15));
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+        }
+        .steps-wrap.in-view .steps-line {
+          transform: scaleX(1);
+        }
+        .step {
+          position: relative;
+          opacity: 0;
+          transform: translateY(14px);
+          transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+          transition-delay: calc(var(--i) * 140ms + 200ms);
+        }
+        .steps-wrap.in-view .step {
+          opacity: 1;
+          transform: none;
+        }
+        .step-dot {
+          display: grid;
+          place-items: center;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--accent-text);
+          background: var(--bg-primary);
+          border: 1px solid var(--accent-line);
+          margin-bottom: 20px;
+          transition: background 0.25s ease, color 0.25s ease;
+        }
+        .step:hover .step-dot {
+          background: var(--accent);
+          color: var(--accent-ink);
+        }
+        .step h3 {
+          font-size: 17px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          margin-bottom: 8px;
+        }
+        .step p {
+          font-size: 14px;
+          line-height: 1.55;
+          color: var(--text-secondary);
+        }
+
+        /* What users notice */
+        .improve-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .improve-card {
+          position: relative;
+          padding: 28px 24px 30px;
+          border: 1px solid var(--border-color);
+          border-radius: 20px;
+          background: var(--bg-secondary);
+          overflow: hidden;
+          transition-delay: calc(var(--i) * 90ms);
+        }
+        .improve-card::after {
+          content: "";
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          height: 2px;
+          width: 100%;
+          background: var(--accent);
+          transform: scaleX(0);
+          transform-origin: left;
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .improve-card:hover {
+          border-color: var(--accent-line);
+        }
+        .improve-card:hover::after {
+          transform: scaleX(1);
+        }
+        .improve-icon {
+          display: grid;
+          place-items: center;
+          width: 48px;
+          height: 48px;
+          border-radius: 14px;
+          color: var(--accent-text);
+          background: rgba(var(--accent-rgb), 0.08);
+          margin-bottom: 28px;
+          transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .improve-card:hover .improve-icon {
+          transform: translateY(-4px) rotate(-6deg);
+        }
+        .improve-card h3 {
+          font-size: 20px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          margin-bottom: 10px;
+        }
+        .improve-card p {
+          font-size: 14px;
+          line-height: 1.6;
+          color: var(--text-secondary);
+        }
+
+        /* Plans */
+        .plans-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .plan-card {
+          position: relative;
           display: flex;
           flex-direction: column;
-          gap: 12px;
+          padding: 32px 28px;
+          border: 1px solid var(--border-color);
+          border-radius: 22px;
+          background:
+            radial-gradient(360px 160px at 100% 0%, rgba(var(--accent-rgb), 0.06), transparent 70%),
+            var(--bg-secondary);
+          transition-delay: calc(var(--i) * 90ms);
+        }
+        .plan-card.in-view {
+          transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+          transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s;
+        }
+        .plan-card:hover {
+          border-color: var(--accent-line);
+          transform: translateY(-4px);
+        }
+        .plan-num {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--accent-text);
+          margin-bottom: 20px;
+        }
+        .plan-card h3 {
+          font-size: 28px;
+          font-weight: 600;
+          letter-spacing: -0.04em;
+          margin-bottom: 8px;
+        }
+        .plan-desc {
+          font-size: 15px;
+          color: var(--text-secondary);
+          margin-bottom: 24px;
+        }
+        .plan-specs {
+          margin: 0 0 28px;
+          border-top: 1px solid var(--border-color);
+        }
+        .plan-specs > div {
+          display: flex;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 14px 0;
+          border-bottom: 1px solid var(--border-color);
+        }
+        .plan-specs dt {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          padding-top: 2px;
+          flex-shrink: 0;
+        }
+        .plan-specs dd {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 500;
+          text-align: right;
+          color: var(--text-primary);
+        }
+        .plan-card :global(.plan-link) {
+          margin-top: auto;
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--accent-text);
+          text-decoration: none;
+        }
+        .plan-card :global(.plan-link svg) {
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .plan-card:hover :global(.plan-link svg) {
+          transform: translateX(4px);
+        }
+
+        /* FAQ */
+        .faq-layout {
+          display: grid;
+          grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+          gap: 48px;
+          align-items: start;
+        }
+        .faq-head {
+          position: sticky;
+          top: 120px;
+        }
+        .faq-head .section-aside {
+          margin-top: 16px;
+        }
+        .faq-list {
+          border-top: 1px solid var(--border-color);
         }
         .faq-item {
-          border-radius: 8px;
-          border: 1px solid var(--border-color);
-          overflow: hidden;
+          border-bottom: 1px solid var(--border-color);
         }
-        .faq-question-row {
-          width: 100%;
+        .faq-item h3 {
+          margin: 0;
+        }
+        .faq-q {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding: 20px 24px;
-          background: transparent;
+          gap: 20px;
+          width: 100%;
+          padding: 24px 4px;
+          background: none;
           border: none;
+          text-align: left;
+          font: inherit;
+          font-size: 18px;
+          font-weight: 600;
+          letter-spacing: -0.02em;
           color: var(--text-primary);
           cursor: pointer;
-          text-align: left;
         }
-        .faq-question-row h3 {
-          font-size: 15px;
-          font-weight: 600;
-          margin: 0;
+        .faq-q:hover {
+          color: var(--accent-text);
         }
-        .faq-answer-row {
-          padding: 0 24px 20px;
-          border-top: 1px dashed rgba(var(--fg-rgb), 0.05);
-          margin-top: -4px;
+        .faq-q:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 2px;
+          border-radius: 8px;
         }
-        .faq-answer-row p {
-          font-size: 13.5px;
+        .faq-q :global(.faq-chev) {
+          flex-shrink: 0;
+          color: var(--text-muted);
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+        }
+        .faq-item.open .faq-q :global(.faq-chev) {
+          transform: rotate(180deg);
+          color: var(--accent-text);
+        }
+        .faq-a {
+          display: grid;
+          grid-template-rows: 0fr;
+          transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-item.open .faq-a {
+          grid-template-rows: 1fr;
+        }
+        .faq-a-inner {
+          overflow: hidden;
+        }
+        .faq-a-inner p {
+          padding: 0 40px 24px 4px;
+          font-size: 16px;
+          line-height: 1.65;
           color: var(--text-secondary);
-          line-height: 1.5;
-          margin: 0;
-          padding-top: 14px;
+          opacity: 0;
+          transform: translateY(-6px);
+          transition: opacity 0.3s ease, transform 0.35s ease;
+        }
+        .faq-item.open .faq-a-inner p {
+          opacity: 1;
+          transform: none;
+          transition-delay: 0.08s;
         }
 
-        /* Availability Status */
-        .availability-section {
-          padding: 80px 0;
-          border-top: 1px solid var(--border-color);
+        /* Status */
+        .status-block {
+          padding-top: 96px;
         }
         .availability-panel {
-          padding: 24px 32px;
-          border-radius: 12px;
-          border: 1px solid var(--border-color);
-        }
-        .av-header {
           display: flex;
           align-items: center;
-          gap: 8px;
-          margin-bottom: 16px;
+          gap: 40px;
+          padding: 24px 32px;
+          border: 1px solid var(--border-color);
+          border-radius: 18px;
+          background: var(--bg-secondary);
+        }
+        .av-live {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-family: var(--font-mono);
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--text-muted);
+          white-space: nowrap;
         }
         .av-dot {
+          position: relative;
           width: 8px;
           height: 8px;
           border-radius: 50%;
           background: var(--accent);
-          box-shadow: 0 0 10px var(--accent);
-          animation: blink 2s infinite;
         }
-        @keyframes blink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0.3; }
-        }
-        .av-title {
-          font-size: 10px;
-          font-weight: 700;
-          color: var(--text-muted);
+        .av-dot::after {
+          content: "";
+          position: absolute;
+          inset: -4px;
+          border-radius: 50%;
+          border: 1px solid var(--accent);
+          animation: av-ping 2s ease-out infinite;
         }
         .av-grid {
+          flex: 1;
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 20px;
-        }
-        .av-item {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-        }
-        .av-lbl {
-          font-size: 9px;
-          font-weight: 700;
-          color: var(--text-muted);
-        }
-        .av-val {
-          font-size: 14.5px;
-          font-weight: 600;
-          color: var(--text-secondary);
-        }
-
-        /* Dynamic Sticky/Static Footer CTA */
-        .footer-cta-section {
-          padding: 60px 0;
-          border-top: 1px solid var(--border-color);
-        }
-        .footer-cta-card {
-          padding: 40px;
-          border-radius: 16px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          border: 1px solid var(--border-color);
-        }
-        .cta-txt-col h2 {
-          font-size: 28px;
-          font-weight: 700;
-          color: var(--text-primary);
-          margin: 6px 0;
-        }
-        .cta-txt-col p {
-          font-size: 13.5px;
-          color: var(--text-secondary);
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 24px;
           margin: 0;
         }
-
-        /* Staggered tab animation */
-        .reveal-tab {
-          animation: revealTab 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        .av-grid dt {
+          font-family: var(--font-mono);
+          font-size: 11px;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+          margin-bottom: 6px;
         }
-        @keyframes revealTab {
+        .av-grid dd {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--text-primary);
+        }
+
+        @keyframes svc-panel-in {
           from {
             opacity: 0;
-            transform: translateY(8px);
+            transform: translateY(10px);
           }
           to {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
+          }
+        }
+        @keyframes svc-icon-in {
+          from {
+            transform: scale(0.6) rotate(-20deg);
+            opacity: 0;
+          }
+          to {
+            transform: none;
+            opacity: 1;
+          }
+        }
+        @keyframes svc-item-in {
+          from {
+            opacity: 0;
+            transform: translateX(-8px);
+          }
+          to {
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @keyframes av-ping {
+          0% {
+            transform: scale(0.6);
+            opacity: 0.9;
+          }
+          100% {
+            transform: scale(1.8);
+            opacity: 0;
           }
         }
 
-        /* Responsive */
+        @media (prefers-reduced-motion: reduce) {
+          .svc-console-body,
+          .svc-console-icon,
+          .svc-checklist li,
+          .av-dot::after {
+            animation: none;
+          }
+          .steps-line,
+          .step,
+          .faq-a,
+          .faq-a-inner p {
+            transition: none;
+          }
+          .steps-line {
+            transform: scaleX(1);
+          }
+          .step {
+            opacity: 1;
+            transform: none;
+          }
+          .svc-row.on .svc-row-icon,
+          .improve-card:hover .improve-icon,
+          .plan-card:hover {
+            transform: none;
+          }
+        }
+
         @media (max-width: 1024px) {
-          .command-center-panel {
-            grid-template-columns: minmax(0, 1fr);
+          .svc-board {
+            grid-template-columns: 1fr;
           }
-          .cc-sidebar {
-            border-right: none;
-            border-bottom: 1px solid var(--border-color);
-          }
-          .cc-selector-list {
+          .svc-rail {
+            position: static;
             flex-direction: row;
-            flex-wrap: wrap;
+            overflow-x: auto;
+            gap: 10px;
+            border-top: none;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
           }
-          .cc-selector-btn {
-            width: auto;
+          .svc-row {
+            flex: 0 0 240px;
+            grid-template-columns: 36px minmax(0, 1fr);
             border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 14px;
+            scroll-snap-align: start;
           }
-          .cc-spec-board {
-            padding: 24px;
+          .svc-row::before {
+            left: 14px;
+            right: 14px;
+            top: auto;
+            bottom: -1px;
           }
-          .metrics-grid {
-            grid-template-columns: repeat(2, 1fr);
+          .svc-row-num,
+          .svc-row-chev {
+            display: none;
           }
-          .macos-grid {
+          .svc-row.on .svc-row-title {
+            transform: none;
+          }
+          .steps {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            row-gap: 40px;
+          }
+          .steps-line {
+            display: none;
+          }
+          .improve-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+          .plans-grid {
             grid-template-columns: 1fr;
-            gap: 16px;
           }
-          .av-grid {
+          .faq-layout {
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 32px;
+          }
+          .faq-head {
+            position: static;
           }
         }
 
         @media (max-width: 768px) {
-          .cc-spec-grid {
-            grid-template-columns: 1fr;
-            gap: 24px;
+          .block {
+            padding-top: 80px;
           }
-          .meters-grid {
+          .svc-console {
+            min-height: 0;
+          }
+          .svc-console-body {
+            padding: 28px 22px;
+          }
+          .svc-console-title {
+            font-size: 30px;
+          }
+          .svc-outcome {
+            font-size: 16px;
+          }
+          .svc-facts {
             grid-template-columns: 1fr;
           }
-          .footer-cta-card {
+          .svc-facts > div,
+          .svc-facts > div + div {
+            padding: 14px 0;
+            border-left: none;
+          }
+          .svc-facts > div + div {
+            border-top: 1px solid var(--border-color);
+          }
+          .svc-cols {
+            grid-template-columns: 1fr;
+          }
+          .svc-console-foot {
             flex-direction: column;
             align-items: flex-start;
-            gap: 24px;
-            padding: 24px;
           }
-          .services-title-header h1 {
-            font-size: 36px;
+          .steps {
+            grid-template-columns: 1fr;
+            row-gap: 28px;
+          }
+          .step {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr);
+            column-gap: 16px;
+          }
+          .step-dot {
+            grid-row: span 2;
+            margin-bottom: 0;
+          }
+          .improve-grid {
+            grid-template-columns: 1fr;
+          }
+          .faq-q {
+            font-size: 16px;
+            padding: 20px 2px;
+          }
+          .availability-panel {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 22px;
+          }
+          .av-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
           }
         }
       `}</style>
