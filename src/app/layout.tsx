@@ -4,7 +4,8 @@ import "./globals.css";
 import { Suspense } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import QuickChat from "../components/QuickChat";
+import BookingBar from "../components/BookingBar";
+import CursorRing from "../components/CursorRing";
 import ScrollObserver from "../components/ScrollObserver";
 import FirebaseAnalyticsProvider from "../components/FirebaseAnalyticsProvider";
 
@@ -169,7 +170,8 @@ export default function RootLayout({
         <Header />
         <main className="main-content-layout">{children}</main>
         <Footer />
-        <QuickChat />
+        <BookingBar />
+        <CursorRing />
       </body>
     </html>
   );

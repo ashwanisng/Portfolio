@@ -618,7 +618,7 @@ export default function ClientResumePage() {
         /* PRINT STYLING KEY DEFINITIONS */
         @media print {
           /* Hide all screen layout wrappers */
-          body, html, .header-nav, .footer-section, .screen-resume-view, .quick-chat-container {
+          body, html, .header-nav, .footer-section, .screen-resume-view, .booking-bar, .cursor-ring, .cursor-dot {
             display: none !important;
             background: #fff !important;
           }

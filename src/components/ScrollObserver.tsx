@@ -13,8 +13,10 @@ export default function ScrollObserver() {
 
     const observerOptions = {
       root: null,
-      rootMargin: "0px 0px -60px 0px",
-      threshold: 0.05,
+      // Start revealing a little before a block scrolls into view, so fast scrolling never
+      // lands on blank space.
+      rootMargin: "0px 0px 12% 0px",
+      threshold: 0,
     };
 
     const observer = new IntersectionObserver((entries) => {
