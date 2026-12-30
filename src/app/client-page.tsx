@@ -46,6 +46,14 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       note: "Details under NDA"
     },
     {
+      title: "ClosePitch",
+      tag: "Own AI product · Beta",
+      year: "Private beta",
+      desc: "An AI sales assistant I'm building myself, from the Flutter app to the Go servers behind it. It drafts follow-ups for WhatsApp, email, LinkedIn and cold calls, scores a sales call from its transcript with tips for the next one, and rates how likely each lead is to buy. It runs on Claude, switches to Gemini if Claude fails, and works offline.",
+      stack: ["Flutter", "Go", "Claude API", "Gemini API", "AWS", "Redis"],
+      links: [{ label: "Case study", href: "/projects/closepitch" }]
+    },
+    {
       title: "SOCTR",
       tag: "Fintech · India",
       year: "2024",
@@ -75,18 +83,10 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.hudle.consumer.app" },
         { label: "App Store", href: "https://apps.apple.com/app/id1380053168" }
       ]
-    },
-    {
-      title: "ClosePitch",
-      tag: "Own product · Beta",
-      year: "Private beta",
-      desc: "An AI sales assistant I'm building myself, from the phone app to the servers behind it. It drafts sales follow-ups and works offline.",
-      stack: ["Flutter", "Go", "AWS", "Redis"],
-      links: [{ label: "Case study", href: "/projects/closepitch" }]
     }
   ];
 
-  // From pub.dev for flutter_doctor_ai 0.2.0
+  // From pub.dev and the README for flutter_doctor_ai 0.2.1 (Dec 30, 2026)
   const doctorRules = [
     { name: "large_build_method", catches: "build() methods growing to hundreds of lines" },
     { name: "missing_dispose", catches: "Controllers leaking after the widget unmounts" },
@@ -94,7 +94,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     { name: "empty_setstate", catches: "setState(() {}) triggering silent rebuilds" },
     { name: "print_statement", catches: "Debug print() shipping to production" }
   ];
-  const doctorFacts = ["v0.2.0", "160/160 pub points", "MIT", "Groq · Gemini · OpenAI · Anthropic"];
+  const doctorFacts = ["v0.2.1", "MIT", "Groq · Gemini · OpenAI · Anthropic", "Tries the next model if one is down"];
   const installCmd = "dart pub global activate flutter_doctor_ai";
 
   const checkupPrice = availability.checkupPriceIndia
@@ -102,6 +102,12 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
     : availability.checkupPriceIntl;
 
   const offerings = [
+    {
+      title: "AI features in your app",
+      desc: "Features your users will notice, like drafted replies, summaries and scores, built into your Flutter app. The AI runs through your server so your keys never ship in the app, each answer is checked before the app shows it, and a backup AI model takes over if the main one fails.",
+      meta: "Fixed price after a free call",
+      wide: true
+    },
     {
       title: "App check-up & crash fixes",
       desc: "I go through your app, explain in plain words what's causing crashes, bugs or slow screens, and fix the most important problems first.",
@@ -190,6 +196,10 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
       answer: "Slack, Discord or WhatsApp for quick questions, a short video every week showing progress, and a shared board in Notion or GitHub so you can always see what's done and what's next."
     },
     {
+      question: "Can you add AI to my existing app?",
+      answer: "Yes. I built ClosePitch's AI drafts, call feedback and lead scores with Claude and Gemini, and flutter_doctor_ai gets its fix suggestions from Groq, Gemini, OpenAI or Anthropic. On a free call we can work out where AI would actually help your users, and where it wouldn't."
+    },
+    {
       question: "Can you work with my existing designer or backend developer?",
       answer: "Yes. Most of my work has been alongside designers and backend developers: I turn their Figma designs into the app and connect it to your existing servers."
     },
@@ -237,13 +247,15 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             </div>
 
             <h1 className="hero-title animate-in-2">
-              I build and fix iPhone and Android apps <em>for growing businesses.</em>
+              I build iPhone and Android apps, <em>and the AI features inside them.</em>
             </h1>
 
             <p className="hero-lede animate-in-3">
-              Senior Flutter developer with 5+ years of shipping apps used by 100K+ people. I can find and fix
-              what&apos;s making your app crash, set up payments that work, or join your team part-time. Senior
-              Mobile Engineer at HDFC Securities; previously Hudle, Right Hands, SOCTR and Mr. Milkman.
+              Senior Flutter developer with 5+ years of shipping apps used by 100K+ people. I add AI features
+              like drafted replies, summaries and scores, fix what&apos;s making your app crash, set up payments
+              that work, or join your team part-time. I&apos;ve built two AI products of my own, ClosePitch and
+              flutter_doctor_ai. Senior Mobile Engineer at HDFC Securities; previously Hudle, Right Hands, SOCTR
+              and Mr. Milkman.
             </p>
 
             <div className="hero-actions animate-in-4">
@@ -262,7 +274,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             </div>
 
             <ul className="hero-stack animate-in-4">
-              {["iPhone & Android", "Crash fixes", "Payments", "Live data", "App Store releases"].map((t) => (
+              {["iPhone & Android", "AI features", "Crash fixes", "Payments", "Live data", "App Store releases"].map((t) => (
                 <li key={t}>{t}</li>
               ))}
             </ul>
@@ -400,7 +412,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             <div>
               <span className="section-tag">How I can help</span>
               <h2 className="section-title">
-                Four ways to <em>work together.</em>
+                Five ways to <em>work together.</em>
               </h2>
             </div>
             <Link href="/services" className="btn btn-outline btn-sm">
@@ -411,7 +423,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
 
           <div className="offer-grid reveal-on-scroll">
             {offerings.map((o, idx) => (
-              <div key={o.title} className="offer-cell">
+              <div key={o.title} className={`offer-cell ${o.wide ? "offer-cell-wide" : ""}`}>
                 <span className="offer-num">{String(idx + 1).padStart(2, "0")}</span>
                 <h3>{o.title}</h3>
                 <p>{o.desc}</p>
@@ -437,12 +449,12 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
         <div className="container">
           <div className="oss-panel reveal-on-scroll">
             <div className="oss-copy">
-              <span className="section-tag">Open source · pub.dev</span>
+              <span className="section-tag">Open source AI tool · pub.dev</span>
               <h2 className="oss-title">flutter_doctor_ai</h2>
               <p className="oss-lede">
                 A free tool I built that checks a Flutter app&apos;s code for common mistakes that cause crashes,
-                memory leaks and slow screens, gives it a health score from 0 to 100, and suggests a fix for each
-                problem. Developers can install it from pub.dev.
+                memory leaks and slow screens, and gives it a health score from 0 to 100. For each problem it can ask
+                the AI model you choose for a concrete fix. Developers can install it from pub.dev.
               </p>
 
               <ul className="oss-facts">
@@ -554,7 +566,7 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           <div className="closing-panel reveal-on-scroll">
             <span className="section-tag">Next step</span>
             <h2 className="closing-title">
-              Have an app to <em>build, fix or scale?</em>
+              Have an app to build, fix <em>or make smarter with AI?</em>
             </h2>
             <p className="closing-lede">
               Tell me what you&apos;re building. I reply within 24 hours with how I&apos;d approach it.
@@ -1049,10 +1061,15 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
           border-left: 1px solid var(--border-color);
           background: var(--bg-secondary);
         }
-        .offer-cell:nth-child(odd) {
+        /* The first cell spans the full row, so pairs start on the even cells. */
+        .offer-cell-wide {
+          grid-column: 1 / -1;
           border-left: none;
         }
-        .offer-cell:nth-child(n + 3) {
+        .offer-cell:nth-child(even) {
+          border-left: none;
+        }
+        .offer-cell:nth-child(n + 2) {
           border-top: 1px solid var(--border-color);
         }
         .offer-num {
@@ -1310,7 +1327,8 @@ export default function ClientHomePage({ logos }: ClientHomePageProps) {
             grid-template-columns: 1fr;
           }
           .offer-cell,
-          .offer-cell:nth-child(odd) {
+          .offer-cell:nth-child(odd),
+          .offer-cell:nth-child(even) {
             border-left: none;
             border-top: 1px solid var(--border-color);
           }

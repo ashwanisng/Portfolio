@@ -183,6 +183,63 @@ lib/
       colorTheme: "theme-red",
       playStoreUrl: "https://play.google.com/store/apps/details?id=com.gostops.app",
       appStoreUrl: "https://apps.apple.com/in/app/gostops/id1538056051"
+    },
+    {
+      title: "ClosePitch AI Sales Assistant",
+      client: "Own product (India)",
+      period: "Apr 2026 – now · Private beta",
+      tags: ["mobile", "saas", "ai"],
+      tech: "Flutter, Go microservices, Claude API, Gemini API, PostgreSQL, Redis, Docker, NGINX",
+      overview: "ClosePitch is my own AI sales assistant for people who sell on their own. It drafts follow-ups, gives feedback on sales calls and shows which leads are most likely to buy. I build all of it: the Flutter app and the Go servers behind it.",
+      problem: "A seller working alone spends a long time writing a follow-up for every lead, and rarely hears how a sales call could have gone better.",
+      research: "I split the job into the messages sellers send most (WhatsApp, email, LinkedIn and cold calls) and the parts of a call a sales coach would score: the opening, questions, objection handling, closing and rapport.",
+      architecture: "Seven Go microservices (auth, leads, pitches, calls, payments, analytics and scoring) behind an NGINX gateway, with PostgreSQL for data and Redis for caching. One shared AI client calls Claude and falls back to Gemini.",
+      engineering: "The servers build each prompt from the seller's product, audience and lead history, ask the AI for an answer in a fixed JSON shape, and check it before the app shows it. If Claude fails, the same request goes to Gemini, so the seller still gets an answer.",
+      lessons: "Asking the model for a fixed JSON shape, and checking it on the server, keeps the app's screens simple and stops a broken answer from reaching the user.",
+      outcomes: ["Follow-up drafts for 4 channels", "Call scores from 0 to 100 in 5 areas", "Claude, with Gemini as backup"],
+      outcomeLabel: "What it does",
+      dirLabel: "GO BACKEND STRUCTURE",
+      dirStructure: `services/
+├── pitch-service/ (AI follow-up drafts)
+├── call-service/ (AI call feedback)
+├── scoring-service/ (AI lead scores)
+├── analytics-service/ (AI insight summaries)
+├── lead-service/
+├── auth-service/
+└── payment-service/
+shared/
+├── claude/ (client, falls back to Gemini)
+└── gemini/`,
+      colorTheme: "theme-purple",
+      playStoreUrl: "",
+      appStoreUrl: "",
+      storeNote: "In private beta, not on the stores yet"
+    },
+    {
+      title: "flutter_doctor_ai",
+      client: "Open source (pub.dev)",
+      period: "Feb 2026 – now",
+      tags: ["saas", "ai"],
+      tech: "Dart, Dart analyzer, Groq, Gemini API, OpenAI API, Anthropic API",
+      overview: "flutter_doctor_ai is a free, open-source command-line tool I built and maintain. It checks a Flutter app's code for common mistakes, gives the project a health score and asks an AI model for the fix. Anyone can install it from pub.dev.",
+      problem: "Flutter's built-in analyzer catches type errors and lint warnings, but not Flutter-specific mistakes like a controller that's never disposed or setState after the widget is gone, which lead to crashes and memory leaks.",
+      research: "I picked five mistakes that cause real crashes and slow screens, and wrote a rule for each: oversized build() methods, missing dispose, missing mounted checks, empty setState and debug print() calls.",
+      architecture: "Each file is parsed once and every rule runs on the same syntax tree. A health score from 0 to 100 is weighted by lines of code, and the AI layer has one interface with a provider for Groq, Gemini, OpenAI and Anthropic.",
+      engineering: "For the top issues, the tool sends the code and the rule to the AI model you choose and prints a concrete fix. If that model is unavailable it tries the next one, and JSON output lets teams run it in CI.",
+      lessons: "Rules catch the mistake reliably; the AI is most useful after that, explaining the fix for the exact code in front of you.",
+      outcomes: ["5 Flutter-specific rules", "Health score from 0 to 100", "Fixes from 4 AI providers"],
+      outcomeLabel: "What it does",
+      dirLabel: "DART PACKAGE STRUCTURE",
+      dirStructure: `lib/src/
+├── analyzer/ (analysis engine, rules)
+├── scanner/ (project scanner, AST parser)
+├── scoring/ (health score)
+├── ai/ (Groq, Gemini, OpenAI, Anthropic providers)
+└── cli/ (commands, runner)`,
+      colorTheme: "theme-emerald",
+      playStoreUrl: "",
+      appStoreUrl: "",
+      platformNote: "Command-line tool · v0.2.1 on pub.dev, MIT"
     }
   ];
 
@@ -318,7 +375,9 @@ lib/
                   <div className="console-platforms">
                     <Smartphone size={12} />
                     <span>
-                      {"storeNote" in activeProject && activeProject.storeNote
+                      {"platformNote" in activeProject && activeProject.platformNote
+                        ? activeProject.platformNote
+                        : "storeNote" in activeProject && activeProject.storeNote
                         ? `Android & iOS · ${activeProject.storeNote}`
                         : "storeStats" in activeProject && activeProject.storeStats
                           ? `Android & iOS · ${activeProject.storeStats}`
@@ -632,7 +691,7 @@ lib/
                     <div className="dir-tree-box m-t-20">
                       <div className="dir-tree-header">
                         <Terminal size={12} />
-                        <span>FLUTTER FILE ARCHITECTURE</span>
+                        <span>{("dirLabel" in activeProject && activeProject.dirLabel) || "FLUTTER FILE ARCHITECTURE"}</span>
                       </div>
                       <pre className="dir-tree-pre">
                         {activeProject.dirStructure}
@@ -669,7 +728,7 @@ lib/
                           <Award size={20} className="impact-icon" />
                           <div className="impact-text-side">
                             <span className="impact-num">{o}</span>
-                            <span className="impact-lbl">After launch</span>
+                            <span className="impact-lbl">{("outcomeLabel" in activeProject && activeProject.outcomeLabel) || "After launch"}</span>
                           </div>
                         </div>
                       ))}

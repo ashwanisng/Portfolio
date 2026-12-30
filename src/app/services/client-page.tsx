@@ -16,6 +16,23 @@ export default function ClientServicesPage() {
 
   const serviceOfferings = [
     {
+      title: "AI features in your app",
+      timeline: "Agreed after a free call",
+      price: "Fixed price",
+      bestFor: "Apps that want AI features their users will actually use",
+      outcome: "Useful AI in your app, like drafted replies, summaries and scores, that keeps working when an AI service is slow or down.",
+      proof: "Built ClosePitch's AI follow-up drafts, call feedback and lead scores in Go with Claude and Gemini, and flutter_doctor_ai, which gets fix suggestions from Groq, Gemini, OpenAI or Anthropic.",
+      deliverables: [
+        "A short plan of where AI would help your users, and where it wouldn't",
+        "AI features like drafted messages, summaries or scores, built into your Flutter app",
+        "AI calls made from your server, so your keys never ship inside the app",
+        "Each AI answer checked before the app shows it",
+        "A backup AI model that takes over if the main one fails",
+        "Testing on real iPhone and Android phones"
+      ],
+      colorTheme: "theme-purple"
+    },
+    {
       title: "App check-up & crash fixes",
       timeline: "Usually within a week",
       price: checkupPrice ? `Fixed price, from ${checkupPrice}` : "Fixed price",
@@ -165,7 +182,7 @@ export default function ClientServicesPage() {
         <div className="container">
           <span className="section-tag">SERVICES</span>
           <h1>Help for your iPhone and Android app</h1>
-          <p className="subtitle">Fix • Improve • Build</p>
+          <p className="subtitle">Fix • Improve • Build • Add AI</p>
         </div>
       </section>
 

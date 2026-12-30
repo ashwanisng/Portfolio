@@ -8,9 +8,9 @@ export default function ClientLabsPage() {
     {
       title: "flutter_doctor_ai Package",
       category: "Pub Package",
-      tech: "Flutter, Dart, AI (Gemini/OpenAI)",
-      description: "An open-source Flutter command-line tool and package that automatically scans your codebase for compilation warnings, lint issues, and runtime crashes to suggest quick-fixes using AI.",
-      outcomes: "Published package on pub.dev helping developers automate syntax fixing and dependency resolution.",
+      tech: "Dart, AI (Groq, Gemini, OpenAI, Anthropic)",
+      description: "An open-source command-line tool and Dart package that scans a Flutter codebase for problems dart analyze doesn't flag, like leaked controllers, setState after the widget is gone and oversized build() methods, scores the project from 0 to 100, and asks the AI model you choose for a concrete fix.",
+      outcomes: "Published on pub.dev under the MIT licence, with JSON output so teams can run it in CI.",
       link: "https://pub.dev/packages/flutter_doctor_ai"
     },
     {
