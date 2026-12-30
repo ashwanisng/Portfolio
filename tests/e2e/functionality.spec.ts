@@ -71,6 +71,15 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".stack-used")).toContainText("Right Hands");
   });
 
+  test("stack radar dots can be picked with the keyboard", async ({ page }) => {
+    await page.goto("/");
+    const dart = page.locator(".radar-dot.in-group", { hasText: "Dart" });
+    await dart.focus();
+    await page.keyboard.press("Enter");
+    await expect(dart).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".stack-used")).toContainText("flutter_doctor_ai");
+  });
+
   test("Medium posts show as cards that open on medium.com", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator(".medium-card");

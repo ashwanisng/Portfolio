@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { StackGroup } from "../content/stack";
 import { ARC_R, C, CORE_R, OUTER_R, RINGS, arcPath, layoutRadar, polar, wedgePath } from "../lib/radar";
 
 type Props = { groups: StackGroup[] };
+
+const SWEEP_S = 8;
 
 // A radar of the tools behind the work, with a panel that lists each area's tools and the
 // projects they were used in. Distance from the core is a project count, not a self-rated score.
@@ -32,13 +34,72 @@ export default function StackExplorer({ groups }: Props) {
   const activeDot = sectors.find((s) => s.group.id === group.id)?.dots.find((d) => d.tool.name === tool.name);
   const sweepEdge = polar(OUTER_R, -52);
 
+  // Pointer tracking: the card tilts a little toward the cursor, a faint beam points at it and
+  // the area under it lights up. Only the area changes React state; the rest is written straight
+  // to the DOM so moving the mouse doesn't re-render the radar.
+  const cardRef = useRef<HTMLDivElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const beamRef = useRef<SVGLineElement>(null);
+  const [hoverId, setHoverId] = useState<string | null>(null);
+
+  const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const card = cardRef.current;
+    const svg = svgRef.current;
+    if (!card || !svg) return;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const box = card.getBoundingClientRect();
+      const nx = (e.clientX - box.left) / box.width - 0.5;
+      const ny = (e.clientY - box.top) / box.height - 0.5;
+      card.style.setProperty("--tilt-x", `${(-ny * 8).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(nx * 8).toFixed(2)}deg`);
+    }
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
+    const dx = pt.x - C;
+    const dy = pt.y - C;
+    const dist = Math.hypot(dx, dy);
+    let deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (deg < -90) deg += 360;
+    const inside = dist <= ARC_R + 24;
+    const beam = beamRef.current;
+    if (beam) {
+      const end = polar(OUTER_R, deg);
+      beam.setAttribute("x2", end.x.toFixed(1));
+      beam.setAttribute("y2", end.y.toFixed(1));
+      beam.style.opacity = inside && dist > CORE_R ? "1" : "0";
+    }
+    const over = inside && dist > CORE_R ? sectors.find((s) => deg >= s.from && deg < s.to)?.group.id ?? null : null;
+    if (over !== hoverId) setHoverId(over);
+  };
+
+  const onPointerLeave = () => {
+    cardRef.current?.style.setProperty("--tilt-x", "0deg");
+    cardRef.current?.style.setProperty("--tilt-y", "0deg");
+    if (beamRef.current) beamRef.current.style.opacity = "0";
+    setHoverId(null);
+  };
+
+  const onDotKey = (e: KeyboardEvent<SVGGElement>, gid: string, name: string) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      selectGroup(gid, name);
+    }
+  };
+
+  // When the sweep's leading edge passes a dot, the dot pings. The sweep starts at -52° and
+  // turns once every SWEEP_S seconds, so each dot's ping is delayed by how far round it sits.
+  const pingDelay = (angle: number) => ((((angle + 52) % 360) + 360) % 360) / 360 * SWEEP_S;
+
   return (
     <div className="stack">
-      <div className="radar-card">
+      <div className="radar-card" ref={cardRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave}>
         <svg
+          ref={svgRef}
           className="radar"
           viewBox="-95 -20 810 650"
-          role="img"
+          role="group"
           aria-label={`Radar of ${onRadar} tools. The closer a tool is to the centre, the more projects it was used in.`}
         >
           <defs>
@@ -57,7 +118,7 @@ export default function StackExplorer({ groups }: Props) {
             <path
               key={`w-${s.group.id}`}
               d={wedgePath(OUTER_R, s.from, s.to)}
-              className={`radar-wedge ${s.group.id === group.id ? "active" : ""}`}
+              className={`radar-wedge ${s.group.id === group.id ? "active" : ""} ${s.group.id === hoverId ? "hovered" : ""}`}
               onClick={() => selectGroup(s.group.id)}
             />
           ))}
@@ -72,10 +133,13 @@ export default function StackExplorer({ groups }: Props) {
           ))}
           <circle cx={C} cy={C} r={OUTER_R} className="radar-ring outer" />
           {RINGS.map((ring) => (
-            <text key={`rl-${ring.r}`} x={C + 5} y={C - ring.r + 13} className="radar-ring-label">
+            <text key={`rl-${ring.r}`} x={C - 7} y={C - ring.r + 15} textAnchor="end" className="radar-ring-label">
               {ring.label}
             </text>
           ))}
+
+          {/* Faint beam toward the cursor */}
+          <line ref={beamRef} x1={C} y1={C} x2={C} y2={C - OUTER_R} className="radar-beam" />
 
           {/* Sweep */}
           <g className="radar-sweep">
@@ -88,7 +152,7 @@ export default function StackExplorer({ groups }: Props) {
             return (
               <g
                 key={`a-${s.group.id}`}
-                className={`radar-arc-group ${s.group.id === group.id ? "active" : ""}`}
+                className={`radar-arc-group ${s.group.id === group.id ? "active" : ""} ${s.group.id === hoverId ? "hovered" : ""}`}
                 onClick={() => selectGroup(s.group.id)}
               >
                 <path d={arcPath(ARC_R, s.from + 1.5, s.to - 1.5)} className="radar-arc" />
@@ -109,17 +173,31 @@ export default function StackExplorer({ groups }: Props) {
             s.dots.map((d, di) => {
               const isGroup = s.group.id === group.id;
               const isTool = isGroup && d.tool.name === tool.name;
+              const order = sectors.slice(0, s.gi).reduce((n, x) => n + x.dots.length, 0) + di;
               return (
                 <g
                   key={`${s.group.id}-${d.tool.name}`}
-                  className={`radar-dot ${isGroup ? "in-group" : "dim"} ${isTool ? "picked" : ""}`}
-                  style={{ animationDelay: `${450 + (s.gi * 5 + di) * 45}ms` }}
+                  className={`radar-dot ${isGroup ? "in-group" : "dim"} ${isTool ? "picked" : ""} ${s.group.id === hoverId ? "hover-group" : ""}`}
+                  style={{ animationDelay: `${120 + order * 18}ms` }}
+                  role="button"
+                  tabIndex={isGroup ? 0 : -1}
+                  aria-label={`${d.tool.name}, used in ${d.tool.usedIn.length} of ${projectCount} projects`}
+                  aria-pressed={isTool}
                   onMouseEnter={() => isGroup && setToolName(d.tool.name)}
+                  onFocus={() => isGroup && setToolName(d.tool.name)}
+                  onKeyDown={(e) => onDotKey(e, s.group.id, d.tool.name)}
                   onClick={() => selectGroup(s.group.id, d.tool.name)}
                 >
                   <title>{`${d.tool.name}: used in ${d.tool.usedIn.length} of ${projectCount} projects`}</title>
-                  <circle cx={d.x} cy={d.y} r={isTool ? 15 : 10} className="radar-dot-halo" />
-                  <circle cx={d.x} cy={d.y} r={4.5} className="radar-dot-core" />
+                  <circle
+                    cx={d.x}
+                    cy={d.y}
+                    r={12}
+                    className="radar-dot-ping"
+                    style={{ animationDelay: `${pingDelay(d.angle).toFixed(2)}s` }}
+                  />
+                  <circle cx={d.x} cy={d.y} r={isTool ? 18 : 12} className="radar-dot-halo" />
+                  <circle cx={d.x} cy={d.y} r={5.5} className="radar-dot-core" />
                   <text x={d.lx} y={d.ly} textAnchor={d.anchor} dominantBaseline="middle" className="radar-label">
                     {d.tool.short ?? d.tool.name}
                   </text>
@@ -131,14 +209,16 @@ export default function StackExplorer({ groups }: Props) {
           {/* Core */}
           <circle cx={C} cy={C} r={CORE_R} className="radar-core" />
           <circle cx={C} cy={C} r={CORE_R} fill="url(#radar-core)" />
-          <text x={C} y={C - 4} textAnchor="middle" className="radar-core-num">
+          <text x={C} y={C - 2} textAnchor="middle" className="radar-core-num">
             {onRadar}
           </text>
-          <text x={C} y={C + 20} textAnchor="middle" className="radar-core-label">
+          <text x={C} y={C + 24} textAnchor="middle" className="radar-core-label">
             TOOLS IN USE
           </text>
         </svg>
-        <p className="radar-legend">Closer to the core = used in more projects · rings at 5+ / 3 / 2 / 1</p>
+        <p className="radar-legend">
+          Closer to the core = used in more projects<span className="radar-legend-rings"> · rings at 5+ / 3 / 2 / 1</span>
+        </p>
       </div>
 
       <div className="stack-side">
@@ -156,7 +236,10 @@ export default function StackExplorer({ groups }: Props) {
             >
               <span className="stack-tab-dot" aria-hidden="true" />
               <span className="stack-tab-name">{g.label}</span>
-              <span className="stack-tab-count">{g.tools.length} tools</span>
+              <span className="stack-tab-count">
+                {g.tools.length}
+                <span className="stack-tab-unit"> tools</span>
+              </span>
             </button>
           ))}
         </div>
@@ -241,6 +324,14 @@ export default function StackExplorer({ groups }: Props) {
             radial-gradient(rgba(var(--fg-rgb), 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
             var(--bg-secondary);
           overflow: hidden;
+          --tilt-x: 0deg;
+          --tilt-y: 0deg;
+          transform: perspective(1400px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+          transition: transform 0.25s ease-out, border-color 0.3s ease;
+          will-change: transform;
+        }
+        .radar-card:hover {
+          border-color: var(--accent-line);
         }
         .radar {
           display: block;
@@ -258,6 +349,20 @@ export default function StackExplorer({ groups }: Props) {
         .radar-wedge.active {
           fill: rgba(var(--accent-rgb), 0.07);
         }
+        .radar-wedge.hovered {
+          fill: rgba(var(--accent-rgb), 0.05);
+        }
+        .radar-wedge.active.hovered {
+          fill: rgba(var(--accent-rgb), 0.1);
+        }
+        .radar-beam {
+          stroke: var(--accent);
+          stroke-width: 1;
+          stroke-dasharray: 2 6;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.2s ease;
+        }
         .radar-divider {
           stroke: rgba(var(--fg-rgb), 0.07);
           stroke-width: 1;
@@ -273,8 +378,11 @@ export default function StackExplorer({ groups }: Props) {
           stroke-dasharray: none;
         }
         .radar-ring-label {
+          paint-order: stroke;
+          stroke: var(--bg-secondary);
+          stroke-width: 4px;
           font-family: var(--font-mono);
-          font-size: 10px;
+          font-size: 12px;
           fill: var(--text-muted);
         }
         .radar-sweep {
@@ -298,7 +406,8 @@ export default function StackExplorer({ groups }: Props) {
         .radar-arc-group {
           cursor: pointer;
         }
-        .radar-arc-group:hover .radar-arc {
+        .radar-arc-group:hover .radar-arc,
+        .radar-arc-group.hovered .radar-arc {
           stroke: rgba(var(--fg-rgb), 0.32);
         }
         .radar-arc-group.active .radar-arc {
@@ -309,13 +418,16 @@ export default function StackExplorer({ groups }: Props) {
         .radar-group-label {
           paint-order: stroke;
           stroke: var(--bg-secondary);
-          stroke-width: 5px;
+          stroke-width: 6px;
           stroke-linejoin: round;
           font-family: var(--font-mono);
-          font-size: 11px;
+          font-size: 13px;
           letter-spacing: 0.14em;
           fill: var(--text-muted);
           transition: fill 0.3s ease;
+        }
+        .radar-arc-group.hovered .radar-group-label {
+          fill: var(--text-primary);
         }
         .radar-arc-group.active .radar-group-label {
           fill: var(--accent-text);
@@ -334,7 +446,30 @@ export default function StackExplorer({ groups }: Props) {
           transform-origin: center;
         }
         :global(.in-view) .radar-dot {
-          animation: radarDotIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+          animation: radarDotIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        .radar-dot:focus {
+          outline: none;
+        }
+        .radar-dot:focus-visible .radar-dot-halo {
+          stroke: var(--accent);
+          stroke-width: 3;
+        }
+        .radar-dot-ping {
+          fill: none;
+          stroke: var(--accent);
+          stroke-width: 2;
+          opacity: 0;
+          transform-box: fill-box;
+          transform-origin: center;
+          pointer-events: none;
+          animation: radarPing 8s linear infinite;
+        }
+        .radar-dot.hover-group.dim .radar-label {
+          opacity: 0.9;
+        }
+        .radar-dot.hover-group.dim .radar-dot-core {
+          fill: var(--text-secondary);
         }
         .radar-dot-halo {
           fill: rgba(var(--fg-rgb), 0.05);
@@ -346,10 +481,10 @@ export default function StackExplorer({ groups }: Props) {
           transition: fill 0.3s ease;
         }
         .radar-label {
-          font-size: 14px;
+          font-size: 19px;
           paint-order: stroke;
           stroke: var(--bg-secondary);
-          stroke-width: 5px;
+          stroke-width: 6px;
           stroke-linejoin: round;
           fill: var(--text-secondary);
           transition: fill 0.3s ease, opacity 0.3s ease;
@@ -382,14 +517,14 @@ export default function StackExplorer({ groups }: Props) {
           stroke-width: 1;
         }
         .radar-core-num {
-          font-size: 34px;
+          font-size: 42px;
           font-weight: 600;
           fill: var(--text-primary);
           letter-spacing: -0.02em;
         }
         .radar-core-label {
           font-family: var(--font-mono);
-          font-size: 9px;
+          font-size: 11px;
           letter-spacing: 0.16em;
           fill: var(--text-muted);
         }
@@ -653,6 +788,20 @@ export default function StackExplorer({ groups }: Props) {
             transform: scale(1);
           }
         }
+        @keyframes radarPing {
+          0% {
+            opacity: 0.9;
+            transform: scale(1);
+          }
+          7% {
+            opacity: 0;
+            transform: scale(2.4);
+          }
+          100% {
+            opacity: 0;
+            transform: scale(2.4);
+          }
+        }
         @keyframes radarPulse {
           0%,
           100% {
@@ -670,9 +819,23 @@ export default function StackExplorer({ groups }: Props) {
             opacity: 0.8;
           }
         }
+        :global(:root[data-theme="light"]) .radar-dot.dim .radar-label {
+          opacity: 0.85;
+        }
+        :global(:root[data-theme="light"]) .radar-group-label {
+          fill: var(--text-secondary);
+        }
+        :global(:root[data-theme="light"]) .radar-ring-label {
+          fill: var(--text-secondary);
+        }
         @media (prefers-reduced-motion: reduce) {
-          .radar-sweep {
+          .radar-sweep,
+          .radar-dot-ping,
+          .radar-beam {
             display: none;
+          }
+          .radar-card {
+            transform: none;
           }
           .radar-dot {
             opacity: 1;
@@ -691,16 +854,24 @@ export default function StackExplorer({ groups }: Props) {
         }
         @media (max-width: 560px) {
           .radar-card {
-            padding: 10px 4px 14px;
+            width: calc(100% + 24px);
+            max-width: none;
+            margin: 0 -12px;
+            padding: 8px 0 14px;
+            border-radius: 20px;
+            transform: none;
           }
-          .radar-label {
-            font-size: 18px;
+          .radar-arc-group .radar-group-label {
+            display: none;
           }
-          .radar-dot.dim .radar-label {
-            opacity: 0;
+          .radar-legend-rings {
+            display: none;
           }
-          .radar-group-label {
-            font-size: 15px;
+          .stack-tab {
+            padding: 12px;
+          }
+          .stack-tab-unit {
+            display: none;
           }
           .stack-panel {
             padding: 20px 16px;
