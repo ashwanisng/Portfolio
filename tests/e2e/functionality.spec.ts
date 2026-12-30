@@ -62,6 +62,15 @@ test.describe("homepage interactions", () => {
     await expect(page.locator(".stack-used")).toContainText("Right Hands");
   });
 
+  test("stack radar plots each tool by how many projects used it", async ({ page }) => {
+    await page.goto("/");
+    const dots = page.locator(".radar-dot");
+    await expect(dots).toHaveCount(25);
+    await page.locator(".radar-dot", { hasText: "Stripe" }).click();
+    await expect(page.getByRole("tab", { name: /Payments/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.locator(".stack-used")).toContainText("Right Hands");
+  });
+
   test("Medium posts show as cards that open on medium.com", async ({ page }) => {
     await page.goto("/");
     const cards = page.locator(".medium-card");
