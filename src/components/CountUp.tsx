@@ -6,13 +6,16 @@ type CountUpProps = {
   end: number;
   suffix?: string;
   duration?: number;
+  // Digits after the point, for values like 99.5 or 4.8
+  decimals?: number;
 };
 
-const format = (value: number) => (value >= 1000 ? `${Math.round(value / 1000)}K` : String(value));
+const format = (value: number, decimals = 0) =>
+  decimals > 0 ? value.toFixed(decimals) : value >= 1000 ? `${Math.round(value / 1000)}K` : String(Math.round(value));
 
 // Always shows the real number until the element is on screen, then counts up from 0 once.
 // Visitors who skip past it, crawlers and no-JS visitors never see a 0.
-export default function CountUp({ end, suffix = "", duration = 1600 }: CountUpProps) {
+export default function CountUp({ end, suffix = "", duration = 1600, decimals = 0 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -31,7 +34,7 @@ export default function CountUp({ end, suffix = "", duration = 1600 }: CountUpPr
           // The first frame's timestamp can be a little before start, which would count below zero.
           const progress = Math.min(Math.max((now - start) / duration, 0), 1);
           const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = `${format(Math.round(end * eased))}${suffix}`;
+          el.textContent = `${format(decimals > 0 ? end * eased : Math.round(end * eased), decimals)}${suffix}`;
           if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
@@ -43,14 +46,14 @@ export default function CountUp({ end, suffix = "", duration = 1600 }: CountUpPr
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
-      el.textContent = `${format(end)}${suffix}`;
+      el.textContent = `${format(end, decimals)}${suffix}`;
     };
-  }, [end, suffix, duration]);
+  }, [end, suffix, duration, decimals]);
 
   return (
-    <span role="text" aria-label={`${format(end)}${suffix}`}>
+    <span role="text" aria-label={`${format(end, decimals)}${suffix}`}>
       <span ref={ref} aria-hidden="true">
-        {format(end)}
+        {format(end, decimals)}
         {suffix}
       </span>
     </span>

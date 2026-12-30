@@ -252,26 +252,35 @@ test.describe("contact form", () => {
 test.describe("projects page", () => {
   test("filters switch and always leave at least one project", async ({ page }) => {
     await page.goto("/projects");
-    const filters = page.locator(".filter-btn");
+    const filters = page.locator(".filter-chip");
     const count = await filters.count();
     expect(count).toBeGreaterThan(1);
     for (let i = 0; i < count; i++) {
       await filters.nth(i).click();
-      await expect(filters.nth(i)).toHaveClass(/active/);
-      expect(await page.locator(".sidebar-project-btn").count(), `filter ${i}`).toBeGreaterThan(0);
+      await expect(filters.nth(i)).toHaveAttribute("aria-pressed", "true");
+      expect(await page.locator(".proj-row").count(), `filter ${i}`).toBeGreaterThan(0);
     }
   });
 
   test("selecting a project updates the detail panel", async ({ page }) => {
     await page.goto("/projects");
-    const items = page.locator(".sidebar-project-btn");
+    const items = page.locator(".proj-row");
     const total = await items.count();
     for (let i = 0; i < total; i++) {
-      const title = (await items.nth(i).locator(".btn-title").textContent())?.trim() ?? "";
+      const title = (await items.nth(i).locator(".proj-title").textContent())?.trim() ?? "";
       await items.nth(i).click();
-      await expect(items.nth(i)).toHaveClass(/active/);
-      await expect(page.locator("main")).toContainText(title);
+      await expect(items.nth(i)).toHaveAttribute("aria-selected", "true");
+      await expect(page.locator("#case-panel h2")).toHaveText(title);
     }
+  });
+
+  test("arrow keys move between case studies", async ({ page }) => {
+    await page.goto("/projects");
+    const items = page.locator(".proj-row");
+    await items.first().focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(items.nth(1)).toHaveAttribute("aria-selected", "true");
+    await expect(items.nth(1)).toBeFocused();
   });
 });
 
